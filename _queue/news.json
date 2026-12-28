@@ -1,6 +1,464 @@
 {
-  "updatedAt": "2026-12-27T23:32:08.686Z",
+  "updatedAt": "2026-12-28T04:05:44.513Z",
   "stories": [
+    {
+      "id": "wn_7a8fd6fe9d",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Bill Belichick Would Consider Cowboys’ HC Job",
+      "hookHeadline": "BELICHICK EYES COWBOYS HC JOB IN STUNNING TWIST",
+      "viralTitle": "Belichick could replace Cowboys HC McCarthy #shorts",
+      "summary": "Bill Belichick confirms he would consider the Dallas Cowboys head coaching position, sparking massive speculation.",
+      "sourceName": "ProFootballRumors.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbWttSjRpVDUzamN2Z0ZiS1MwQVZuOThuN2JlaXd5VVZtcjI1LWN6NmR6b292MV8xd3pQTHg1YXVKSFR5VmFvNzR2YXNVSE1YT3FUTUx6WlBTUXJwakJoenUzR3BDcWtBbGRCNkJrSmd3Z3BxanRIUm5nVVFZTWtRQVVjZWtPbDlaRHBNNTdEZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 03:49:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Cowboys",
+      "createdAt": "2026-12-28T04:05:39.068Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#NFL",
+        "#Cowboys",
+        "#Belichick",
+        "#BelichickToDallas",
+        "#HCJob",
+        "#Football",
+        "#NFLDraft",
+        "#SportsNews",
+        "#Shorts",
+        "#Trending",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BillBelichick",
+        "WouldConsider",
+        "Cowboys",
+        "fyp",
+        "NFL",
+        "Belichick",
+        "BelichickToDallas",
+        "HCJob"
+      ],
+      "youtubeDescription": "Bill Belichick Would Consider Cowboys’ HC Job\nBill Belichick confirms he would consider the Dallas Cowboys head coaching position, sparking massive speculation.\nReported via ProFootballRumors.com.\nFollow @qabid1 for fast daily world news.\n#NFL #Cowboys #Belichick #BelichickToDallas #HCJob #Football #NFLDraft #SportsNews #Shorts #Trending #shorts #viral",
+      "videoQueries": [
+        "Belichick Cowboys press conference",
+        "Bill Belichick interview reaction",
+        "Dallas Cowboys coaching search update",
+        "Bill Belichick Would Consider Cowboys news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Belichick says he would consider Cowboys HC role",
+          "layout": "full",
+          "videoQuery": "Belichick Cowboys press conference",
+          "speakerName": "Bill Belichick",
+          "speakerRole": "Head Coach",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Bill Belichick Would Consider Cowboys’ HC Job",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Reports link Belichick to replace Cowboys McCarthy",
+          "layout": "full",
+          "videoQuery": "Belichick Cowboys press conference",
+          "speakerName": "Bill Belichick",
+          "speakerRole": "Head Coach",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Bill Belichick Would Consider Cowboys’ HC Job",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Belichick open to new NFL challenge in 2025",
+          "layout": "full",
+          "videoQuery": "Bill Belichick interview reaction",
+          "speakerName": "Bill Belichick",
+          "speakerRole": "Head Coach",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Bill Belichick Would Consider Cowboys’ HC Job",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b97f01919d",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
+      "hookHeadline": "TREVOR LAWRENCE DODGES AND DEKES THE DALLAS DEFENSE ON 1",
+      "viralTitle": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move ch #shorts",
+      "summary": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
+      "sourceName": "NFL.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQc2pNMXNLOVFPOWpGcURVSmVaTkhDQjlKZnJranpqZi15NDhUUWg0TThBUlNSVFIzUk5TbVl6aGRWV1JFNlItSFZUbFByZUt4eGJ6WXlDX3dpZVgtTXp3ZUIyMEtZQ1Zsc2ZFejRzUzRVVVlubks3TXpJcjRuaHB5UmF0UG1FVjJXRWQtTmdCa0tUNGZrWUt2VVhGWDBQYlJ0OHhJTzRvMHNpbkE3VHFwZngyZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 03:44:29 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Cowboys",
+      "createdAt": "2026-12-28T04:05:39.759Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Trevor_Lawrence_%2852377887812%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trevor Lawrence",
+          "canonicalTitle": "Trevor Lawrence",
+          "role": "American football player (born 1999)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Trevor_Lawrence_%2852377887812%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#TrevorLawrence",
+        "#Dallas",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Trevor Lawrence",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "TrevorLawrence",
+        "Dallas",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains\n\nReported via NFL.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #TrevorLawrence #Dallas #fyp #news",
+      "videoQueries": [
+        "Trevor Lawrence interview speech news",
+        "Trevor Lawrence dodges and dekes news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains.",
+          "layout": "full",
+          "speakerName": "Trevor Lawrence",
+          "speakerRole": "American football player (born 1999)",
+          "subjects": [
+            {
+              "name": "Trevor Lawrence",
+              "role": "American football player (born 1999)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Trevor_Lawrence_%2852377887812%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Trevor Lawrence news footage",
+          "visualPrompt": "News broadcast footage for Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a3e8d2a144",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Why the pressure on Burnham to deliver will ratchet up in 2027",
+      "hookHeadline": "WHY THE PRESSURE ON BURNHAM TO DELIVER WILL RATCHET UP I",
+      "viralTitle": "Why the pressure on Burnham to deliver will ratchet up in 2027 #shorts",
+      "summary": "The prime minister has announced his plans for the next 10 years - but what about the next 12 months?",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6702ldj0r45o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 03:49:15 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-28T04:05:39.968Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c7fc/live/a4a1aa40-fdf1-11f1-857b-116d6e26972c.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Burnham",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Burnham",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Why the pressure on Burnham to deliver will ratchet up in 2027\n\nReported via BBC Politics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Burnham #fyp #news",
+      "videoQueries": [
+        "Why the pressure Burnham deliver news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Why the pressure on Burnham to deliver will ratchet up in 2027.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "BBC Politics",
+          "subjects": [],
+          "videoQuery": "pressure burnham deliver ratchet news footage",
+          "visualPrompt": "News broadcast footage for Why the pressure on Burnham to deliver will ratchet up in 2027",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The prime minister has announced his plans for the next 10 years - but what about the next 12 months?",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "BBC Politics",
+          "subjects": [],
+          "videoQuery": "pressure burnham deliver ratchet news",
+          "visualPrompt": "Direct news footage showing key figures in Why the pressure on Burnham to deliver will ratchet up in 2027",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a48096841d",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Indian courts have more than 50 million pending cases",
+      "hookHeadline": "INDIAN COURTS HAVE MORE THAN 50 MILLION PENDING CASES",
+      "viralTitle": "Indian courts have more than 50 million pending cases #shorts",
+      "summary": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
+      "sourceName": "can AI help?",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 00:20:31 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-28T04:05:40.499Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5028/live/08dc2880-ec79-11f1-b727-2d378a913087.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Indian",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Indian",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Indian courts have more than 50 million pending cases\n\nReported via can AI help?.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Indian #fyp #news",
+      "videoQueries": [
+        "Indian courts have more than news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Indian courts have more than 50 million pending cases.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "can AI help?",
+          "subjects": [],
+          "videoQuery": "indian courts than million news footage",
+          "visualPrompt": "News broadcast footage for Indian courts have more than 50 million pending cases",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "can AI help?",
+          "subjects": [],
+          "videoQuery": "indian courts than million news",
+          "visualPrompt": "Direct news footage showing key figures in Indian courts have more than 50 million pending cases",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7a4e6ad171",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Scott Disick and Kanye West's names left off famed Kardashian-Jenner gingerbread house — but Tristan Thompson makes the cut",
+      "hookHeadline": "SCOTT DISICK AND KANYE WEST'S NAMES LEFT OFF FAMED KARDA",
+      "viralTitle": "Scott Disick and Kanye West's names left off famed Kardashian-Jenner gingerbread h #shorts",
+      "summary": "Scott Disick and Kanye West's names left off famed Kardashian-Jenner gingerbread house — but Tristan Thompson makes the cut",
+      "sourceName": "Page Six",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOcXhqcG5mcS1CeDU5c2VWVUpfcWg5clBYclQ1XzdFVno4NTVFZDNGQVAtQS11Um56bkpBNVJseWJ5N19UTWw5bVBOS2ZIcWhKLUxmUGZSV1pfRElnX3lEc3N1bnBOazlOSXhrTFFnN0FoZ3A1c29oc0FuVktWQWlBY05NMC1vZU52a1FCNUYwOUNyOWlGYnBZNE1LcjJ5V3VhR08zWWszM3ZibUdQWVA1Q0hCMGtNM0lCa1d6QTNQdHh0cGFSMGsxODFuRFVaVXNFa1g3Q1JpVmVJRl9QS1BWTDNKdDNmZHlrdjFWaEVPcG9rZTNqa2d2UWFKOA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 00:06:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-28T04:05:40.795Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Scott_Disick_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Scott Disick",
+          "canonicalTitle": "Scott Disick",
+          "role": "American entrepreneur, media personality, and ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Scott_Disick_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Tristan Thompson",
+          "canonicalTitle": "Tristan Thompson",
+          "role": "Canadian basketball player (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Token2049_TristanThompson_08102026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#ScottDisick",
+        "#TristanThompson",
+        "#KanyeWest",
+        "#Kardashian"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Scott Disick",
+        "Tristan Thompson",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "ScottDisick",
+        "TristanThompson",
+        "KanyeWest",
+        "Kardashian"
+      ],
+      "youtubeDescription": "Scott Disick and Kanye West's names left off famed Kardashian-Jenner gingerbread house — but Tristan Thompson makes the cut\n\nReported via Page Six.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #ScottDisick #TristanThompson #KanyeWest #Kardashian",
+      "videoQueries": [
+        "Scott Disick interview speech news",
+        "Scott Disick and Kanye West news clip",
+        "Tristan Thompson news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Scott Disick and Kanye West's names left off famed Kardashian-Jenner gingerbread house — but Tristan Thompson makes the cut.",
+          "layout": "full",
+          "speakerName": "Scott Disick",
+          "speakerRole": "American entrepreneur, media personality, and ",
+          "subjects": [
+            {
+              "name": "Scott Disick",
+              "role": "American entrepreneur, media personality, and ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Scott_Disick_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Scott Disick news footage",
+          "visualPrompt": "News broadcast footage for Scott Disick and Kanye West's names left off famed Kardashian-Jenner gingerbread house — but Tristan Thompson makes the cut",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_e59a1704eb",
       "category": "world",
@@ -82,103 +540,6 @@
           ],
           "videoQuery": "Baltimore Ravens news footage",
           "visualPrompt": "News broadcast footage for The Baltimore Ravens narrowly avoided a historic blown lead to the Browns",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_84f8e4141c",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
-      "hookHeadline": "NFL WEEK 16 RECAP: CLEVELAND BROWNS 20, BALTIMORE RAVENS",
-      "viralTitle": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23 #shorts",
-      "summary": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
-      "sourceName": "PFF",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMTU1emJfZUdnTWc4WUQ1Wk11WkwtMWhLQmxYMWNOekU5LVFQekxBNG9lS3piS1ozdUZ4Z3lTSE1JM0NqUWZWem1TVXF1Qml3MFF2MDZ1dUdCY085QVhoLVZyVWV3NDNuWUxaUXB5aXNYLVpWaHluZmdBVHJFNTcyRzNMNU1VaWU2MWc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 27 Dec 2026 23:09:26 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Ravens",
-      "createdAt": "2026-12-27T23:32:02.114Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Cleveland_Browns_logo.svg/500px-Cleveland_Browns_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Cleveland Browns",
-          "canonicalTitle": "Cleveland Browns",
-          "role": "NFL team in Cleveland, Ohio",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Cleveland_Browns_logo.svg/500px-Cleveland_Browns_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Baltimore Ravens",
-          "canonicalTitle": "Baltimore Ravens",
-          "role": "NFL team in Baltimore, Maryland",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#ClevelandBrowns",
-        "#BaltimoreRavens",
-        "#Week",
-        "#Recap"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Cleveland Browns",
-        "Baltimore Ravens",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "ClevelandBrowns",
-        "BaltimoreRavens",
-        "Week",
-        "Recap"
-      ],
-      "youtubeDescription": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23\n\nReported via PFF.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ClevelandBrowns #BaltimoreRavens #Week #Recap",
-      "videoQueries": [
-        "Cleveland Browns interview speech news",
-        "NFL Week Recap Cleveland Browns news clip",
-        "Baltimore Ravens news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23.",
-          "layout": "full",
-          "speakerName": "Cleveland Browns",
-          "speakerRole": "NFL team in Cleveland, Ohio",
-          "subjects": [
-            {
-              "name": "Cleveland Browns",
-              "role": "NFL team in Cleveland, Ohio",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Cleveland_Browns_logo.svg/500px-Cleveland_Browns_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Cleveland Browns news footage",
-          "visualPrompt": "News broadcast footage for NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
           "transition": "none",
           "sfx": "boom"
         }
@@ -2002,6 +2363,18 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_84f8e4141c",
+      "headline": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/KYOCiTsFdHw",
+      "usedSourceVideoIds": [
+        "dm:x9x81ms"
+      ],
+      "finishedAt": "2026-12-28T04:05:28.172Z"
+    },
     {
       "id": "wn_5873ee6793",
       "headline": "Harry Potter and the Philosopher’s Stone Creators Break Down How Show DIFFERS From Films (Exclusive)",

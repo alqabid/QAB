@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my6qztq2_cf51",
+    "createdAt": "2026-12-28T03:59:08.090Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/935fcbd4-92bc-43b1-87c7-d1346bf70a2e/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/BenevolentBadHawkPhilosoraptor-f-PLPi5DfAhYW8Z2",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:BenevolentBadHawkPhilosoraptor-f-PLPi5DfAhYW8Z2",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/BenevolentBadHawkPhilosoraptor-f-PLPi5DfAhYW8Z2",
+      "videoId": "2967878539",
+      "vodOffset": 15810,
+      "createdAt": "2026-12-26T04:30:13Z",
+      "gameId": "509658",
+      "titleKey": "kai-cenat::fanum-present-1",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "fanum present 1",
+      "viewCount": 24,
+      "durationSec": 49.4,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/935fcbd4-92bc-43b1-87c7-d1346bf70a2e/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V",
+        "videoId": "2967878539",
+        "vodOffset": 9196,
+        "createdAt": "2026-12-26T17:35:36Z",
+        "gameId": "509658",
+        "titleKey": "kai-cenat::freaky-ass-note",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "freaky ass note😭",
+        "viewCount": 168,
+        "durationSec": 57,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/207725f5-f06d-452e-b3db-ebf3a250bafe/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "fanum present 1 🤯 #shorts",
+      "hookHeadline": "FANUM PRESENT 1",
+      "thumbKicker": "KAI CENAT",
+      "thumbHeadline": "IT SMELLS GOOD",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Kai Cenat reacting intensely to \"fanum present 1\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "KAI CENAT",
+        "mainTitle": "IT SMELLS",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat in a bespoke editorial portrait pose with warm rim lighting matching \"It smells good as\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 10,
+          "endSec": 30,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Kai Cenat just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "video-frame-3d-blue",
+          "label": "Cover A (Poster)",
+          "posterTheme": "video-frame-3d-blue",
+          "headline": "IT SMELLS GOOD"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "IT SMELLS GOOD"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Kai Cenat caught everyone off guard — watch until the end!\nCredit: @KAICENAT on TWITCH\nSource: https://www.twitch.tv/kaicenat/clip/BenevolentBadHawkPhilosoraptor-f-PLPi5DfAhYW8Z2\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KaiCenat #fyp #news"
+    }
+  },
+  {
     "id": "prop_my6h9fx6_b3d8",
     "createdAt": "2026-12-27T23:26:40.602Z",
     "status": "PENDING",
@@ -3838,125 +3986,5 @@
     },
     "publishedAt": "2026-12-21T14:44:53.605Z",
     "youtubeUrl": "https://www.youtube.com/shorts/FleHttSWTVE"
-  },
-  {
-    "id": "prop_mxumj5uv_2e32",
-    "createdAt": "2026-12-19T16:20:58.087Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/91294330-9aaa-417a-b6d4-1c78d0b3e813/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/PolishedAgitatedButterStrawBeary-cm1y0erWatW_SQsY",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:PolishedAgitatedButterStrawBeary-cm1y0erWatW_SQsY",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/PolishedAgitatedButterStrawBeary-cm1y0erWatW_SQsY",
-      "videoId": "2940111158",
-      "vodOffset": 2006,
-      "createdAt": "2026-11-25T06:05:18Z",
-      "gameId": "509672",
-      "titleKey": "",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": ".",
-      "viewCount": 857,
-      "durationSec": 50.1,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/91294330-9aaa-417a-b6d4-1c78d0b3e813/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota Sente O Gosto Ao Vivo 🤯 #shorts",
-      "hookHeadline": "TOTA TASTES SOMETHING UNEXPECTED HERE",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "SENTE O GOSTO",
-      "thumbPill": "STREET TASTE",
-      "thumbScenePrompt": "Dramatic cinematic dark documentary portrait of streamer Tota reacting intensely under moody neon streetlights and rim lighting in a midnight urban setting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "TOTA",
-        "mainTitle": "TASTE TEST",
-        "bottomLine": "SENTE A BASE",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota reacting with a shocked humorous face while taking a street sip, sharp dual rim lighting, dark moody Brazilian city background."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 27.5,
-          "endSec": 49.5,
-          "reason": "energetic taste reaction and championship hype"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Tota did not expect this taste on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 68,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "SENTE O GOSTO"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "SENTE O GOSTO"
-        }
-      ],
-      "hookReason": "Tota's comedic energy and vivid reaction while tasting something on stream creates instant curiosity.",
-      "youtubeDescription": "Tota shares an unforgettable street tasting moment on stream.\n\nCredit: @TOTAAMC on TWITCH\n\n#tota #irl #twitchbrasil #streamer #shorts"
-    },
-    "publishedAt": "2026-12-21T14:46:33.926Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/oSIS6CTyRqw"
   }
 ]
