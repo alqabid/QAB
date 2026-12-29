@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my7yr4sh_05a8",
+    "createdAt": "2026-12-29T00:24:05.633Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1eadf911-fefa-463d-97f3-c7ef13a0482c/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/EsteemedLuckyBobaCopyThis-uC2pxddiwFmUNA5B",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:EsteemedLuckyBobaCopyThis-uC2pxddiwFmUNA5B",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/EsteemedLuckyBobaCopyThis-uC2pxddiwFmUNA5B",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-23T07:01:41Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::ishowspeed-meets-annabelle-doll",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "IShowSpeed Meets the Annabelle Doll",
+      "viewCount": 162,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1eadf911-fefa-463d-97f3-c7ef13a0482c/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:FitPoisedRaccoonShazBotstix-ceHdXwDlNkbeajSA",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/FitPoisedRaccoonShazBotstix-ceHdXwDlNkbeajSA",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-22T16:44:08Z",
+        "gameId": "509672",
+        "titleKey": "ishowspeed::wtf-with-jamal",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "wtf is with jamal",
+        "viewCount": 10036,
+        "durationSec": 32.5,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bcc074ae-f60f-4702-9ecd-4bfdb33f25a5/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Meets the Annabelle Doll 🤯 #shorts",
+      "hookHeadline": "ISHOWSPEED MEETS THE ANNABELLE DOLL",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "SOME OF THE",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer IShowSpeed reacting intensely to \"IShowSpeed Meets the Annabelle Doll\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "SOME STUFF",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed in a bespoke editorial portrait pose with warm rim lighting matching \"Some of the stuff\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what IShowSpeed just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "SOME OF THE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "SOME OF THE"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "IShowSpeed caught everyone off guard — watch until the end!\nCredit: @ISHOWSPEED on TWITCH\nSource: https://www.twitch.tv/ishowspeed/clip/EsteemedLuckyBobaCopyThis-uC2pxddiwFmUNA5B\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IShowSpeed #Meets #AnnabelleDoll #fyp"
+    }
+  },
+  {
     "id": "prop_my79vteo_3af7",
     "createdAt": "2026-12-28T12:47:53.760Z",
     "status": "PENDING",
@@ -3889,130 +4037,5 @@
     },
     "publishedAt": "2026-12-21T14:50:31.208Z",
     "youtubeUrl": "https://www.youtube.com/shorts/TciE_3vaQQI"
-  },
-  {
-    "id": "prop_mxv97l2e_74c6",
-    "createdAt": "2026-12-20T02:55:49.094Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Ray",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Ray"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1f024b23-24d0-480b-8572-26ebf06f374f/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SpicyCaringFoxPoooound-KleNIFBWrpuooxms",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:SpicyCaringFoxPoooound-KleNIFBWrpuooxms",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SpicyCaringFoxPoooound-KleNIFBWrpuooxms",
-      "videoId": "2962531583",
-      "vodOffset": 10424,
-      "createdAt": "2026-12-19T02:04:35Z",
-      "gameId": "509672",
-      "titleKey": "ray::ray-x-rakai-x-tylil",
-      "streamerName": "Ray",
-      "streamerHandle": "@RAYASIANBOY",
-      "platform": "TWITCH",
-      "title": "Ray x rakai x tylil",
-      "viewCount": 557,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1f024b23-24d0-480b-8572-26ebf06f374f/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Ray Was Trapped In The Passenger Seat 😭 #shorts",
-      "hookHeadline": "RAY TRAPPED IN MOVING CAR",
-      "thumbKicker": "RAY",
-      "thumbHeadline": "TERRIFYING CAR RIDE",
-      "thumbPill": "PURE CHAOS",
-      "thumbScenePrompt": "Cinematic dark documentary shot of Ray looking anxious in the passenger seat of a luxury sports car at night under dramatic neon streetlights.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "RAY",
-        "mainTitle": "CANT DRIVE",
-        "bottomLine": "LET ME OUT",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Ray gripping the car door handle in sheer panic, wearing a dark streetwear hoodie, intense dark cinematic mood lighting with blurred city traffic lights through the window."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 14,
-          "endSec": 25.5,
-          "reason": "crashing out over terrible driving"
-        },
-        {
-          "startSec": 36,
-          "endSec": 54.5,
-          "reason": "roasting rikai for not knowing how to drive"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Ray genuinely feared for his life inside this car.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "TERRIFYING CAR RIDE"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "TERRIFYING CAR RIDE"
-        }
-      ],
-      "hookReason": "Viewers are hooked by Ray's genuine panic and want to see if the terrible driving leads to a near-miss.",
-      "youtubeDescription": "Ray reaches his breaking point during a wild drive on stream.\n\nCredit: @RAYASIANBOY on Twitch\n\n#ray #rayasianboy #streamer #irl #twitch #shorts"
-    },
-    "publishedAt": "2026-12-21T14:47:32.199Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/sAuHPqWYT8I"
   }
 ]

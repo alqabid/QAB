@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-28T12:46:11.572Z",
-  "totalVideos": 231,
-  "totalViews": 42938,
+  "updatedAt": "2026-12-29T00:23:18.332Z",
+  "totalVideos": 232,
+  "totalViews": 43037,
   "avgViews": 186,
   "topFormats": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "clip",
       "count": 97,
-      "totalViews": 24825,
+      "totalViews": 24855,
       "avgViews": 256,
       "avgLikes": 3,
       "likeRatePct": 1.21
@@ -38,19 +38,19 @@
     },
     {
       "name": "news",
-      "count": 119,
-      "totalViews": 12740,
+      "count": 120,
+      "totalViews": 12809,
       "avgViews": 107,
       "avgLikes": 1,
-      "likeRatePct": 1.3
+      "likeRatePct": 1.29
     }
   ],
   "topStreamers": [
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9617,
-      "avgViews": 4809,
+      "totalViews": 9629,
+      "avgViews": 4815,
       "avgLikes": 55,
       "likeRatePct": 1.14
     },
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8556,
+      "views": 8566,
       "likes": 103,
       "comments": 1,
       "likeRatePct": 1.2,
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-13T20:01:35Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4809 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8556 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4815 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8566 views)."
 }

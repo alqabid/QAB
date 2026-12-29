@@ -1,6 +1,617 @@
 {
-  "updatedAt": "2026-12-28T12:58:20.165Z",
+  "updatedAt": "2026-12-29T00:29:15.777Z",
   "stories": [
+    {
+      "id": "wn_67a19a0003",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "St Thomas duo charged after woman allegedly bitten and scalded with boiling water",
+      "hookHeadline": "WOMAN ALLEGEDLY SCALDED WITH BOILING WATER",
+      "viralTitle": "Woman Scalded With Boiling Water In St Thomas #shorts",
+      "summary": "A duo in St Thomas was charged after a woman was allegedly bitten and scalded with boiling water.",
+      "sourceName": "Jamaica Gleaner",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcEVBWDcweDR6V3B0dUYwYV9ldlpPSl9sQmFWS1RFejA3ZlQ3TU84Ty1xUTVFdzk0Q2ItUm51Nmh5RkxGM05IbHZGa05Tc09TYWh6eXhncFZTWkVXU1pHQTBmZjJQWlFaeHBHd3Q2OTJ3eVZvUW80ZC1Mekk1VjY2anJSdUc4b1d2MmFZaDZqd3BWMEVmLWZNclhaSGE2cUVOa2xTOUxOLWxENkdyRWxUMm5WOUJEcHVOaXBhNW1qY19pS3EzWmVYSW5ILUUwRjB1RWc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 29 Dec 2026 00:09:02 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-29T00:29:05.322Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "St Thomas",
+          "canonicalTitle": "Thomas Aquinas",
+          "role": "Italian Dominican friar and philosopher (1225–",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#StThomas",
+        "#BreakingNews",
+        "#JamaicaGleaner",
+        "#CrimeAlert",
+        "#WorldNews",
+        "#Justice",
+        "#NewsShorts",
+        "#Safety",
+        "#Jamaica",
+        "#ViralNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "St Thomas",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "StThomas",
+        "Thomas",
+        "fyp",
+        "news",
+        "BreakingNews",
+        "JamaicaGleaner",
+        "CrimeAlert"
+      ],
+      "youtubeDescription": "St Thomas duo charged after woman allegedly bitten and scalded with boiling water\nA duo in St Thomas was charged after a woman was allegedly bitten and scalded with boiling water.\nReported via Jamaica Gleaner.\nFollow @qabid1 for fast daily world news.\n#StThomas #BreakingNews #JamaicaGleaner #CrimeAlert #WorldNews #Justice #NewsShorts #Safety #Jamaica #ViralNews #shorts #viral",
+      "videoQueries": [
+        "St Thomas duo police charging",
+        "Woman scalded boiling water injury",
+        "Jamaica Gleaner legal charges report",
+        "St Thomas police charging suspect",
+        "Woman scalded boiling water incident",
+        "Jamaica Gleaner crime report"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "A St Thomas duo charged after a woman allegedly bitten and scalded.",
+          "layout": "full",
+          "videoQuery": "St Thomas duo police charging",
+          "speakerName": "St Thomas",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "St Thomas",
+              "role": "Italian Dominican friar and philosopher (1225–",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Police officers escorting two suspects in handcuffs through a Jamaican street, daylight, serious atmosphere.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The alleged attack involved biting the victim and scalding her with boiling water.",
+          "layout": "full",
+          "videoQuery": "Woman scalded boiling water injury",
+          "speakerName": "St Thomas",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "St Thomas",
+              "role": "Italian Dominican friar and philosopher (1225–",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of a hand showing red, irritated skin, implying a burn injury, medical context.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Jamaica Gleaner reports the pair has now been formally charged with these offenses.",
+          "layout": "full",
+          "videoQuery": "Jamaica Gleaner legal charges report",
+          "speakerName": "St Thomas",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "St Thomas",
+              "role": "Italian Dominican friar and philosopher (1225–",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Newspaper masthead 'Jamaica Gleaner' with a gavel striking a sound block, symbolizing legal action.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8b9c60d1d2",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "World Darts Championship: Daryl Gurney stuns world No. 2 Gian van Veen - as it happened",
+      "hookHeadline": "GURNEY STUNS VAN VEEN IN WORLD DARTS CHAMPIONSHIP SHOCKER",
+      "viralTitle": "World Darts Champ: Gurney Upsets No.2 Van Veen #shorts",
+      "summary": "Northern Irish darts player Daryl Gurney defeated world No.2 Gian van Veen in a major upset at the World Darts Championship.",
+      "sourceName": "ESPN Singapore",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUHJiVU1WWjRVS2EtUGYwTXhHYTRfZXI5Y1czbElhQmx1MUhzSFJSUlA5OUYwZDRjczIzMk4tV1dBTmlkSGRMX2FpOVN2U3FISW1vcUJzaDFEbzNaOUVnSGV1ckFQcERLWmtrOFF5OEZxeWs4TXQ3bTQ0QXR5QnU3OHNMZlpwOHR5Q1ZtbmY1alZNNl9Qc0tzUnRycEpaSnRmLXRXUzlvS2ZySVpPWEtQOC1rclJRZzlfcFBwUFdTdG5SZzJJVDBLRkMwdXdqRGZQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 29 Dec 2026 00:09:46 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Gurney",
+      "createdAt": "2026-12-29T00:29:11.237Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/2009_World_Darts_Championship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "World Darts Championship",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/2009_World_Darts_Championship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Daryl Gurney",
+          "canonicalTitle": "Daryl Gurney",
+          "role": "Northern Irish darts player (born 1986)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Daryl_Gurney_2019_PDC_European_Darts_Matchplay_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Darts",
+        "#WorldDartsChampionship",
+        "#Gurney",
+        "#VanVeen",
+        "#Upset",
+        "#Sports",
+        "#Shorts",
+        "#News",
+        "#Gaming",
+        "#Throwing",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "World Darts Championship",
+        "Daryl Gurney",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "WorldDartsChampionship",
+        "DarylGurney",
+        "WorldDarts",
+        "Championship",
+        "Darts",
+        "Gurney"
+      ],
+      "youtubeDescription": "World Darts Championship: Daryl Gurney stuns world No. 2 Gian van Veen - as it happened\nNorthern Irish darts player Daryl Gurney defeated world No.2 Gian van Veen in a major upset at the World Darts Championship.\nReported via ESPN Singapore.\nFollow @qabid1 for fast daily world news.\n#Darts #WorldDartsChampionship #Gurney #VanVeen #Upset #Sports #Shorts #News #Gaming #Throwing #shorts #viral",
+      "videoQueries": [
+        "Daryl Gurney World Darts Championship upset",
+        "Gian van Veen darts reaction exit",
+        "Daryl Gurney next round World Darts",
+        "Daryl Gurney World Darts Championship interview",
+        "Gian van Veen darts reaction",
+        "World Darts Championship upset moment"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Gurney defeats world No.2 van Veen in opening round",
+          "layout": "full",
+          "videoQuery": "Daryl Gurney World Darts Championship upset",
+          "speakerName": "Daryl Gurney",
+          "speakerRole": "Northern Irish darts player",
+          "subjects": [
+            {
+              "name": "Daryl Gurney",
+              "role": "Northern Irish darts player (born 1986)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Daryl_Gurney_2019_PDC_European_Darts_Matchplay_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for World Darts Championship: Daryl Gurney stuns world No. 2 Gian van Veen - as it happened",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Van Veen suffers shock exit from tournament",
+          "layout": "full",
+          "videoQuery": "Gian van Veen darts reaction exit",
+          "speakerName": "Gian van Veen",
+          "speakerRole": "World No.2 darts player",
+          "subjects": [
+            {
+              "name": "Daryl Gurney",
+              "role": "Northern Irish darts player (born 1986)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Daryl_Gurney_2019_PDC_European_Darts_Matchplay_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for World Darts Championship: Daryl Gurney stuns world No. 2 Gian van Veen - as it happened",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Gurney advances to next round of competition",
+          "layout": "full",
+          "videoQuery": "Daryl Gurney next round World Darts",
+          "speakerName": "Daryl Gurney",
+          "speakerRole": "Northern Irish darts player",
+          "subjects": [
+            {
+              "name": "Daryl Gurney",
+              "role": "Northern Irish darts player (born 1986)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Daryl_Gurney_2019_PDC_European_Darts_Matchplay_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for World Darts Championship: Daryl Gurney stuns world No. 2 Gian van Veen - as it happened",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_56b410f903",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "AI-Generated ‘Demon Slayer’ Movie Taken Down for Copyright Infringement by Sony",
+      "hookHeadline": "AI-GENERATED ‘DEMON SLAYER’ MOVIE TAKEN DOWN FOR COPYRIG",
+      "viralTitle": "AI-Generated ‘Demon Slayer’ Movie Taken Down for Copyright Infringement by Sony #shorts",
+      "summary": "AI-Generated ‘Demon Slayer’ Movie Taken Down for Copyright Infringement by Sony",
+      "sourceName": "TheWrap",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZUpTYVdYYUZzNVJMYWhpWXhJWC1TWnpfTmM4X29CVUg3cUJLU1h6aGF2M1Z1VXF1NlI3aFFuX0dySkh5V1JlVTZJRXEwWVdqX3VFSHNyQUphM0pIR1FBeEd2YUIzVDBvMWpOZEs2SW55ZmhXN0tLWDR0VTZ5SFRwWVYwN09mZUhuMXZEZHVBLU85LTNrYmtlNlItRllGdzhxSlBKQzFMaw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 20:32:06 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-29T00:29:11.979Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Demon_Slayer_-_Kimetsu_no_Yaiba%2C_volume_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Demon Slayer",
+          "canonicalTitle": "Demon Slayer: Kimetsu no Yaiba",
+          "role": "Japanese manga series by Koyoharu Gotouge",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Demon_Slayer_-_Kimetsu_no_Yaiba%2C_volume_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Copyright Infringement",
+          "canonicalTitle": "Copyright infringement",
+          "role": "Illegal usage of copyrighted works",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Copyrightpirates.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#DemonSlayer",
+        "#CopyrightInfringement",
+        "#Generated",
+        "#MovieTaken"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Demon Slayer",
+        "Copyright Infringement",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "DemonSlayer",
+        "CopyrightInfringement",
+        "Generated",
+        "MovieTaken"
+      ],
+      "youtubeDescription": "AI-Generated ‘Demon Slayer’ Movie Taken Down for Copyright Infringement by Sony\n\nReported via TheWrap.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DemonSlayer #CopyrightInfringement #Generated #MovieTaken",
+      "videoQueries": [
+        "Demon Slayer interview speech news",
+        "AI-Generated Demon Slayer Movie Taken news clip",
+        "Copyright Infringement news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "AI-Generated ‘Demon Slayer’ Movie Taken Down for Copyright Infringement by Sony.",
+          "layout": "full",
+          "speakerName": "Demon Slayer",
+          "speakerRole": "Japanese manga series by Koyoharu Gotouge",
+          "subjects": [
+            {
+              "name": "Demon Slayer",
+              "role": "Japanese manga series by Koyoharu Gotouge",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Demon_Slayer_-_Kimetsu_no_Yaiba%2C_volume_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Demon Slayer news footage",
+          "visualPrompt": "News broadcast footage for AI-Generated ‘Demon Slayer’ Movie Taken Down for Copyright Infringement by Sony",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_47e47231d1",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed",
+      "hookHeadline": "RUSSIA AND CHINA REQUEST EMERGENCY UN SECURITY COUNCIL M",
+      "viralTitle": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on C #shorts",
+      "summary": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed",
+      "sourceName": "NewsCord",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPeENwX3gyYWxWZHhYSjhuSm9YSGp6SnVudG5PYlR3d3p3NXV5RTk0azdybVo1Qm1Ib21hVW1PbFdJSVJSRENOQTR1MG44eDhyVE1TMmhQNkpiU190SnVRVG1uQnRNZnp4RXdfYW9kdURGdGJBVW0wRWNQcGhXY2hJTl8xZldSWXNDS1JLeU1Kdmoxd01pb0w2UHVuTWxucFgwYzEwZVJuZFRmLTI2Mk84elNRN0NFRnZsZGlneDhPQU5uT3ZGUGowTnQ5Yms1U2JuXzhYOVFPVmVNa084ZHphMXE0aFl3M2k0NEg2Y1hhRkg4cnktMkFkazdtaw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 22:20:24 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-29T00:29:12.423Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Emblem_of_the_United_Nations.svg/960px-Emblem_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "UN Security Council",
+          "canonicalTitle": "United Nations Security Council",
+          "role": "United Nations members responsible for draftin",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Emblem_of_the_United_Nations.svg/960px-Emblem_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#UNSecurityCouncil",
+        "#Russia",
+        "#ChinaRequest",
+        "#Emergency"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "UN Security Council",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "UNSecurityCouncil",
+        "Russia",
+        "ChinaRequest",
+        "Emergency"
+      ],
+      "youtubeDescription": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed\n\nReported via NewsCord.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #UNSecurityCouncil #Russia #ChinaRequest #Emergency",
+      "videoQueries": [
+        "UN Security Council interview speech news",
+        "Russia and China Request Emergency news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed.",
+          "layout": "full",
+          "speakerName": "UN Security Council",
+          "speakerRole": "United Nations members responsible for draftin",
+          "subjects": [
+            {
+              "name": "UN Security Council",
+              "role": "United Nations members responsible for draftin",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Emblem_of_the_United_Nations.svg/960px-Emblem_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "UN Security Council news footage",
+          "visualPrompt": "News broadcast footage for Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f27e6a86e2",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Sony's New Policy Lets PlayStation Train AI on User Data",
+      "hookHeadline": "SONY'S NEW POLICY LETS PLAYSTATION TRAIN AI ON USER DATA",
+      "viralTitle": "Sony's New Policy Lets PlayStation Train AI on User Data #shorts",
+      "summary": "Sony's New Policy Lets PlayStation Train AI on User Data",
+      "sourceName": "Gizmodo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMEhlNDhONW80Yk93Vm5PWjNqdXd2bFpSMlRxNXcwcDZIaFNOOEFNd2hrRzlwRExZZS03cXUyV0RJTlBNc2V5NWZ5X0pydTdXajJZenYxTHBuR3BpMDBYNHBjVW1udndtbzNSSFVjS3BOajJNcHFJOVZTTkpJTnBGcG1HUzg5dGs?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 21:00:53 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-29T00:29:13.255Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Sony",
+        "#PolicyLets",
+        "#Train",
+        "#UserData"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Sony",
+        "PolicyLets",
+        "Train",
+        "UserData"
+      ],
+      "youtubeDescription": "Sony's New Policy Lets PlayStation Train AI on User Data\n\nReported via Gizmodo.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Sony #PolicyLets #Train #UserData",
+      "videoQueries": [
+        "Sony New Policy Lets PlayStation news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Sony's New Policy Lets PlayStation Train AI on User Data.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Gizmodo",
+          "subjects": [],
+          "videoQuery": "sony policy lets playstation news footage",
+          "visualPrompt": "News broadcast footage for Sony's New Policy Lets PlayStation Train AI on User Data",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_de0aebc943",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Swatch x AP announced that their viral collab is actually a pocketwatch and the campers react...",
+      "hookHeadline": "SWATCH X AP ANNOUNCED THAT THEIR VIRAL COLLAB IS ACTUALL",
+      "viralTitle": "Swatch x AP announced that their viral collab is actually a pocketwatch and the ca #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=IIqvgp-P8Cg",
+      "videoRefUrl": "https://www.youtube.com/watch?v=IIqvgp-P8Cg",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-28T21:00:24+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-29T00:29:13.255Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/IIqvgp-P8Cg/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#Swatch",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "Swatch",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Swatch x AP announced that their viral collab is actually a pocketwatch and the campers react...\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #Swatch #fyp #news",
+      "videoQueries": [
+        "Swatch announced that their viral news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Swatch x AP announced that their viral collab is actually a pocketwatch and the campers react....",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "swatch announced viral collab news footage",
+          "visualPrompt": "News broadcast footage for Swatch x AP announced that their viral collab is actually a pocketwatch and the campers react...",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "swatch announced viral collab news",
+          "visualPrompt": "Direct news footage showing key figures in Swatch x AP announced that their viral collab is actually a pocketwatch and the campers react...",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_45d15b541c",
       "category": "sports",
@@ -104,160 +715,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_fab17f77bd",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
-      "hookHeadline": "DINGDONG DANTES IMPRESSES WITH FILIPINO ACCENT IN NEW FILM S",
-      "viralTitle": "Brad Pitt Filipino accent impresses fans in Cliff Booth #shorts",
-      "summary": "Brad Pitt showcases a surprising Filipino accent in his upcoming 2026 film Cliff Booth, now streaming on Netflix.",
-      "sourceName": "Interaksyon",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSGJoZ1lSOXlPV0hzdW9nbGJDZm9fc0VkZXViaHVjT0syNUpxaDZpeGRubzBmQm1BQWZRUWphdXFpaXVDbkIxbFlMTnBTeUJvTGh5THlVcjNXTEVnNVpPanRDNDBQbDdvOVNnMnY1SjhVU0Vtcy1lVi1tMThzajNhSlJ0MTJKRXVad3h6VVJXQ1c5dlAwUzVESERucjRfbVlZTE4tSllsRjZBNTl6d3lZV08zdXlyTFJyZ0VfRmJwU25JY1pHMjc1OUVtc2FyYkU?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 28 Dec 2026 04:47:19 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-28T12:58:12.892Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dingdong_Dantes_-_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Dingdong Dantes",
-          "canonicalTitle": "Dingdong Dantes",
-          "role": "Filipino actor and filmmaker (born 1980)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dingdong_Dantes_-_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Brad Pitt",
-          "canonicalTitle": "Brad Pitt",
-          "role": "American actor (born 1963)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Cliff Booth",
-          "canonicalTitle": "The Further Mis-Adventures of Cliff Booth",
-          "role": "2026 film by David Fincher",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#DingdongDantes",
-        "#BradPitt",
-        "#CliffBooth",
-        "#Netflix",
-        "#FilipinoAccent",
-        "#Entertainment",
-        "#MovieNews",
-        "#Trending",
-        "#StreamingNow",
-        "#Celebrity",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Dingdong Dantes",
-        "Brad Pitt",
-        "Cliff Booth",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "DingdongDantes",
-        "BradPitt",
-        "CliffBooth",
-        "Filipino",
-        "Netflix",
-        "FilipinoAccent"
-      ],
-      "youtubeDescription": "Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix\nBrad Pitt showcases a surprising Filipino accent in his upcoming 2026 film Cliff Booth, now streaming on Netflix.\nReported via Interaksyon.\nFollow @qabid1 for fast daily world news.\n#DingdongDantes #BradPitt #CliffBooth #Netflix #FilipinoAccent #Entertainment #MovieNews #Trending #StreamingNow #Celebrity #shorts #viral",
-      "videoQueries": [
-        "Brad Pitt accent video",
-        "Dingdong Dantes film interview",
-        "Cliff Booth film scenes",
-        "Netflix trending movies",
-        "Dingdong Dantes interview speech news",
-        "Dingdong Dantes Brad Pitt impresses news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Brad Pitt impresses with Filipino accent in Cliff Booth",
-          "layout": "full",
-          "videoQuery": "Brad Pitt accent video",
-          "speakerName": "Brad Pitt",
-          "speakerRole": "actor",
-          "subjects": [
-            {
-              "name": "Brad Pitt",
-              "role": "American actor (born 1963)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Cliff Booth",
-              "role": "2026 film by David Fincher",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Filipino actor Dingdong Dantes reacts to Pitt accent",
-          "layout": "full",
-          "videoQuery": "Dingdong Dantes film interview",
-          "speakerName": "Dingdong Dantes",
-          "speakerRole": "actor and filmmaker",
-          "subjects": [
-            {
-              "name": "Dingdong Dantes",
-              "role": "Filipino actor and filmmaker (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dingdong_Dantes_-_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Brad Pitt",
-              "role": "American actor (born 1963)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Cliff Booth film streams on Netflix worldwide",
-          "layout": "full",
-          "videoQuery": "Cliff Booth film scenes",
-          "speakerName": "Cliff Booth",
-          "speakerRole": "2026 film by David Fincher",
-          "subjects": [
-            {
-              "name": "Cliff Booth",
-              "role": "2026 film by David Fincher",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2320,6 +2777,18 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_fab17f77bd",
+      "headline": "Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/AcgJKs-9ZJ8",
+      "usedSourceVideoIds": [
+        "dm:xbc6qpe"
+      ],
+      "finishedAt": "2026-12-29T00:28:59.660Z"
+    },
     {
       "id": "wn_4525e5f67a",
       "headline": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win",
