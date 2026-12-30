@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_mya1xz5b_a050",
+    "createdAt": "2026-12-30T11:28:56.111Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/219b12aa-b681-41fd-87fe-3558a4f4e90d/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/HumbleMuddyFlyTBTacoLeft-xO-3YGYZ2hilPVyY",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:HumbleMuddyFlyTBTacoLeft-xO-3YGYZ2hilPVyY",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/HumbleMuddyFlyTBTacoLeft-xO-3YGYZ2hilPVyY",
+      "videoId": "2967135881",
+      "vodOffset": 18190,
+      "createdAt": "2026-12-29T17:39:23Z",
+      "gameId": "509658",
+      "titleKey": "kai-cenat::davis-tried-shut-down-kai-s-party",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "Davis tried to SHUT DOWN Kai's party 😂",
+      "viewCount": 25,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/219b12aa-b681-41fd-87fe-3558a4f4e90d/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:MushyReliableYakBudBlast-4ceevMbatZLzOqo4",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/MushyReliableYakBudBlast-4ceevMbatZLzOqo4",
+        "videoId": "2967135881",
+        "vodOffset": 960,
+        "createdAt": "2026-12-29T17:37:14Z",
+        "gameId": "509658",
+        "titleKey": "kai-cenat::kai-asked-him-what-he-wants-christmas",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "Kai asked him what he wants for Christmas 🥹",
+        "viewCount": 16,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a305d4bc-b4cb-4e86-95bd-b5a869cb1b82/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Davis tried to SHUT DOWN Kai's party 🤯 #shorts",
+      "hookHeadline": "DAVIS TRIED TO SHUT DOWN KAI'S PARTY",
+      "thumbKicker": "KAI CENAT",
+      "thumbHeadline": "I'M GONNA GET",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Kai Cenat reacting intensely to \"Davis tried to SHUT DOWN Kai's party\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT",
+        "mainTitle": "I'M GONNA",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat in a bespoke editorial portrait pose with warm rim lighting matching \"I'm gonna get my\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 34,
+          "endSec": 54,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 8.5,
+          "endSec": 28.5,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Kai Cenat just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "I'M GONNA GET"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "I'M GONNA GET"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Kai Cenat caught everyone off guard — watch until the end!\nCredit: @KAICENAT on TWITCH\nSource: https://www.twitch.tv/kaicenat/clip/HumbleMuddyFlyTBTacoLeft-xO-3YGYZ2hilPVyY\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KaiCenat #Davis #fyp #news"
+    }
+  },
+  {
     "id": "prop_my9fkvp0_a6d9",
     "createdAt": "2026-12-30T01:02:53.556Z",
     "status": "PENDING",
@@ -3887,125 +4035,5 @@
     },
     "publishedAt": "2026-12-21T14:45:46.039Z",
     "youtubeUrl": "https://www.youtube.com/shorts/C7dozkb5m0U"
-  },
-  {
-    "id": "prop_mxwpf9as_1727",
-    "createdAt": "2026-12-21T03:17:27.125Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/90ae22fb-d387-4ff8-9851-40b6efd03d2b/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/AltruisticGrotesqueOysterCharlietheUnicorn-SedPL8CwDDQUx3YN",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:AltruisticGrotesqueOysterCharlietheUnicorn-SedPL8CwDDQUx3YN",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/AltruisticGrotesqueOysterCharlietheUnicorn-SedPL8CwDDQUx3YN",
-      "videoId": "2964358305",
-      "vodOffset": 5402,
-      "createdAt": "2026-12-20T22:35:40Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::duke-was-lost-lmaoooo",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "duke was lost lmaoooo",
-      "viewCount": 89,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/90ae22fb-d387-4ff8-9851-40b6efd03d2b/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis Had The Weirdest Encounter In Public 💀 #shorts",
-      "hookHeadline": "STRANGER LEAVES DUKE COMPLETELY BAFFLED",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "STRANGER CONFRONTATION",
-      "thumbPill": "AWKWARD MOMENT",
-      "thumbScenePrompt": "Duke Dennis looking completely bewildered and baffled in a dark moody supermarket aisle under dramatic cinematic rim lighting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "HE FROZE",
-        "bottomLine": "ZERO EXPLANATION",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Duke Dennis wearing a dark streetwear hoodie looking frozen in disbelief, illuminated by dramatic cold overhead spotlighting with dark blurred store shelves behind him."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 9.7,
-          "endSec": 51.7,
-          "reason": "awkward store interaction asking for candy canes"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Duke Dennis ran into the weirdest stranger on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "STRANGER CONFRONTATION"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "STRANGER CONFRONTATION"
-        }
-      ],
-      "hookReason": "The hilarious awkwardness of Duke mistaking a stranger's phone conversation creates instant tension and comedic payoff.",
-      "youtubeDescription": "Duke Dennis experiences the most awkward stranger interaction while searching for candy canes.\n\nCredit: @DUKE on TWITCH\n\n#dukedennis #twitch #irl #streamer #funny #shorts #qab"
-    },
-    "publishedAt": "2026-12-21T14:45:59.942Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/v1h86b4OEP4"
   }
 ]

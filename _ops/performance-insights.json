@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T01:01:50.663Z",
-  "totalVideos": 233,
-  "totalViews": 43303,
-  "avgViews": 186,
+  "updatedAt": "2026-12-30T11:27:48.468Z",
+  "totalVideos": 234,
+  "totalViews": 43379,
+  "avgViews": 185,
   "topFormats": [
     {
       "name": "ranking",
@@ -23,10 +23,10 @@
     {
       "name": "clip",
       "count": 97,
-      "totalViews": 24903,
+      "totalViews": 24930,
       "avgViews": 257,
       "avgLikes": 3,
-      "likeRatePct": 1.21
+      "likeRatePct": 1.22
     },
     {
       "name": "comparison",
@@ -38,21 +38,21 @@
     },
     {
       "name": "news",
-      "count": 121,
-      "totalViews": 13025,
-      "avgViews": 108,
+      "count": 122,
+      "totalViews": 13074,
+      "avgViews": 107,
       "avgLikes": 1,
-      "likeRatePct": 1.27
+      "likeRatePct": 1.26
     }
   ],
   "topStreamers": [
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9653,
-      "avgViews": 4827,
-      "avgLikes": 56,
-      "likeRatePct": 1.15
+      "totalViews": 9662,
+      "avgViews": 4831,
+      "avgLikes": 57,
+      "likeRatePct": 1.17
     },
     {
       "name": "Lee Majors",
@@ -102,10 +102,10 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8587,
-      "likes": 104,
+      "views": 8596,
+      "likes": 106,
       "comments": 1,
-      "likeRatePct": 1.21,
+      "likeRatePct": 1.23,
       "publishedAt": "2026-12-13T22:26:57Z"
     },
     {
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-13T20:01:35Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4827 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8587 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4831 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8596 views)."
 }

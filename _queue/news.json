@@ -1,6 +1,589 @@
 {
-  "updatedAt": "2026-12-30T01:07:29.936Z",
+  "updatedAt": "2026-12-30T11:32:40.875Z",
   "stories": [
+    {
+      "id": "wn_aa78e7d03e",
+      "category": "world",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
+      "hookHeadline": "WREATHS ACROSS AMERICA LAUNCHES 2027 TWO-FOR-ONE MATCHING CA",
+      "viralTitle": "Wreaths Across America 2027 matching campaign #shorts",
+      "summary": "Wreaths Across America announces a two-for-one matching donation drive for its 2027 campaign.",
+      "sourceName": "KQEN News Radio",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNM1kzOGhfR2xROWkwQUxnazU4Q1l3UGJoa0pSajYxRHV2aHJJOTdPZDZxV0RzQlRvYmFGbkk5dVRHUG1IekpoYkdXT3FMRmxuLVFYWV8wRVVsTElyaVU0aGljM0tab0tfRWNNcFBFNkpJNFd5QzRLUTNsem9XOW1LWkpSUTdZenpGMmNJR3RlaHZiMS1hU0N5YmpHUU9ZSjVUSDU3WlBvUms?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 11:29:22 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "America",
+      "createdAt": "2026-12-30T11:32:36.264Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "WREATHS ACROSS AMERICA",
+          "canonicalTitle": "Wreaths Across America",
+          "role": "American non-profit organization",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#WreathsAcrossAmerica",
+        "#VeteransDay",
+        "#NonProfit",
+        "#Donate",
+        "#America",
+        "#MemorialDay",
+        "#Honor",
+        "#Support",
+        "#Shorts",
+        "#GivingTuesday",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "WREATHS ACROSS AMERICA",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "WREATHSACROSSAMERICA",
+        "fyp",
+        "news",
+        "WreathsAcrossAmerica",
+        "VeteransDay",
+        "NonProfit",
+        "Donate"
+      ],
+      "youtubeDescription": "WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN\nWreaths Across America announces a two-for-one matching donation drive for its 2027 campaign.\nReported via KQEN News Radio.\nFollow @qabid1 for fast daily world news.\n#WreathsAcrossAmerica #VeteransDay #NonProfit #Donate #America #MemorialDay #Honor #Support #Shorts #GivingTuesday #shorts #viral",
+      "videoQueries": [
+        "Wreaths Across America 2027 campaign launch",
+        "Wreaths Across America matching donation drive",
+        "Wreaths Across America 2027 veterans honor",
+        "Wreaths Across America matching donation video",
+        "Wreath laying ceremony 2027",
+        "American non-profit fundraising initiative"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Wreaths Across America launches 2027 two-for-one matching campaign",
+          "layout": "full",
+          "videoQuery": "Wreaths Across America 2027 campaign launch",
+          "speakerName": "Wreaths Across America",
+          "speakerRole": "American non-profit organization",
+          "subjects": [
+            {
+              "name": "WREATHS ACROSS AMERICA",
+              "role": "American non-profit organization",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Donations doubled through corporate and individual matching",
+          "layout": "full",
+          "videoQuery": "Wreaths Across America matching donation drive",
+          "speakerName": "Wreaths Across America",
+          "speakerRole": "American non-profit organization",
+          "subjects": [
+            {
+              "name": "WREATHS ACROSS AMERICA",
+              "role": "American non-profit organization",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Aim to honor fallen veterans with doubled wreath placements",
+          "layout": "full",
+          "videoQuery": "Wreaths Across America 2027 veterans honor",
+          "speakerName": "Wreaths Across America",
+          "speakerRole": "American non-profit organization",
+          "subjects": [
+            {
+              "name": "WREATHS ACROSS AMERICA",
+              "role": "American non-profit organization",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4e04aa2149",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
+      "hookHeadline": "MAN UTD VS SUNDERLAND: MARCUS RASHFORD 1+ SHOT ON TARGET",
+      "viralTitle": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS,  #shorts",
+      "summary": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
+      "sourceName": "The Sun",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUXRGZFljTVVTdFVad2dPcGNqWW9ULXZmTU1uNWhzRnVPSHNLbVEyb0JrRHZ1Yi1JMDQ0TWJQeEF2akZrQXFGTUE5dENJTWI5Wl9XZ0d2V1pUYUtlWWg0VTc5OHVzSmd4SWFTVXVhdERtWE5xaERzSklaMmNxZU52aTNuMkk2RnM?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 11:15:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Sunderland",
+      "createdAt": "2026-12-30T11:32:36.795Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marcus_Rashford_England_v_Ghana_23_June_2026-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Marcus Rashford",
+          "canonicalTitle": "Marcus Rashford",
+          "role": "English footballer (born 1997)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marcus_Rashford_England_v_Ghana_23_June_2026-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#MarcusRashford",
+        "#Sunderland",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Marcus Rashford",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "MarcusRashford",
+        "Sunderland",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets\n\nReported via The Sun.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #MarcusRashford #Sunderland #fyp #news",
+      "videoQueries": [
+        "Marcus Rashford interview speech news",
+        "Man Utd Sunderland Marcus Rashford news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets.",
+          "layout": "full",
+          "speakerName": "Marcus Rashford",
+          "speakerRole": "English footballer (born 1997)",
+          "subjects": [
+            {
+              "name": "Marcus Rashford",
+              "role": "English footballer (born 1997)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marcus_Rashford_England_v_Ghana_23_June_2026-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Marcus Rashford news footage",
+          "visualPrompt": "News broadcast footage for Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_253582985d",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
+      "hookHeadline": "ONLY FOOLS & SAFC X FOOTIESONGS: SUNDERLAND SONG OF THE ",
+      "viralTitle": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week #shorts",
+      "summary": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
+      "sourceName": "Howl.Link",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9mYllfbkRvTlp4d0gweHhPRXF5ZTlaSHhBRHRGMzd5TFZXRm1kR2UyMU9renpPMmVianpV?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 09:41:05 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Sunderland",
+      "createdAt": "2026-12-30T11:32:37.206Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Only_fools_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Only Fools",
+          "canonicalTitle": "Only Fools and Horses",
+          "role": "British television sitcom (1981–2003)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Only_fools_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#OnlyFools",
+        "#SunderlandSong",
+        "#Week",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Only Fools",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "OnlyFools",
+        "SunderlandSong",
+        "Week",
+        "fyp"
+      ],
+      "youtubeDescription": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week\n\nReported via Howl.Link.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #OnlyFools #SunderlandSong #Week #fyp",
+      "videoQueries": [
+        "Only Fools interview speech news",
+        "Only Fools SAFC FootieSongs Sunderland news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week.",
+          "layout": "full",
+          "speakerName": "Only Fools",
+          "speakerRole": "British television sitcom (1981–2003)",
+          "subjects": [
+            {
+              "name": "Only Fools",
+              "role": "British television sitcom (1981–2003)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Only_fools_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Only Fools news footage",
+          "visualPrompt": "News broadcast footage for Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5d1e3f04f3",
+      "category": "politics",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War",
+      "hookHeadline": "EGYPT’S EXPANDING GRIP ON SUDAN AND THE POLITICS OF A RE",
+      "viralTitle": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War #shorts",
+      "summary": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War",
+      "sourceName": "horn review",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3VmLV80M1NyY3lIY19ZbXVpZ09hakpUX1lOeTZkTnljNGVqU1J2T3gwdW9Vd1JodE1kMksxWXdXNXc5b2hjaWkxU080dmZrb1Y1U3ZyRE51UG41NnJ2T3lFMXpzNXZEU25QWFJ1LWsyY0N6U1dUb0Q0eTQ4UnByMXBlM1dUM2w5WU11UjFJUUZxOUVmQnFMakMzR1lBWUhsSXlKYm5iZC1mUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 11:02:27 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T11:32:37.583Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Soviet_advisers_planning_military_operations_Angola.jpg/500px-Soviet_advisers_planning_military_operations_Angola.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Regional Proxy War",
+          "canonicalTitle": "Proxy war",
+          "role": "Type of armed conflict between two states or n",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Soviet_advisers_planning_military_operations_Angola.jpg/500px-Soviet_advisers_planning_military_operations_Angola.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#RegionalProxyWar",
+        "#Egypt",
+        "#ExpandingGrip",
+        "#Sudan"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Regional Proxy War",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "RegionalProxyWar",
+        "Egypt",
+        "ExpandingGrip",
+        "Sudan"
+      ],
+      "youtubeDescription": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War\n\nReported via horn review.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #RegionalProxyWar #Egypt #ExpandingGrip #Sudan",
+      "videoQueries": [
+        "Regional Proxy War interview speech news",
+        "Egypt Expanding Grip Sudan and news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War.",
+          "layout": "full",
+          "speakerName": "Regional Proxy War",
+          "speakerRole": "Type of armed conflict between two states or n",
+          "subjects": [
+            {
+              "name": "Regional Proxy War",
+              "role": "Type of armed conflict between two states or n",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Soviet_advisers_planning_military_operations_Angola.jpg/500px-Soviet_advisers_planning_military_operations_Angola.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Regional Proxy War news footage",
+          "visualPrompt": "News broadcast footage for Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8673ead1fc",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
+      "hookHeadline": "LATEST SAMSUNG GALAXY S27 ULTRA RUMORS: RELEASE TIMELINE",
+      "viralTitle": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera cha #shorts",
+      "summary": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
+      "sourceName": "Mashable",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUDlab09KOHN1b2FGU1FyZDZDRzl4SDFRNURPb3Zrd05SMzR0MEJzdHQ1a2ozbHl1S3FUaUNqUjBQaTNDNm1XeHlWTW1YTktINHA2SnBfajlja1AzQ2MtMEZadjVTSzRXQnNobzZ1S2QzU2Z3Zlh3RUJMbzllZmhvRHhQM2daY1ZMdDZXVHk3WTdJTjEza2xDZzZQRExoelk?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 09:36:35 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T11:32:38.040Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_%282160p_50fps_VP9-96kbit_AAC%29-00.00.07.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Latest Samsung Galaxy",
+          "canonicalTitle": "Samsung Galaxy S25",
+          "role": "2025 flagship smartphones by Samsung Electroni",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_%282160p_50fps_VP9-96kbit_AAC%29-00.00.07.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#LatestSamsungGalaxy",
+        "#LatestSamsung",
+        "#Galaxy",
+        "#Ultra"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Latest Samsung Galaxy",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LatestSamsungGalaxy",
+        "LatestSamsung",
+        "Galaxy",
+        "Ultra"
+      ],
+      "youtubeDescription": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes\n\nReported via Mashable.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #LatestSamsungGalaxy #LatestSamsung #Galaxy #Ultra",
+      "videoQueries": [
+        "Latest Samsung Galaxy interview speech news",
+        "Latest Samsung Galaxy S27 Ultra news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes.",
+          "layout": "full",
+          "speakerName": "Latest Samsung Galaxy",
+          "speakerRole": "2025 flagship smartphones by Samsung Electroni",
+          "subjects": [
+            {
+              "name": "Latest Samsung Galaxy",
+              "role": "2025 flagship smartphones by Samsung Electroni",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_%282160p_50fps_VP9-96kbit_AAC%29-00.00.07.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Latest Samsung Galaxy news footage",
+          "visualPrompt": "News broadcast footage for Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b4629f5581",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Best of Billboard's Day in the Life: LE SSERAFIM, Jeezy, Kylie Cantrall & More",
+      "hookHeadline": "BEST OF BILLBOARD'S DAY IN THE LIFE: LE SSERAFIM, JEEZY,",
+      "viralTitle": "Best of Billboard's Day in the Life: LE SSERAFIM, Jeezy, Kylie Cantrall & More #shorts",
+      "summary": "Go behind the scenes with Billboard’s A Day in the Life series featuring LE SSERAFIM, Jeezy, Kylie Cantrall, and Leon Thomas. From BlizzCon in LA to Jingle Ball in Fort Worth, Camp Flog Gnaw, and Las Vegas, follow along as these artists prep, perform, and reflect on the moments that make tour and festival days unforget",
+      "sourceName": "Billboard",
+      "sourceUrl": "https://www.youtube.com/watch?v=fWCL1bp4fAM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=fWCL1bp4fAM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-29T18:11:45+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T11:32:38.281Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/fWCL1bp4fAM/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "LE SSERAFIM",
+          "canonicalTitle": "Le Sserafim",
+          "role": "South Korean girl group",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Le_Sserafim_at_2026_Golden_Disc_awards.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Kylie Cantrall",
+          "canonicalTitle": "Kylie Cantrall",
+          "role": "American actress (born 2005)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Kylie_Cantrall_3_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#LESSERAFIM",
+        "#KylieCantrall",
+        "#Best",
+        "#Billboard"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "LE SSERAFIM",
+        "Kylie Cantrall",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "LESSERAFIM",
+        "KylieCantrall",
+        "Best",
+        "Billboard"
+      ],
+      "youtubeDescription": "Best of Billboard's Day in the Life: LE SSERAFIM, Jeezy, Kylie Cantrall & More\n\nReported via Billboard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #LESSERAFIM #KylieCantrall #Best #Billboard",
+      "videoQueries": [
+        "LE SSERAFIM interview speech news",
+        "Best Billboard Day the Life news clip",
+        "Kylie Cantrall news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Best of Billboard's Day in the Life: LE SSERAFIM, Jeezy, Kylie Cantrall & More.",
+          "layout": "full",
+          "speakerName": "LE SSERAFIM",
+          "speakerRole": "South Korean girl group",
+          "subjects": [
+            {
+              "name": "LE SSERAFIM",
+              "role": "South Korean girl group",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Le_Sserafim_at_2026_Golden_Disc_awards.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "LE SSERAFIM news footage",
+          "visualPrompt": "News broadcast footage for Best of Billboard's Day in the Life: LE SSERAFIM, Jeezy, Kylie Cantrall & More",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_c508726aa9",
       "category": "world",
@@ -82,103 +665,6 @@
           ],
           "videoQuery": "Draymond Green news footage",
           "visualPrompt": "News broadcast footage for Draymond Green joining the Celtics is intriguing, but impractical (for now)",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_74ec78f925",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",
-      "hookHeadline": "EVERTON 0-0 MAN CITY: GERONIMO RULLI JUSTIFIES REPLACING",
-      "viralTitle": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as s #shorts",
-      "summary": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",
-      "sourceName": "Sky Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNLVJkRFFkTFdHSXdiVW9wOU9MTHBJN2ROLW05WEIwZUFDVXN1OFlOLXlBbXpUTFhVX0M5VzcwNDM1eFNrdEhxYWt2ajFHMVJvRXR1WF9OSy1uTGhVMExMeEFlbmx0NFBieEpmLWc2NUsyRGhMQXBzRHBPN0Nsd1F0V2c0MVI3QlBtSFhRTlFvRzZXSzVsV1BSTUxBUVZJeTlSN1IxWkg3Q3A1cWh4Zmlob3RSaFdtX2pVaEZGYjh2S3hlajF5UW1XUm9IcERhdkw1UlpOVTBhenEyUngxTnhHdw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 00:02:48 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Everton",
-      "createdAt": "2026-12-30T01:07:22.802Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Geronimo_Rulli_Argentina_v_Spain_19_July_2026-267_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Geronimo Rulli",
-          "canonicalTitle": "Gerónimo Rulli",
-          "role": "Argentine footballer (born 1992)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Geronimo_Rulli_Argentina_v_Spain_19_July_2026-267_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Gianluigi Donnarumma",
-          "canonicalTitle": "Gianluigi Donnarumma",
-          "role": "Italian footballer (born 1999)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Norway_Italy_-_June_2025_A_17_%28Gianluigi_Donnarumma%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#GeronimoRulli",
-        "#GianluigiDonnarumma",
-        "#Everton",
-        "#City"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Geronimo Rulli",
-        "Gianluigi Donnarumma",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "GeronimoRulli",
-        "GianluigiDonnarumma",
-        "Everton",
-        "City"
-      ],
-      "youtubeDescription": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point\n\nReported via Sky Sports.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #GeronimoRulli #GianluigiDonnarumma #Everton #City",
-      "videoQueries": [
-        "Geronimo Rulli interview speech news",
-        "Everton 0-0 Man City Geronimo news clip",
-        "Gianluigi Donnarumma news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point.",
-          "layout": "full",
-          "speakerName": "Geronimo Rulli",
-          "speakerRole": "Argentine footballer (born 1992)",
-          "subjects": [
-            {
-              "name": "Geronimo Rulli",
-              "role": "Argentine footballer (born 1992)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Geronimo_Rulli_Argentina_v_Spain_19_July_2026-267_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Geronimo Rulli news footage",
-          "visualPrompt": "News broadcast footage for Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1306,97 +1792,21 @@
       "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_47e47231d1",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed",
-      "hookHeadline": "RUSSIA AND CHINA REQUEST EMERGENCY UN SECURITY COUNCIL M",
-      "viralTitle": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on C #shorts",
-      "summary": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed",
-      "sourceName": "NewsCord",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPeENwX3gyYWxWZHhYSjhuSm9YSGp6SnVudG5PYlR3d3p3NXV5RTk0azdybVo1Qm1Ib21hVW1PbFdJSVJSRENOQTR1MG44eDhyVE1TMmhQNkpiU190SnVRVG1uQnRNZnp4RXdfYW9kdURGdGJBVW0wRWNQcGhXY2hJTl8xZldSWXNDS1JLeU1Kdmoxd01pb0w2UHVuTWxucFgwYzEwZVJuZFRmLTI2Mk84elNRN0NFRnZsZGlneDhPQU5uT3ZGUGowTnQ5Yms1U2JuXzhYOVFPVmVNa084ZHphMXE0aFl3M2k0NEg2Y1hhRkg4cnktMkFkazdtaw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 28 Dec 2026 22:20:24 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-29T00:29:12.423Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Emblem_of_the_United_Nations.svg/960px-Emblem_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "UN Security Council",
-          "canonicalTitle": "United Nations Security Council",
-          "role": "United Nations members responsible for draftin",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Emblem_of_the_United_Nations.svg/960px-Emblem_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#UNSecurityCouncil",
-        "#Russia",
-        "#ChinaRequest",
-        "#Emergency"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "UN Security Council",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "UNSecurityCouncil",
-        "Russia",
-        "ChinaRequest",
-        "Emergency"
-      ],
-      "youtubeDescription": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed\n\nReported via NewsCord.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #UNSecurityCouncil #Russia #ChinaRequest #Emergency",
-      "videoQueries": [
-        "UN Security Council interview speech news",
-        "Russia and China Request Emergency news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed.",
-          "layout": "full",
-          "speakerName": "UN Security Council",
-          "speakerRole": "United Nations members responsible for draftin",
-          "subjects": [
-            {
-              "name": "UN Security Council",
-              "role": "United Nations members responsible for draftin",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Emblem_of_the_United_Nations.svg/960px-Emblem_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "UN Security Council news footage",
-          "visualPrompt": "News broadcast footage for Russia and China Request Emergency UN Security Council Meeting Over US Attack on Cuba: who 53 outlets blamed",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_74ec78f925",
+      "headline": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/kur8Y64Xefg",
+      "usedSourceVideoIds": [
+        "dm:xc9lswu"
+      ],
+      "finishedAt": "2026-12-30T11:32:25.231Z"
+    },
     {
       "id": "wn_71680e9fba",
       "headline": "Olympians Anthony Davis and Draymond Green headline blockbuster year-end NBA trade",
