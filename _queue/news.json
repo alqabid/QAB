@@ -1,6 +1,586 @@
 {
-  "updatedAt": "2026-12-30T11:32:40.875Z",
+  "updatedAt": "2026-12-30T23:16:22.193Z",
   "stories": [
+    {
+      "id": "wn_ab1f273834",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
+      "hookHeadline": "PENN STATE'S QUINTON MARTIN JR. CHANNELS SAQUON BARKLEY IN M",
+      "viralTitle": "Penn State RB Quinton Martin Jr. channels Saquon Barkley #shorts",
+      "summary": "Penn State running back Quinton Martin Jr. delivered a Saquon Barkley-style performance during the Music City Bowl.",
+      "sourceName": "ClutchPoints",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTG1hcVVyS3ZHSkhmSXFXNVBUQUlyOXVUTnZNMXd5c1ltUVhjc3dzZlJRamJJR29mXzQ5UzJ2bE9kQ3U0UGNkdlJwZEVTWDFncUwyR09aUXF4SE5jdlBiaWt3TU5yR3kyLWJ5U1NKVGNVMXVJUEVyVGl5VHZRdDZlTW9zejJlRWYzNDBOQnBMdlFybFhYb0JjMzZLX3FiSG4yaEVudncxSkFiSjA4MWctNnNn?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 23:14:53 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Penn State",
+      "createdAt": "2026-12-30T23:16:16.044Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Saquon Barkley",
+          "canonicalTitle": "Saquon Barkley",
+          "role": "American football player (born 1997)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PennState",
+        "#CollegeFootball",
+        "#MusicCityBowl",
+        "#SaquonBarkley",
+        "#NFLDraft",
+        "#QuintonMartin",
+        "#RunningBack",
+        "#CollegeSports",
+        "#FootballHighlights",
+        "#B1G",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Saquon Barkley",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "SaquonBarkley",
+        "PennState",
+        "QuintonMartin",
+        "MusicCity",
+        "CollegeFootball",
+        "MusicCityBowl",
+        "NFLDraft"
+      ],
+      "youtubeDescription": "Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl\nPenn State running back Quinton Martin Jr. delivered a Saquon Barkley-style performance during the Music City Bowl.\nReported via ClutchPoints.\nFollow @qabid1 for fast daily world news.\n#PennState #CollegeFootball #MusicCityBowl #SaquonBarkley #NFLDraft #QuintonMartin #RunningBack #CollegeSports #FootballHighlights #B1G #shorts #viral",
+      "videoQueries": [
+        "Quinton Martin Jr. Music City Bowl run",
+        "Music City Bowl highlights 2024",
+        "Saquon Barkley vs Penn State",
+        "Penn State running back touchdown",
+        "Saquon Barkley interview speech news",
+        "Penn State Quinton Martin does news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Quinton Martin Jr. delivers Saquon Barkley-style run",
+          "layout": "full",
+          "videoQuery": "Quinton Martin Jr. Music City Bowl run",
+          "speakerName": "Quinton Martin Jr.",
+          "speakerRole": "Penn State Running Back",
+          "subjects": [
+            {
+              "name": "Saquon Barkley",
+              "role": "American football player (born 1997)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Music Bowl Bowl showcases dynamic rushing performance",
+          "layout": "full",
+          "videoQuery": "Music City Bowl highlights 2024",
+          "speakerName": "Quinton Martin Jr.",
+          "speakerRole": "Penn State Running Back",
+          "subjects": [
+            {
+              "name": "Saquon Barkley",
+              "role": "American football player (born 1997)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Impression draws immediate Saquon Barkley comparisons",
+          "layout": "full",
+          "videoQuery": "Saquon Barkley vs Penn State",
+          "speakerName": "Quinton Martin Jr.",
+          "speakerRole": "Penn State Running Back",
+          "subjects": [
+            {
+              "name": "Saquon Barkley",
+              "role": "American football player (born 1997)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_25b9d14657",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Premier League Explains Mings Red Card Against Liverpool",
+      "hookHeadline": "PREMIER LEAGUE EXPLAINS MINGS RED CARD AGAINST LIVERPOOL",
+      "viralTitle": "Premier League Explains Mings Red Card Against Liverpool #shorts",
+      "summary": "Premier League Explains Mings Red Card Against Liverpool",
+      "sourceName": "www.suaralandak.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB3WHRTX2tHbkJUeGVwdldxZnFadWlwWHIzUkY5LXNiV1A5bnFrN1ZmY1NWZHBMaXVRMGhjdkFSOFNWalluRVV2V2ZKWHN5QWFNblYxVjdZVGN3N2hjaHE0alJ6ME12QnIwV2ZRZ3l2aw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 23:02:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Mings",
+      "createdAt": "2026-12-30T23:16:17.789Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Gomel_2012_against_Liverpool_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Against Liverpool",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Gomel_2012_against_Liverpool_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#AgainstLiverpool",
+        "#PremierLeague",
+        "#ExplainsMings",
+        "#CardAgainst"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Against Liverpool",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "AgainstLiverpool",
+        "PremierLeague",
+        "ExplainsMings",
+        "CardAgainst"
+      ],
+      "youtubeDescription": "Premier League Explains Mings Red Card Against Liverpool\n\nReported via www.suaralandak.co.id.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #AgainstLiverpool #PremierLeague #ExplainsMings #CardAgainst",
+      "videoQueries": [
+        "Against Liverpool interview speech news",
+        "Premier League Explains Mings Red news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Premier League Explains Mings Red Card Against Liverpool.",
+          "layout": "full",
+          "speakerName": "Against Liverpool",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Against Liverpool",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Gomel_2012_against_Liverpool_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Against Liverpool news footage",
+          "visualPrompt": "News broadcast footage for Premier League Explains Mings Red Card Against Liverpool",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_db0151bcea",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Mama June: From Not to Hot Season 9 SNEAK PEEK | Josh SNAPS at Pumpkin Over Coparenting (Exclusive)",
+      "hookHeadline": "MAMA JUNE: FROM NOT TO HOT SEASON 9 SNEAK PEEK | JOSH SN",
+      "viralTitle": "Mama June: From Not to Hot Season 9 SNEAK PEEK | Josh SNAPS at Pumpkin Over Copare #shorts",
+      "summary": "Josh and Pumpkin are at war over Mama June's place in their coparenting relationship as the exes try to move on peacefully with other people. Season 9 of 'Mama June: From Not to Hot' premieres Friday, Jan. 1, streaming exclusively on All Reality and airing the same day on We TV at 9 p.m. ET/PT More from Entertainment T",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=V8jwxnmj25o",
+      "videoRefUrl": "https://www.youtube.com/watch?v=V8jwxnmj25o",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-30T22:00:08+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T23:16:18.721Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/V8jwxnmj25o/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Mama June",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Mama_Fofo%27s_Greek_Kitchen_-_The_Garage_Food_Hall_-_June_2022_-_Sarah_Stierch_03.jpg/1280px-Mama_Fofo%27s_Greek_Kitchen_-_The_Garage_Food_Hall_-_June_2022_-_Sarah_Stierch_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "SNEAK PEEK",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Rogers_Place_Sneak_Peek_%2824052957119%29.jpg/1280px-Rogers_Place_Sneak_Peek_%2824052957119%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#MamaJune",
+        "#SNEAKPEEK",
+        "#From",
+        "#Season"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Mama June",
+        "SNEAK PEEK",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MamaJune",
+        "SNEAKPEEK",
+        "From",
+        "Season"
+      ],
+      "youtubeDescription": "Mama June: From Not to Hot Season 9 SNEAK PEEK | Josh SNAPS at Pumpkin Over Coparenting (Exclusive)\n\nReported via Entertainment Tonight.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MamaJune #SNEAKPEEK #From #Season",
+      "videoQueries": [
+        "Mama June interview speech news",
+        "Mama June From Not Hot news clip",
+        "SNEAK PEEK news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Mama June: From Not to Hot Season 9 SNEAK PEEK | Josh SNAPS at Pumpkin Over Coparenting (Exclusive).",
+          "layout": "full",
+          "speakerName": "Mama June",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Mama June",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Mama_Fofo%27s_Greek_Kitchen_-_The_Garage_Food_Hall_-_June_2022_-_Sarah_Stierch_03.jpg/1280px-Mama_Fofo%27s_Greek_Kitchen_-_The_Garage_Food_Hall_-_June_2022_-_Sarah_Stierch_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Mama June news footage",
+          "visualPrompt": "News broadcast footage for Mama June: From Not to Hot Season 9 SNEAK PEEK | Josh SNAPS at Pumpkin Over Coparenting (Exclusive)",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2b5d0528e3",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "China joins global condemnation of US attack as Trump vows a 'free Cuba'",
+      "hookHeadline": "CHINA JOINS GLOBAL CONDEMNATION OF US ATTACK AS TRUMP VO",
+      "viralTitle": "China joins global condemnation of US attack as Trump vows a 'free Cuba' #shorts",
+      "summary": "China joins global condemnation of US attack as Trump vows a 'free Cuba'",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQd19DMlhwV1FnZ1ZCNjhDWE1pdV8xN1NXYWtCY3I3cWNhMG1kWUYxMEVBdDVGMEx5bWlaT1pUV1hWNGRSMFhZa2g1WEw1U1RUWjRUbVA3RmVHMFRyeVp2NjlTUExCS1VleXUtTjc5aTNPbm9oZ0U5dnh1dXF5NDhRODU0WEhLdl9JRVZqb1JFQWlFQQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 22:31:55 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T23:16:18.921Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Trump",
+        "#China",
+        "#Cuba",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "China",
+        "Cuba",
+        "fyp"
+      ],
+      "youtubeDescription": "China joins global condemnation of US attack as Trump vows a 'free Cuba'\n\nReported via Yahoo.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Trump #China #Cuba #fyp",
+      "videoQueries": [
+        "Trump interview speech news",
+        "China joins global condemnation attack news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "China joins global condemnation of US attack as Trump vows a 'free Cuba'.",
+          "layout": "full",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States (2017–2021; sin",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Trump news footage",
+          "visualPrompt": "News broadcast footage for China joins global condemnation of US attack as Trump vows a 'free Cuba'",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ad300603d0",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Snapchat owners to pay up to $500m over claims platform harmed teens",
+      "hookHeadline": "SNAPCHAT OWNERS TO PAY UP TO $500M OVER CLAIMS PLATFORM ",
+      "viralTitle": "Snapchat owners to pay up to $500m over claims platform harmed teens #shorts",
+      "summary": "The owners of Snapchat have settled a lawsuit brought by US states ‌over claims the social media platform was designed to make young users addicted.",
+      "sourceName": "Sky News Tech",
+      "sourceUrl": "https://news.sky.com/story/snapchat-owners-settle-lawsuit-over-claims-platform-harmed-teens-mental-health-13625976",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 14:14:00 +0000",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T23:16:18.921Z",
+      "heroImageUrl": "https://e3.365dm.com/25/11/1920x1080/skynews-snapchat-facebook_7087173.jpg?20251120225135",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Snapchat",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Snapchat",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Snapchat owners to pay up to $500m over claims platform harmed teens\n\nReported via Sky News Tech.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Snapchat #fyp #news",
+      "videoQueries": [
+        "Snapchat owners pay 500m over news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Snapchat owners to pay up to $500m over claims platform harmed teens.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Sky News Tech",
+          "subjects": [],
+          "videoQuery": "snapchat owners 500m claims news footage",
+          "visualPrompt": "News broadcast footage for Snapchat owners to pay up to $500m over claims platform harmed teens",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8a8b9da9d7",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Why 'The Fall Off' is one of the Best Albums of 2026",
+      "hookHeadline": "WHY 'THE FALL OFF' IS ONE OF THE BEST ALBUMS OF 2026",
+      "viralTitle": "Why 'The Fall Off' is one of the Best Albums of 2026 #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=d-wQZU2wHJE",
+      "videoRefUrl": "https://www.youtube.com/watch?v=d-wQZU2wHJE",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-30T22:00:33+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-30T23:16:19.571Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/d-wQZU2wHJE/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Fall Off",
+          "canonicalTitle": "The Fall-Off",
+          "role": "2026 studio album by J. Cole",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8b/TheFallOff.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#FallOff",
+        "#Fall",
+        "#BestAlbums",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Fall Off",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "FallOff",
+        "Fall",
+        "BestAlbums",
+        "fyp"
+      ],
+      "youtubeDescription": "Why 'The Fall Off' is one of the Best Albums of 2026\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #FallOff #Fall #BestAlbums #fyp",
+      "videoQueries": [
+        "Fall Off interview speech news",
+        "Why The Fall Off one news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Why 'The Fall Off' is one of the Best Albums of 2026.",
+          "layout": "full",
+          "speakerName": "Fall Off",
+          "speakerRole": "2026 studio album by J. Cole",
+          "subjects": [
+            {
+              "name": "Fall Off",
+              "role": "2026 studio album by J. Cole",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8b/TheFallOff.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Fall Off news footage",
+          "visualPrompt": "News broadcast footage for Why 'The Fall Off' is one of the Best Albums of 2026",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "Fall Off",
+          "speakerRole": "2026 studio album by J. Cole",
+          "subjects": [
+            {
+              "name": "Fall Off",
+              "role": "2026 studio album by J. Cole",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8b/TheFallOff.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "fall best albums 2026 news",
+          "visualPrompt": "Direct news footage showing key figures in Why 'The Fall Off' is one of the Best Albums of 2026",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_aa78e7d03e",
       "category": "world",
@@ -130,95 +710,6 @@
         }
       ],
       "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4e04aa2149",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
-      "hookHeadline": "MAN UTD VS SUNDERLAND: MARCUS RASHFORD 1+ SHOT ON TARGET",
-      "viralTitle": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS,  #shorts",
-      "summary": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
-      "sourceName": "The Sun",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUXRGZFljTVVTdFVad2dPcGNqWW9ULXZmTU1uNWhzRnVPSHNLbVEyb0JrRHZ1Yi1JMDQ0TWJQeEF2akZrQXFGTUE5dENJTWI5Wl9XZ0d2V1pUYUtlWWg0VTc5OHVzSmd4SWFTVXVhdERtWE5xaERzSklaMmNxZU52aTNuMkk2RnM?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 11:15:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Sunderland",
-      "createdAt": "2026-12-30T11:32:36.795Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marcus_Rashford_England_v_Ghana_23_June_2026-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Marcus Rashford",
-          "canonicalTitle": "Marcus Rashford",
-          "role": "English footballer (born 1997)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marcus_Rashford_England_v_Ghana_23_June_2026-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#MarcusRashford",
-        "#Sunderland",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Marcus Rashford",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "MarcusRashford",
-        "Sunderland",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets\n\nReported via The Sun.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #MarcusRashford #Sunderland #fyp #news",
-      "videoQueries": [
-        "Marcus Rashford interview speech news",
-        "Man Utd Sunderland Marcus Rashford news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets.",
-          "layout": "full",
-          "speakerName": "Marcus Rashford",
-          "speakerRole": "English footballer (born 1997)",
-          "subjects": [
-            {
-              "name": "Marcus Rashford",
-              "role": "English footballer (born 1997)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marcus_Rashford_England_v_Ghana_23_June_2026-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Marcus Rashford news footage",
-          "visualPrompt": "News broadcast footage for Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1660,141 +2151,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_67a19a0003",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "St Thomas duo charged after woman allegedly bitten and scalded with boiling water",
-      "hookHeadline": "WOMAN ALLEGEDLY SCALDED WITH BOILING WATER",
-      "viralTitle": "Woman Scalded With Boiling Water In St Thomas #shorts",
-      "summary": "A duo in St Thomas was charged after a woman was allegedly bitten and scalded with boiling water.",
-      "sourceName": "Jamaica Gleaner",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcEVBWDcweDR6V3B0dUYwYV9ldlpPSl9sQmFWS1RFejA3ZlQ3TU84Ty1xUTVFdzk0Q2ItUm51Nmh5RkxGM05IbHZGa05Tc09TYWh6eXhncFZTWkVXU1pHQTBmZjJQWlFaeHBHd3Q2OTJ3eVZvUW80ZC1Mekk1VjY2anJSdUc4b1d2MmFZaDZqd3BWMEVmLWZNclhaSGE2cUVOa2xTOUxOLWxENkdyRWxUMm5WOUJEcHVOaXBhNW1qY19pS3EzWmVYSW5ILUUwRjB1RWc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 29 Dec 2026 00:09:02 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-29T00:29:05.322Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "St Thomas",
-          "canonicalTitle": "Thomas Aquinas",
-          "role": "Italian Dominican friar and philosopher (1225–",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#StThomas",
-        "#BreakingNews",
-        "#JamaicaGleaner",
-        "#CrimeAlert",
-        "#WorldNews",
-        "#Justice",
-        "#NewsShorts",
-        "#Safety",
-        "#Jamaica",
-        "#ViralNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "St Thomas",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "StThomas",
-        "Thomas",
-        "fyp",
-        "news",
-        "BreakingNews",
-        "JamaicaGleaner",
-        "CrimeAlert"
-      ],
-      "youtubeDescription": "St Thomas duo charged after woman allegedly bitten and scalded with boiling water\nA duo in St Thomas was charged after a woman was allegedly bitten and scalded with boiling water.\nReported via Jamaica Gleaner.\nFollow @qabid1 for fast daily world news.\n#StThomas #BreakingNews #JamaicaGleaner #CrimeAlert #WorldNews #Justice #NewsShorts #Safety #Jamaica #ViralNews #shorts #viral",
-      "videoQueries": [
-        "St Thomas duo police charging",
-        "Woman scalded boiling water injury",
-        "Jamaica Gleaner legal charges report",
-        "St Thomas police charging suspect",
-        "Woman scalded boiling water incident",
-        "Jamaica Gleaner crime report"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "A St Thomas duo charged after a woman allegedly bitten and scalded.",
-          "layout": "full",
-          "videoQuery": "St Thomas duo police charging",
-          "speakerName": "St Thomas",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "St Thomas",
-              "role": "Italian Dominican friar and philosopher (1225–",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Police officers escorting two suspects in handcuffs through a Jamaican street, daylight, serious atmosphere.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The alleged attack involved biting the victim and scalding her with boiling water.",
-          "layout": "full",
-          "videoQuery": "Woman scalded boiling water injury",
-          "speakerName": "St Thomas",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "St Thomas",
-              "role": "Italian Dominican friar and philosopher (1225–",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of a hand showing red, irritated skin, implying a burn injury, medical context.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Jamaica Gleaner reports the pair has now been formally charged with these offenses.",
-          "layout": "full",
-          "videoQuery": "Jamaica Gleaner legal charges report",
-          "speakerName": "St Thomas",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "St Thomas",
-              "role": "Italian Dominican friar and philosopher (1225–",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/3840px-St-thomas-aquinasFXD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Newspaper masthead 'Jamaica Gleaner' with a gavel striking a sound block, symbolizing legal action.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_4e04aa2149",
+      "headline": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/CtK2soSbAyU",
+      "usedSourceVideoIds": [
+        "dm:xar7hq6"
+      ],
+      "finishedAt": "2026-12-30T23:16:07.001Z"
+    },
     {
       "id": "wn_74ec78f925",
       "headline": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",

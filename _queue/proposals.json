@@ -1,5 +1,141 @@
 [
   {
+    "id": "prop_myar0qyx_1f24",
+    "createdAt": "2026-12-30T23:10:55.881Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1b48458f-9007-4c0d-8b37-4ffc323acc6d/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/SwissInquisitiveSowTwitchRaid-7FUdiFxf2eCWE5YK",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:SwissInquisitiveSowTwitchRaid-7FUdiFxf2eCWE5YK",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/SwissInquisitiveSowTwitchRaid-7FUdiFxf2eCWE5YK",
+      "videoId": "2967908736",
+      "vodOffset": 10801,
+      "createdAt": "2026-12-30T15:48:23Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::duke-s-laugh",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "DUKE’S LAUGH😭😂",
+      "viewCount": 2,
+      "durationSec": 14.3,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1b48458f-9007-4c0d-8b37-4ffc323acc6d/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:VenomousShinyRadicchioCclamChamp-gUpdib6U26gJPcsa",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/VenomousShinyRadicchioCclamChamp-gUpdib6U26gJPcsa",
+        "videoId": "2967908736",
+        "vodOffset": 7602,
+        "createdAt": "2026-12-29T15:18:12Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "fax",
+        "viewCount": 6,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/27f7d030-d53a-4bc9-9b0c-04bb6bf597af/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "DUKES LAUGH 🤯 #shorts",
+      "hookHeadline": "DUKES LAUGH",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "NOW THAT MAKE",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Duke Dennis reacting intensely to \"DUKES LAUGH\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "NOW MAKE",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a bespoke editorial portrait pose with warm rim lighting matching \"Now that make up\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 11.72,
+          "reason": "speech highlight"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Duke Dennis just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 18,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "NOW THAT MAKE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "NOW THAT MAKE"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Duke Dennis caught everyone off guard — watch until the end!\nCredit: @DUKE on TWITCH\nSource: https://www.twitch.tv/duke/clip/SwissInquisitiveSowTwitchRaid-7FUdiFxf2eCWE5YK\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DukeDennis #fyp #news"
+    }
+  },
+  {
     "id": "prop_mya1xz5b_a050",
     "createdAt": "2026-12-30T11:28:56.111Z",
     "status": "PENDING",
@@ -3875,165 +4011,5 @@
     },
     "publishedAt": "2026-12-22T12:41:51.435Z",
     "youtubeUrl": "https://www.youtube.com/shorts/vat4uYBRrAY"
-  },
-  {
-    "id": "prop_mxx6z9t3_1b82",
-    "createdAt": "2026-12-21T11:28:54.375Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0f571758-db39-41ea-bf96-3502db14b7dd/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/RoundModernTofuSoonerLater-VmfBBFfG2DJVyIVR",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:RoundModernTofuSoonerLater-VmfBBFfG2DJVyIVR",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/RoundModernTofuSoonerLater-VmfBBFfG2DJVyIVR",
-      "videoId": "2964358305",
-      "vodOffset": 9418,
-      "createdAt": "2026-12-20T23:42:37Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::house-looks-like-ice-cream-sandwich",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "The house looks like a ice cream sandwich 😂",
-      "viewCount": 27,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0f571758-db39-41ea-bf96-3502db14b7dd/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:FastOilyPotDendiFace-N3m0q7qgyfgdS_sf",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/duke/clip/FastOilyPotDendiFace-N3m0q7qgyfgdS_sf",
-        "videoId": "2964358305",
-        "vodOffset": 11794,
-        "createdAt": "2026-12-21T00:22:39Z",
-        "gameId": "509672",
-        "titleKey": "",
-        "streamerName": "Duke Dennis",
-        "streamerHandle": "@DUKE",
-        "platform": "TWITCH",
-        "title": "geeg",
-        "viewCount": 536,
-        "durationSec": 30,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/3a263bf2-90cb-4e76-8593-d9b2795ffdac/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis loses patience on stream 😂 #shorts",
-      "hookHeadline": "YOU LOOK FUCKING STUPID",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "ICE CREAM SANDWICH",
-      "thumbPill": "PURE CHAOS",
-      "thumbScenePrompt": "Cinematic dark documentary studio lighting featuring Duke Dennis looking annoyed in a modern minimalist room, dramatic rim lighting, moody shadows.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "ICE CREAM",
-        "bottomLine": "PURE CHAOS",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Duke Dennis sitting in a modern room with a deadpan, frustrated expression, cinematic neon accent lighting."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 3.5,
-          "endSec": 13.5,
-          "reason": "intense confrontation hook"
-        },
-        {
-          "startSec": 15,
-          "endSec": 23,
-          "reason": "funny ice cream sandwich comparison"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 8,
-          "endSec": 13.9,
-          "reason": "comedic genuine frustration rant"
-        },
-        {
-          "startSec": 16,
-          "endSec": 29.5,
-          "reason": "hilarious food quality complaint"
-        }
-      ],
-      "introVoText": "Duke Dennis lost patience on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "ICE CREAM SANDWICH"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "ICE CREAM SANDWICH"
-        }
-      ],
-      "hookReason": "Viewers will stay to see what provoked Duke Dennis into calling someone out for looking stupid.",
-      "youtubeDescription": "Duke Dennis reacts and claps back on stream. Original stream by @DUKE on Twitch. #DukeDennis #shorts #twitch"
-    },
-    "publishedAt": "2026-12-21T14:45:46.039Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/C7dozkb5m0U"
   }
 ]
