@@ -1,6 +1,507 @@
 {
-  "updatedAt": "2026-12-31T12:00:34.417Z",
+  "updatedAt": "2026-12-31T19:27:43.295Z",
   "stories": [
+    {
+      "id": "wn_5bc257264a",
+      "category": "sports",
+      "region": "europe",
+      "newsStyle": "tabloid-brief",
+      "headline": "JJ Gabriel to Real Madrid confirmed: Man United make 'welfare' statement as Mauricio Pochettino suffers transfer blow",
+      "hookHeadline": "MAN UTD BLOCK JJ GABRIEL MOVE",
+      "viralTitle": "Pochettino Loses JJ Gabriel To Real Madrid Block #shorts",
+      "summary": "JJ Gabriel's move to Real Madrid is confirmed, but Man United issued a welfare statement blocking the transfer, delivering a blow to Mauricio Pochettino.",
+      "sourceName": "Sports Mole",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdW9qVDVtWGtVbHRIRUlNUm5ENUl5RkFpaWo4dVFZTGxQOUE3MVJORU02TVlpYTRJQm9YNU1QSXFpRzhDdVpCR1lxM0FCQ1JKWHhuVnpvaWM3aE16ZEJBOTZWTjlkNU1iWGM3X1ZPR0RSOWs2LUdHb3MyampvT251b3NKeWFBcXdHTWItQkhQcWxlaWVtZ182bnczLUdzdUt6MXYtNGZGS3BoUG1HZ1dFMFVjel9NRFRTNFVWanVrWFhUSnlBTi0yVmVSSUI3czNPOElhb2tOWDlVcWZzbWEzQ2FHNmM?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 19:16:22 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "JJ Gabriel",
+      "createdAt": "2026-12-31T19:27:23.417Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "JJ Gabriel",
+          "canonicalTitle": "JJ Gabriel",
+          "role": "English footballer (born 2010)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Real Madrid",
+          "canonicalTitle": "Real Madrid CF",
+          "role": "Association football club in Spain",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/330px-Real_Madrid_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#JJGabriel",
+        "#RealMadrid",
+        "#ManUtd",
+        "#Pochettino",
+        "#TransferNews",
+        "#Football",
+        "#Shorts",
+        "#SportsNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "JJ Gabriel",
+        "Real Madrid",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "JJGabriel",
+        "RealMadrid",
+        "Gabriel",
+        "United",
+        "ManUtd",
+        "Pochettino"
+      ],
+      "youtubeDescription": "JJ Gabriel to Real Madrid confirmed: Man United make 'welfare' statement as Mauricio Pochettino suffers transfer blow\nJJ Gabriel's move to Real Madrid is confirmed, but Man United issued a welfare statement blocking the transfer, delivering a blow to Mauricio Pochettino.\nReported via Sports Mole.\nFollow @qabid1 for fast daily world news.\n#JJGabriel #RealMadrid #ManUtd #Pochettino #TransferNews #Football #Shorts #SportsNews #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "JJ Gabriel Real Madrid transfer confirmation",
+        "Man United welfare statement JJ Gabriel",
+        "Mauricio Pochettino transfer blow reaction",
+        "JJ Gabriel Real Madrid transfer news",
+        "Man United JJ Gabriel welfare statement",
+        "JJ Gabriel English footballer profile"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "JJ Gabriel's move to Real Madrid is confirmed, shaking the transfer market.",
+          "layout": "full",
+          "videoQuery": "JJ Gabriel Real Madrid transfer confirmation",
+          "speakerName": "JJ Gabriel",
+          "speakerRole": "English footballer",
+          "subjects": [
+            {
+              "name": "JJ Gabriel",
+              "role": "English footballer (born 2010)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Real Madrid",
+              "role": "Association football club in Spain",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/330px-Real_Madrid_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Slow motion shot of JJ Gabriel in Real Madrid kit, stadium lights flaring, dramatic zoom.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Man United issued a formal 'welfare' statement to block the deal.",
+          "layout": "full",
+          "videoQuery": "Man United welfare statement JJ Gabriel",
+          "speakerName": "Man United",
+          "speakerRole": "Club Official",
+          "subjects": [
+            {
+              "name": "Real Madrid",
+              "role": "Association football club in Spain",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/330px-Real_Madrid_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of a press release document with 'WELFARE' stamped in red, background blurred office.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Mauricio Pochettino suffers a major transfer blow with the player gone.",
+          "layout": "full",
+          "videoQuery": "Mauricio Pochettino transfer blow reaction",
+          "speakerName": "Mauricio Pochettino",
+          "speakerRole": "Manager",
+          "subjects": [
+            {
+              "name": "JJ Gabriel",
+              "role": "English footballer (born 2010)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Mauricio Pochettino looking frustrated on the sidelines, arms crossed, low angle shot.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_26f5fa75cd",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect Song To Reminisce To On New Year’s Eve",
+      "hookHeadline": "TURNPIKE TROUBADOURS’ NEW YEAR’S ANTHEM",
+      "viralTitle": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect NYE Song #shorts",
+      "summary": "Turnpike Troubadours’ song “Ringing In The Year” is highlighted as the perfect track for New Year’s Eve reminiscence.",
+      "sourceName": "Whiskey Riff",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNM2FnRjhKVjJpd1dNc2Rub2xUaUFJTlYxVkVBemZHeDQtZlZDVG85WEZaTUFVUzMzR0JUNWM4X2tQXzRXTFJjZFJKSWI4dGh2Ukh5Sk41b0ZqQS11V29HSklQNlN0bDA4LUNzeXctdUhhMnJEVmtEY2ltamsyVnJEWEVwTldfeV9wRzJ6aEJVaWxuVlpCajN1LXJUbHQwUEw5cDM1eW1lSGtrd3EtT1V2VEtoX3Npc20wYXk4bm9Oc3lDdVhEVEtHRjg5akVIUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 18:39:48 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Happy New Year",
+      "createdAt": "2026-12-31T19:27:25.632Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Turnpike Troubadours",
+          "canonicalTitle": "Turnpike Troubadours",
+          "role": "American country music band",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Song To Reminisce",
+          "canonicalTitle": "Reminisce (song)",
+          "role": "1992 single by Mary J. Blige",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/Mary_J._Blige_-_Reminisce.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#TurnpikeTroubadours",
+        "#CountryMusic",
+        "#NewYearsEve",
+        "#CountrySongs",
+        "#MusicNews",
+        "#NYE2024",
+        "#RingingInTheYear",
+        "#WhiskeyRiff",
+        "#CountryVibes",
+        "#MusicShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Turnpike Troubadours",
+        "Song To Reminisce",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "TurnpikeTroubadours",
+        "SongToReminisce",
+        "Ringing",
+        "Year",
+        "CountryMusic",
+        "NewYearsEve",
+        "CountrySongs"
+      ],
+      "youtubeDescription": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect Song To Reminisce To On New Year’s Eve\nTurnpike Troubadours’ song “Ringing In The Year” is highlighted as the perfect track for New Year’s Eve reminiscence.\nReported via Whiskey Riff.\nFollow @qabid1 for fast daily world news.\n#TurnpikeTroubadours #CountryMusic #NewYearsEve #CountrySongs #MusicNews #NYE2024 #RingingInTheYear #WhiskeyRiff #CountryVibes #MusicShorts #shorts #viral",
+      "videoQueries": [
+        "Turnpike Troubadours Ringing In The Year release",
+        "Whiskey Riff Turnpike Troubadours review article",
+        "Turnpike Troubadours fans singing along concert",
+        "Turnpike Troubadours Ringing In The Year performance",
+        "Turnpike Troubadours New Year's Eve set",
+        "Turnpike Troubadours live concert crowd"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Turnpike Troubadours released “Ringing In The Year” as the definitive New Year’s Eve anthem.",
+          "layout": "full",
+          "videoQuery": "Turnpike Troubadours Ringing In The Year release",
+          "speakerName": "Turnpike Troubadours",
+          "speakerRole": "American country music band",
+          "subjects": [
+            {
+              "name": "Turnpike Troubadours",
+              "role": "American country music band",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic wide shot of Turnpike Troubadours performing live on a large concert stage with flashing lights and a massive crowd in the foreground.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Whiskey Riff names it the perfect song to reminisce to while counting down the year.",
+          "layout": "full",
+          "videoQuery": "Whiskey Riff Turnpike Troubadours review article",
+          "speakerName": "Whiskey Riff",
+          "speakerRole": "Music Publication",
+          "subjects": [
+            {
+              "name": "Song To Reminisce",
+              "role": "1992 single by Mary J. Blige",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/Mary_J._Blige_-_Reminisce.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Left side shows the Whiskey Riff logo and article header; Right side shows a slow-motion close-up of band members singing passionately.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans are queuing this track to celebrate the transition into the new year.",
+          "layout": "full",
+          "videoQuery": "Turnpike Troubadours fans singing along concert",
+          "speakerName": "Turnpike Troubadours",
+          "speakerRole": "American country music band",
+          "subjects": [
+            {
+              "name": "Turnpike Troubadours",
+              "role": "American country music band",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Energetic montage of concert attendees singing along, raising hands, and enjoying the live performance under night sky confetti.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e2339903b6",
+      "category": "politics",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
+      "hookHeadline": "OMAN THREATENS DEPORTATION OF 11 FORMER GUANTÁNAMO PRISONERS",
+      "viralTitle": "Oman Deports 11 Ex-Guantánamo Prisoners To Yemen #shorts",
+      "summary": "Oman threatens to deport 11 former Guantánamo prisoners to Yemen after six major outlets compared the situation.",
+      "sourceName": "NewsCord",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbVZSdnFSUnhaU0plc1lpRkc4YlVBSjNrSUh5QTVLVExmUk5TV2tkWEp3Mk9YOHdsU0R0aEZpaVpvWUNBUk5kT0R2b3F5TVpfSnVUeEdGaDVZaE1zZEctYjhYaUl5Y3N2emdGTW1UeXBONVdzOWdabWw1SU5yWW1FMmh3SDctVThxR241azQxQTg3Q1JzbmlmRVA5OWkxQnk5cExzRG16QkVFRy1OUlBxQzdGN3htejR6WDBDUUlsQUktZ2F5NW9HVEdsMUVyWU1XdGM1aWREMU53dw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 18:22:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-31T19:27:38.810Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Politics",
+        "#Guantanamo",
+        "#Oman",
+        "#Yemen",
+        "#Deportation",
+        "#HumanRights",
+        "#News",
+        "#Shorts",
+        "#WorldNews",
+        "#Justice",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "OmanThreatens",
+        "Deportation",
+        "FormerGuant",
+        "Prisoners",
+        "Politics",
+        "Guantanamo",
+        "Oman",
+        "Yemen",
+        "HumanRights"
+      ],
+      "youtubeDescription": "Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared\nOman threatens to deport 11 former Guantánamo prisoners to Yemen after six major outlets compared the situation.\nReported via NewsCord.\nFollow @qabid1 for fast daily world news.\n#Politics #Guantanamo #Oman #Yemen #Deportation #HumanRights #News #Shorts #WorldNews #Justice #shorts #viral",
+      "videoQueries": [
+        "Oman deportation Guantánamo prisoners Yemen",
+        "Six outlets compare Guantánamo prisoners Oman",
+        "Yemen exile former prisoners 2024",
+        "Guantánamo Bay legal status prisoners",
+        "Oman Yemen prisoner transfer update",
+        "11 former Guantánamo prisoners Oman"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Oman threatens deportation of 11 former Guantánamo prisoners",
+          "layout": "full",
+          "videoQuery": "Oman deportation Guantánamo prisoners Yemen",
+          "speakerName": "Oman Government",
+          "speakerRole": "Ministry of Interior",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Six major outlets compare the deportation threat",
+          "layout": "full",
+          "videoQuery": "Six outlets compare Guantánamo prisoners Oman",
+          "speakerName": "International Media",
+          "speakerRole": "News Outlets",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Prisoners face potential return to Yemen",
+          "layout": "full",
+          "videoQuery": "Yemen exile former prisoners 2024",
+          "speakerName": "Human Rights Watch",
+          "speakerRole": "Advocacy Group",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Legal status of prisoners remains uncertain",
+          "layout": "full",
+          "videoQuery": "Guantánamo Bay legal status prisoners",
+          "speakerName": "Legal Experts",
+          "speakerRole": "Analysts",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 5,
+          "text": "Oman enforces strict deportation policy",
+          "layout": "full",
+          "videoQuery": "Oman Yemen prisoner transfer update",
+          "speakerName": "Oman Authorities",
+          "speakerRole": "Government Spokesperson",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7b22ac0c1d",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "SZA Closes Out ‘SOS’ Era With ‘Low’ Music Video Featuring Travis Scott",
+      "hookHeadline": "SZA CLOSES OUT ‘SOS’ ERA WITH ‘LOW’ MUSIC VIDEO FEATURIN",
+      "viralTitle": "SZA Closes Out ‘SOS’ Era With ‘Low’ Music Video Featuring Travis Scott #shorts",
+      "summary": "SZA Closes Out ‘SOS’ Era With ‘Low’ Music Video Featuring Travis Scott",
+      "sourceName": "Decatur Radio",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNE1udVM4VGFGM0FlQ0hSc29zWW85RHVGWVhBQmVaUVNjUGE4aHNJd2ZIaDMwQzI5SjZBcXdBTXd4SkZaWWRQSVFXZ2ViN250V0JJVVNKbDJsTERweUFBMU1SSnVTcFprU3RGbDEyUDA4MnBRLU9PMERYeThsNzE0amZ1NGM3OTFZRVJOdU1yQUxyQ25PUEljSHFwNGZNOXRSckVoUVFKMG01X3M?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 15:18:14 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-31T19:27:40.337Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Travis Scott",
+          "canonicalTitle": "Travis Scott",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#TravisScott",
+        "#Closes",
+        "#With",
+        "#MusicVideo"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Travis Scott",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "Closes",
+        "With",
+        "MusicVideo"
+      ],
+      "youtubeDescription": "SZA Closes Out ‘SOS’ Era With ‘Low’ Music Video Featuring Travis Scott\n\nReported via Decatur Radio.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Closes #With #MusicVideo",
+      "videoQueries": [
+        "Travis Scott interview speech news",
+        "SZA Closes Out SOS Era news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "SZA Closes Out ‘SOS’ Era With ‘Low’ Music Video Featuring Travis Scott.",
+          "layout": "full",
+          "speakerName": "Travis Scott",
+          "speakerRole": "American rapper (born 1991)",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Travis Scott news footage",
+          "visualPrompt": "News broadcast footage for SZA Closes Out ‘SOS’ Era With ‘Low’ Music Video Featuring Travis Scott",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_216b882423",
       "category": "world",
@@ -532,78 +1033,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ad300603d0",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Snapchat owners to pay up to $500m over claims platform harmed teens",
-      "hookHeadline": "SNAPCHAT OWNERS TO PAY UP TO $500M OVER CLAIMS PLATFORM ",
-      "viralTitle": "Snapchat owners to pay up to $500m over claims platform harmed teens #shorts",
-      "summary": "The owners of Snapchat have settled a lawsuit brought by US states ‌over claims the social media platform was designed to make young users addicted.",
-      "sourceName": "Sky News Tech",
-      "sourceUrl": "https://news.sky.com/story/snapchat-owners-settle-lawsuit-over-claims-platform-harmed-teens-mental-health-13625976",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 14:14:00 +0000",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T23:16:18.921Z",
-      "heroImageUrl": "https://e3.365dm.com/25/11/1920x1080/skynews-snapchat-facebook_7087173.jpg?20251120225135",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Snapchat",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Snapchat",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Snapchat owners to pay up to $500m over claims platform harmed teens\n\nReported via Sky News Tech.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Snapchat #fyp #news",
-      "videoQueries": [
-        "Snapchat owners pay 500m over news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Snapchat owners to pay up to $500m over claims platform harmed teens.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Sky News Tech",
-          "subjects": [],
-          "videoQuery": "snapchat owners 500m claims news footage",
-          "visualPrompt": "News broadcast footage for Snapchat owners to pay up to $500m over claims platform harmed teens",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_aa78e7d03e",
       "category": "world",
       "region": "us",
@@ -736,94 +1165,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_253582985d",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
-      "hookHeadline": "ONLY FOOLS & SAFC X FOOTIESONGS: SUNDERLAND SONG OF THE ",
-      "viralTitle": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week #shorts",
-      "summary": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
-      "sourceName": "Howl.Link",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9mYllfbkRvTlp4d0gweHhPRXF5ZTlaSHhBRHRGMzd5TFZXRm1kR2UyMU9renpPMmVianpV?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 09:41:05 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Sunderland",
-      "createdAt": "2026-12-30T11:32:37.206Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Only_fools_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Only Fools",
-          "canonicalTitle": "Only Fools and Horses",
-          "role": "British television sitcom (1981–2003)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Only_fools_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#OnlyFools",
-        "#SunderlandSong",
-        "#Week",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Only Fools",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "OnlyFools",
-        "SunderlandSong",
-        "Week",
-        "fyp"
-      ],
-      "youtubeDescription": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week\n\nReported via Howl.Link.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #OnlyFools #SunderlandSong #Week #fyp",
-      "videoQueries": [
-        "Only Fools interview speech news",
-        "Only Fools SAFC FootieSongs Sunderland news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week.",
-          "layout": "full",
-          "speakerName": "Only Fools",
-          "speakerRole": "British television sitcom (1981–2003)",
-          "subjects": [
-            {
-              "name": "Only Fools",
-              "role": "British television sitcom (1981–2003)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Only_fools_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Only Fools news footage",
-          "visualPrompt": "News broadcast footage for Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_5d1e3f04f3",
       "category": "politics",
       "region": "middle-east",
@@ -910,661 +1251,37 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8673ead1fc",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
-      "hookHeadline": "LATEST SAMSUNG GALAXY S27 ULTRA RUMORS: RELEASE TIMELINE",
-      "viralTitle": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera cha #shorts",
-      "summary": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
-      "sourceName": "Mashable",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUDlab09KOHN1b2FGU1FyZDZDRzl4SDFRNURPb3Zrd05SMzR0MEJzdHQ1a2ozbHl1S3FUaUNqUjBQaTNDNm1XeHlWTW1YTktINHA2SnBfajlja1AzQ2MtMEZadjVTSzRXQnNobzZ1S2QzU2Z3Zlh3RUJMbzllZmhvRHhQM2daY1ZMdDZXVHk3WTdJTjEza2xDZzZQRExoelk?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 09:36:35 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T11:32:38.040Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_%282160p_50fps_VP9-96kbit_AAC%29-00.00.07.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Latest Samsung Galaxy",
-          "canonicalTitle": "Samsung Galaxy S25",
-          "role": "2025 flagship smartphones by Samsung Electroni",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_%282160p_50fps_VP9-96kbit_AAC%29-00.00.07.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#LatestSamsungGalaxy",
-        "#LatestSamsung",
-        "#Galaxy",
-        "#Ultra"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Latest Samsung Galaxy",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "LatestSamsungGalaxy",
-        "LatestSamsung",
-        "Galaxy",
-        "Ultra"
-      ],
-      "youtubeDescription": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes\n\nReported via Mashable.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #LatestSamsungGalaxy #LatestSamsung #Galaxy #Ultra",
-      "videoQueries": [
-        "Latest Samsung Galaxy interview speech news",
-        "Latest Samsung Galaxy S27 Ultra news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes.",
-          "layout": "full",
-          "speakerName": "Latest Samsung Galaxy",
-          "speakerRole": "2025 flagship smartphones by Samsung Electroni",
-          "subjects": [
-            {
-              "name": "Latest Samsung Galaxy",
-              "role": "2025 flagship smartphones by Samsung Electroni",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_%282160p_50fps_VP9-96kbit_AAC%29-00.00.07.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Latest Samsung Galaxy news footage",
-          "visualPrompt": "News broadcast footage for Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c508726aa9",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Draymond Green joining the Celtics is intriguing, but impractical (for now)",
-      "hookHeadline": "DRAYMOND GREEN JOINING THE CELTICS IS INTRIGUING, BUT IM",
-      "viralTitle": "Draymond Green joining the Celtics is intriguing, but impractical (for now) #shorts",
-      "summary": "Draymond Green joining the Celtics is intriguing, but impractical (for now)",
-      "sourceName": "Hardwood Houdini",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVXFHNU16OFZSVVhCWGkyR2N0VXlJdGU1YkxRb0dGajlXMTJXYmpBbThienZ5QUFtZGcwdjkzX29yYnVJZk44MTYxaUEtbUkzVGxsSlVxNlNMVGt4amVtSTFuczBKQ2FrVnBrenZLYjgtRF9odVhJdVh6ZFUtUjdUd01kampYVnp5OHZJVTBtajVkZzQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 01:00:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Draymond",
-      "createdAt": "2026-12-30T01:07:22.484Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Draymond Green",
-          "canonicalTitle": "Draymond Green",
-          "role": "American basketball player (born 1990)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#DraymondGreen",
-        "#Celtics",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Draymond Green",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "DraymondGreen",
-        "Celtics",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Draymond Green joining the Celtics is intriguing, but impractical (for now)\n\nReported via Hardwood Houdini.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #DraymondGreen #Celtics #fyp #news",
-      "videoQueries": [
-        "Draymond Green interview speech news",
-        "Draymond Green joining the Celtics news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Draymond Green joining the Celtics is intriguing, but impractical (for now).",
-          "layout": "full",
-          "speakerName": "Draymond Green",
-          "speakerRole": "American basketball player (born 1990)",
-          "subjects": [
-            {
-              "name": "Draymond Green",
-              "role": "American basketball player (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Draymond Green news footage",
-          "visualPrompt": "News broadcast footage for Draymond Green joining the Celtics is intriguing, but impractical (for now)",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d1a7f7e2d6",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Marlin ‘Boots’ Southerland, Yellowstone Star, Dead at 80",
-      "hookHeadline": "MARLIN ‘BOOTS’ SOUTHERLAND, YELLOWSTONE STAR, DEAD AT 80",
-      "viralTitle": "Marlin ‘Boots’ Southerland, Yellowstone Star, Dead at 80 #shorts",
-      "summary": "Marlin 'Boots' Southerland, who appeared in 'Yellowstone' as Dutton family rival Wade Morrow, has died. He was 80. More from Entertainment Tonight: https://www.youtube.com/channel/UCdtXPiqI2cLorKaPrfpKc4g?sub_confirmation=1 Exclusives from #EntertainmentTonight : https://www.youtube.com/playlist?list=PLQwITQ__CeH2Y_7g2",
-      "sourceName": "Entertainment Tonight",
-      "sourceUrl": "https://www.youtube.com/watch?v=iCKO2scEN-w",
-      "videoRefUrl": "https://www.youtube.com/watch?v=iCKO2scEN-w",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-30T01:00:14+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T01:07:24.498Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/iCKO2scEN-w/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Entertainment Tonight",
-          "canonicalTitle": "Entertainment Tonight",
-          "role": "American television series",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Entertainment_Tonight_2021.svg/1280px-Entertainment_Tonight_2021.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#EntertainmentTonight",
-        "#Marlin",
-        "#Boots",
-        "#Southerland"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Entertainment Tonight",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "EntertainmentTonight",
-        "Marlin",
-        "Boots",
-        "Southerland"
-      ],
-      "youtubeDescription": "Marlin ‘Boots’ Southerland, Yellowstone Star, Dead at 80\n\nReported via Entertainment Tonight.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #EntertainmentTonight #Marlin #Boots #Southerland",
-      "videoQueries": [
-        "Entertainment Tonight interview speech news",
-        "Marlin Boots Southerland Yellowstone Star news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Marlin ‘Boots’ Southerland, Yellowstone Star, Dead at 80.",
-          "layout": "full",
-          "speakerName": "Entertainment Tonight",
-          "speakerRole": "American television series",
-          "subjects": [
-            {
-              "name": "Entertainment Tonight",
-              "role": "American television series",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Entertainment_Tonight_2021.svg/1280px-Entertainment_Tonight_2021.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Entertainment Tonight news footage",
-          "visualPrompt": "News broadcast footage for Marlin ‘Boots’ Southerland, Yellowstone Star, Dead at 80",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a71d8ff569",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Celtics on Draymond Green's Buyout Wish List, but There's Only One Scenario Where It Works",
-      "hookHeadline": "CELTICS EYE DRAYMOND GREEN AMID BUYOUT SPECULATION",
-      "viralTitle": "Celtics Target Draymond Green Buyout #shorts",
-      "summary": "Boston Celtics are exploring a buyout scenario for veteran forward Draymond Green, but a specific scenario is required for the deal to materialize.",
-      "sourceName": "Sports Illustrated",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZl9ma3gyWDVUNnFHZVM0QnN2T29HNEtuOXlOamtCY25ZWm1EVElJS0NHOTJjdUpPR3ZKcUZKUnkxVHRjaWZvN0F2TDNsWW9jWmdMckl0TWNNU3B3LVlxLXpVOGhoa3h3Q1Jadnlqa3VXU21GQWpEQ3l5M0FGUUUwcHl5WFRtZUtNbThGbFBobFBXZzQzR3dhZjQ2V2pIalVrZ2daeDZ6bVR4QWNYSUdPanZINWdFUVd4U3ltdl9VTktyMWpZX2tMOGRFV0tnRzBYSE9scg?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 00:48:48 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Draymond",
-      "createdAt": "2026-12-30T01:03:05.500Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Draymond Green",
-          "canonicalTitle": "Draymond Green",
-          "role": "American basketball player (born 1990)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Only One Scenario",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Scenario_dimensions_of_plant-based_market_development.webp/1280px-Scenario_dimensions_of_plant-based_market_development.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#NBA",
-        "#BostonCeltics",
-        "#DraymondGreen",
-        "#Buyout",
-        "#SportsNews",
-        "#TradeRumor",
-        "#Basketball",
-        "#NBAPlayoffs",
-        "#Celtics",
-        "#FreeAgency",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Draymond Green",
-        "Only One Scenario",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "DraymondGreen",
-        "OnlyOneScenario",
-        "Celtics",
-        "BuyoutWish",
-        "NBA",
-        "BostonCeltics"
-      ],
-      "youtubeDescription": "Celtics on Draymond Green's Buyout Wish List, but There's Only One Scenario Where It Works\nBoston Celtics are exploring a buyout scenario for veteran forward Draymond Green, but a specific scenario is required for the deal to materialize.\nReported via Sports Illustrated.\nFollow @qabid1 for fast daily world news.\n#NBA #BostonCeltics #DraymondGreen #Buyout #SportsNews #TradeRumor #Basketball #NBAPlayoffs #Celtics #FreeAgency #shorts #viral",
-      "videoQueries": [
-        "Draymond Green buyout interview",
-        "Celtics roster move update",
-        "Draymond Green contract details",
-        "Celtics trade rumor update",
-        "NBA free agency 2024",
-        "Draymond Green interview speech news"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Celtics explore Draymond Green buyout scenario",
-          "layout": "full",
-          "videoQuery": "Draymond Green buyout interview",
-          "speakerName": "Draymond Green",
-          "speakerRole": "NBA Veteran Forward",
-          "subjects": [
-            {
-              "name": "Draymond Green",
-              "role": "American basketball player (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Celtics on Draymond Green's Buyout Wish List, but There's Only One Scenario Where It Works",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Only one scenario works for Green signing",
-          "layout": "full",
-          "videoQuery": "Celtics roster move update",
-          "speakerName": "Only One Scenario",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Only One Scenario",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Scenario_dimensions_of_plant-based_market_development.webp/1280px-Scenario_dimensions_of_plant-based_market_development.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Celtics on Draymond Green's Buyout Wish List, but There's Only One Scenario Where It Works",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Green must accept reduced role to join Boston",
-          "layout": "full",
-          "videoQuery": "Draymond Green contract details",
-          "speakerName": "Draymond Green",
-          "speakerRole": "NBA Veteran Forward",
-          "subjects": [
-            {
-              "name": "Draymond Green",
-              "role": "American basketball player (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Draymond_Green_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Celtics on Draymond Green's Buyout Wish List, but There's Only One Scenario Where It Works",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2bb302ef92",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Stock Market Today: S&P 500 and Nasdaq close lower, Dow dips as yields rise and further AI scrutiny looms; S&P 500 sees bearish ‘death cross’ pattern",
-      "hookHeadline": "STOCK MARKET TODAY: S&P 500 AND NASDAQ CLOSE LOWER, DOW ",
-      "viralTitle": "Stock Market Today: S&P 500 and Nasdaq close lower, Dow dips as yields rise and fu #shorts",
-      "summary": "Stock Market Today: S&P 500 and Nasdaq close lower, Dow dips as yields rise and further AI scrutiny looms; S&P 500 sees bearish ‘death cross’ pattern",
-      "sourceName": "MarketWatch",
-      "sourceUrl": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-mixed-cautious-tech-rally-bond-yiields-jump",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 29 Dec 2026 16:40:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T01:03:08.097Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTkX4mjVCZB2okMmeqajBpbhJyt66_PIC5MsT3e-7JXC3cqb_clHyr5zIIydQQ",
-      "subjects": [
-        {
-          "name": "Stock Market Today",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Stock_market_in_Triest_today.JPG/1280px-Stock_market_in_Triest_today.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#StockMarketToday",
-        "#StockMarket",
-        "#Nasdaq",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Stock Market Today",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "StockMarketToday",
-        "StockMarket",
-        "Nasdaq",
-        "fyp"
-      ],
-      "youtubeDescription": "Stock Market Today: S&P 500 and Nasdaq close lower, Dow dips as yields rise and further AI scrutiny looms; S&P 500 sees bearish ‘death cross’ pattern\n\nReported via MarketWatch.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #StockMarketToday #StockMarket #Nasdaq #fyp",
-      "videoQueries": [
-        "Stock Market Today interview speech news",
-        "Stock Market Today 500 and news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Stock Market Today: S&P 500 and Nasdaq close lower, Dow dips as yields rise and further AI scrutiny looms; S&P 500 sees bearish ‘death cross’ pattern.",
-          "layout": "full",
-          "speakerName": "Stock Market Today",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Stock Market Today",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Stock_market_in_Triest_today.JPG/1280px-Stock_market_in_Triest_today.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Stock Market Today news footage",
-          "visualPrompt": "News broadcast footage for Stock Market Today: S&P 500 and Nasdaq close lower, Dow dips as yields rise and further AI scrutiny looms; S&P 500 sees bearish ‘death cross’ pattern",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_59a92f3929",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Hempfield High School junior wins 2026 11th Congressional District's app challenge",
-      "hookHeadline": "HEMPFIELD HIGH SCHOOL JUNIOR WINS 2026 11TH CONGRESSIONA",
-      "viralTitle": "Hempfield High School junior wins 2026 11th Congressional District's app challenge #shorts",
-      "summary": "Hempfield High School junior wins 2026 11th Congressional District's app challenge",
-      "sourceName": "FOX43",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNaXlaSXpjU0RoRDNKa0ZGNFlzOEw5NmdQelhlQm44cGFhYXhMUnFGbGUwbE9RN1B2MUdhYTd1OTJKYkR0TzU1Tzg4SVFXVG15a0lCaUw3UlZRWDNxNnZYOFZLdEttREREdnBwU0Fta1FuMFRGamV2eHNEMUN2YUZwcjAtaDJkazhnRk1mN1JVNXRwZnRlb01BbTBKckgyeWdpcmVUVWsxZEtoUlVXYTNkSTEtNGlCRS1wdV9OTE10dDBKRXBqc002Y3VIQ3lhT3hWbUktdmVsWG16bkQ0NmFiSzBFdGNsLUJGRzlid2lpMzRid1VNelVjeE9URQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 00:39:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T01:03:09.480Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#HempfieldHigh",
-        "#School",
-        "#CongressionalDistrict",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "schools & campus",
-        "daily news",
-        "qab",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "HempfieldHigh",
-        "School",
-        "CongressionalDistrict",
-        "fyp"
-      ],
-      "youtubeDescription": "Hempfield High School junior wins 2026 11th Congressional District's app challenge\n\nReported via FOX43.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #HempfieldHigh #School #CongressionalDistrict #fyp",
-      "videoQueries": [
-        "Hempfield High School junior wins news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Hempfield High School junior wins 2026 11th Congressional District's app challenge.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "FOX43",
-          "subjects": [],
-          "videoQuery": "hempfield high school junior news footage",
-          "visualPrompt": "News broadcast footage for Hempfield High School junior wins 2026 11th Congressional District's app challenge",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_add8c256ac",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Chuck Schumer’s promotion for embattled Dem blows up in his face: 'Out of touch'",
-      "hookHeadline": "CHUCK SCHUMER’S PROMOTION FOR EMBATTLED DEM BLOWS UP IN ",
-      "viralTitle": "Chuck Schumer’s promotion for embattled Dem blows up in his face: 'Out of touch' #shorts",
-      "summary": "Chuck Schumer’s promotion for embattled Dem blows up in his face: 'Out of touch'",
-      "sourceName": "Raw Story",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9QSjdSVGNWVV9kV3ZMNXg0TjUzTW5qS3ZYeG5rMjVuSlplNndjY2E0ZUczM3Q4MnFNaWZuTVd2MExXdFBfRFY2ZGxrNVNDM2FvaENHZEpYN2xYb01BS1FQY3N3eE3SAXdBVV95cUxOdzdub05ISTJqU0x0ejBicUhZelA4dVdkS1A3MTZvdUo0eGhUS240ZFQ0ZVVMbGtYSU84WTdzcGZnLVhYNXZxZVIxM0tsQTE4Q1hHTmU5OUVRSjdQeTFTQ2xLdGdvU01UdWlfUzFwS3VOUW9rUVp1SQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 00:32:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Schumer",
-      "createdAt": "2026-12-30T01:03:09.711Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chuck_Schumer_official_photo.jpg/3840px-Chuck_Schumer_official_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Chuck Schumer",
-          "canonicalTitle": "Chuck Schumer",
-          "role": "American politician (born 1950)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chuck_Schumer_official_photo.jpg/3840px-Chuck_Schumer_official_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#ChuckSchumer",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Chuck Schumer",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "ChuckSchumer",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Chuck Schumer’s promotion for embattled Dem blows up in his face: 'Out of touch'\n\nReported via Raw Story.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #ChuckSchumer #fyp #news",
-      "videoQueries": [
-        "Chuck Schumer interview speech news",
-        "Chuck Schumer promotion for embattled news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Chuck Schumer’s promotion for embattled Dem blows up in his face: 'Out of touch'.",
-          "layout": "full",
-          "speakerName": "Chuck Schumer",
-          "speakerRole": "American politician (born 1950)",
-          "subjects": [
-            {
-              "name": "Chuck Schumer",
-              "role": "American politician (born 1950)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chuck_Schumer_official_photo.jpg/3840px-Chuck_Schumer_official_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Chuck Schumer news footage",
-          "visualPrompt": "News broadcast footage for Chuck Schumer’s promotion for embattled Dem blows up in his face: 'Out of touch'",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_ad300603d0",
+      "headline": "Snapchat owners to pay up to $500m over claims platform harmed teens",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/CnO-w7zPXrY",
+      "usedSourceVideoIds": [
+        "dm:xblsyr6"
+      ],
+      "finishedAt": "2026-12-31T19:27:17.657Z"
+    },
+    {
+      "id": "wn_8673ead1fc",
+      "headline": "Latest Samsung Galaxy S27 Ultra rumors: Release timeline, key upgrades, camera changes",
+      "category": "tech",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-31T19:23:30.072Z"
+    },
+    {
+      "id": "wn_253582985d",
+      "headline": "Only Fools & SAFC x FootieSongs: Sunderland Song of the Week",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-31T19:20:01.250Z"
+    },
     {
       "id": "wn_8a8b9da9d7",
       "headline": "Why 'The Fall Off' is one of the Best Albums of 2026",

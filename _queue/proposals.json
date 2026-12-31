@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_myby3f8e_0a6c",
+    "createdAt": "2026-12-31T19:16:44.127Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ce83eda0-c9d1-40a5-940d-c21ccbadfba8/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/BlightedGlamorousSalsifyTF2John-Tlz3uuBCKdwWd2CK",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:BlightedGlamorousSalsifyTF2John-Tlz3uuBCKdwWd2CK",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/BlightedGlamorousSalsifyTF2John-Tlz3uuBCKdwWd2CK",
+      "videoId": "2967908736",
+      "vodOffset": 11518,
+      "createdAt": "2026-12-24T23:03:21Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "…",
+      "viewCount": 192,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ce83eda0-c9d1-40a5-940d-c21ccbadfba8/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis: mad bro He's dumb 🤯 #shorts",
+      "hookHeadline": "DUKE DENNIS: MAD BRO HE'S DUMB",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "MAD BRO HE'S",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Duke Dennis reacting intensely to \"Duke Dennis: mad bro He's dumb\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "MAD BRO",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a bespoke editorial portrait pose with warm rim lighting matching \"mad bro He's dumb\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 10.46,
+          "reason": "opening highlight"
+        },
+        {
+          "startSec": 15.6,
+          "endSec": 30.02,
+          "reason": "reaction punchline"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what Duke Dennis just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "MAD BRO HE'S"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "MAD BRO HE'S"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Duke Dennis caught everyone off guard — watch until the end!\nCredit: @DUKE on TWITCH\nSource: https://www.twitch.tv/duke/clip/BlightedGlamorousSalsifyTF2John-Tlz3uuBCKdwWd2CK\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DukeDennis #fyp #news"
+    }
+  },
+  {
     "id": "prop_mybi1v0x_4666",
     "createdAt": "2026-12-31T11:47:37.425Z",
     "status": "PENDING",
@@ -3848,125 +3971,5 @@
       "hookReason": "The immediate sudden panic and shouting creates instant high tension that forces viewers to stay to see the resolution.",
       "youtubeDescription": "Rakai's stream turns into instant chaos out in public. Credit: Rakai (@2XRAKAI on TWITCH). #rakai #irlstream #twitchmoments #shorts"
     }
-  },
-  {
-    "id": "prop_mxyvcn7g_a66b",
-    "createdAt": "2026-12-22T15:38:55.228Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e80c56fe-6029-4f7e-a7a9-89dd4873ec85/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/HomelyAverageCheesecakeBrokeBack-EZXKjQ85b5nT2MD2",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:HomelyAverageCheesecakeBrokeBack-EZXKjQ85b5nT2MD2",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/HomelyAverageCheesecakeBrokeBack-EZXKjQ85b5nT2MD2",
-      "videoId": "2964358305",
-      "vodOffset": 6126,
-      "createdAt": "2026-12-20T22:47:57Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::w-duke",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "w duke",
-      "viewCount": 624,
-      "durationSec": 35.8,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e80c56fe-6029-4f7e-a7a9-89dd4873ec85/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis caught in a weird moment on stream 😂 #shorts",
-      "hookHeadline": "DUKE CAUGHT ON CAMERA",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "WEIRD MOMENT",
-      "thumbPill": "WATCH THIS",
-      "thumbScenePrompt": "A gritty dark documentary studio shot of Duke Dennis looking sideways with a surprised expression under moody neon lighting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "WEIRD MOMENT",
-        "bottomLine": "PURE CHAOS",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "A gritty dark documentary studio shot of Duke Dennis looking sideways with a surprised expression under moody neon lighting."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 0,
-          "endSec": 25,
-          "reason": "funny banter about santa hat"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Nobody expected Duke Dennis to react like this on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "36s · Full Moment",
-          "totalSec": 36,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "WEIRD MOMENT"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "WEIRD MOMENT"
-        }
-      ],
-      "hookReason": "The unusual interaction creates an immediate curiosity gap that forces viewers to watch until the final second.",
-      "youtubeDescription": "Duke Dennis caught in a wild moment on stream! Original stream clip from @DUKE on Twitch.\n\n#dukedennis #twitch #streamer #funny #shorts"
-    },
-    "publishedAt": "2026-12-23T20:18:30.912Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/0IbydfWQRx0"
   }
 ]
