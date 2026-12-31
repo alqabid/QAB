@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T00:46:18.932Z",
-  "totalVideos": 236,
-  "totalViews": 43483,
+  "updatedAt": "2026-12-31T11:46:53.492Z",
+  "totalVideos": 237,
+  "totalViews": 43561,
   "avgViews": 184,
   "topFormats": [
     {
@@ -23,8 +23,8 @@
     {
       "name": "clip",
       "count": 97,
-      "totalViews": 24970,
-      "avgViews": 257,
+      "totalViews": 24993,
+      "avgViews": 258,
       "avgLikes": 3,
       "likeRatePct": 1.22
     },
@@ -38,21 +38,21 @@
     },
     {
       "name": "news",
-      "count": 124,
-      "totalViews": 13138,
+      "count": 125,
+      "totalViews": 13193,
       "avgViews": 106,
       "avgLikes": 1,
-      "likeRatePct": 1.26
+      "likeRatePct": 1.25
     }
   ],
   "topStreamers": [
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9688,
-      "avgViews": 4844,
+      "totalViews": 9695,
+      "avgViews": 4848,
       "avgLikes": 57,
-      "likeRatePct": 1.17
+      "likeRatePct": 1.18
     },
     {
       "name": "Lee Majors",
@@ -102,10 +102,10 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8620,
-      "likes": 106,
+      "views": 8627,
+      "likes": 107,
       "comments": 1,
-      "likeRatePct": 1.23,
+      "likeRatePct": 1.24,
       "publishedAt": "2026-12-13T22:26:57Z"
     },
     {
@@ -145,17 +145,17 @@
       "publishedAt": "2026-12-06T13:48:34Z"
     },
     {
-      "videoId": "XHX1MQu8ZX0",
-      "title": "Hollywood Mourns Death of Actor Lee Majors at 87 #shorts",
-      "url": "https://www.youtube.com/shorts/XHX1MQu8ZX0",
+      "videoId": "wyR5cAfiS5A",
+      "title": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD? #shorts",
+      "url": "https://www.youtube.com/shorts/wyR5cAfiS5A",
       "format": "news",
-      "streamer": "Lee Majors",
-      "views": 1445,
-      "likes": 46,
-      "comments": 3,
-      "likeRatePct": 3.18,
-      "publishedAt": "2026-12-13T20:01:35Z"
+      "streamer": "Ray",
+      "views": 1448,
+      "likes": 7,
+      "comments": 1,
+      "likeRatePct": 0.48,
+      "publishedAt": "2026-12-07T08:10:40Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4844 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8620 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4848 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8627 views)."
 }

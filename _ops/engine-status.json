@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "publish-news",
+  "action": "propose",
   "proposalId": "",
-  "runNumber": 390,
-  "runId": 52873022620,
+  "runNumber": 391,
+  "runId": 52958750179,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "published",
+  "category": "",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-31T00:52:14.837Z"
+  "updatedAt": "2026-12-31T11:47:37.428Z"
 }

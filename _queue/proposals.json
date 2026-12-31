@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_mybi1v0x_4666",
+    "createdAt": "2026-12-31T11:47:37.425Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/68fd9e19-b810-4874-8412-7b57ae34960e/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/RelievedCogentBaguetteCeilingCat-lKlmyagIbLGdAs14",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:RelievedCogentBaguetteCeilingCat-lKlmyagIbLGdAs14",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/RelievedCogentBaguetteCeilingCat-lKlmyagIbLGdAs14",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-29T21:07:17Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::spider-speed-meets-multiverse",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "spider speed meets the multiverse.",
+      "viewCount": 20,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/68fd9e19-b810-4874-8412-7b57ae34960e/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "spider speed meets the multiverse 🤯 #shorts",
+      "hookHeadline": "SPIDER SPEED MEETS THE MULTIVERSE",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "WHY IS THERE",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer IShowSpeed reacting intensely to \"spider speed meets the multiverse\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "WHY THERE",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed in a bespoke editorial portrait pose with warm rim lighting matching \"Why is there so\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0.02,
+          "endSec": 17.64,
+          "reason": "opening highlight"
+        },
+        {
+          "startSec": 23.92,
+          "endSec": 28.3,
+          "reason": "reaction punchline"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what IShowSpeed just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "video-frame-3d-blue",
+          "label": "Cover A (Poster)",
+          "posterTheme": "video-frame-3d-blue",
+          "headline": "WHY IS THERE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WHY IS THERE"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "IShowSpeed caught everyone off guard — watch until the end!\nCredit: @ISHOWSPEED on TWITCH\nSource: https://www.twitch.tv/ishowspeed/clip/RelievedCogentBaguetteCeilingCat-lKlmyagIbLGdAs14\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IShowSpeed #fyp #news"
+    }
+  },
+  {
     "id": "prop_myaug62q_7a83",
     "createdAt": "2026-12-31T00:46:54.146Z",
     "status": "PENDING",
@@ -3845,128 +3968,5 @@
     },
     "publishedAt": "2026-12-23T20:18:30.912Z",
     "youtubeUrl": "https://www.youtube.com/shorts/0IbydfWQRx0"
-  },
-  {
-    "id": "prop_mxy8dy1o_1681",
-    "createdAt": "2026-12-22T04:56:04.764Z",
-    "status": "PENDING",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f88a0bd8-75b6-4d41-abf1-a304d8c4a3e0/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/TolerantDarkClintPunchTrees-MKWu9S54BnaoMjbR",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:TolerantDarkClintPunchTrees-MKWu9S54BnaoMjbR",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/TolerantDarkClintPunchTrees-MKWu9S54BnaoMjbR",
-      "videoId": "2964358305",
-      "vodOffset": 12690,
-      "createdAt": "2026-12-21T00:37:16Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::their-gingerbread-house-came-back-together",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "their gingerbread house came back together",
-      "viewCount": 37,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f88a0bd8-75b6-4d41-abf1-a304d8c4a3e0/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis Catches Him Stealing Credit On Stream 🤯 #shorts",
-      "hookHeadline": "HE TRIED TO STEAL THE CREDIT",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "CAUGHT STEALING",
-      "thumbPill": "WATCH THIS",
-      "thumbScenePrompt": "Dark documentary studio lighting with moody shadows, Duke Dennis leaning forward in a chair looking suspicious with intense contrast lighting, no text.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "CAUGHT",
-        "bottomLine": "STOLE CREDIT",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Dark documentary studio portrait of Duke Dennis looking intensely off-camera with dramatic rim lighting and shadows."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 2,
-          "endSec": 18,
-          "reason": "duke hypes javis saving the gingerbread"
-        },
-        {
-          "startSec": 21.5,
-          "endSec": 29.5,
-          "reason": "banter over taking credit"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Duke Dennis caught him trying to steal the credit on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "CAUGHT STEALING"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "CAUGHT STEALING"
-        }
-      ],
-      "hookReason": "The dramatic confrontation and sudden call-out create an immediate curiosity gap that forces viewers to watch till the end.",
-      "youtubeDescription": "Duke Dennis calls out someone trying to take credit live on stream. Credit: @DUKE on TWITCH\n\n#shorts #dukedennis #twitch #drama"
-    }
   }
 ]
