@@ -1,6 +1,586 @@
 {
-  "updatedAt": "2026-12-30T23:16:22.193Z",
+  "updatedAt": "2026-12-31T00:52:31.477Z",
   "stories": [
+    {
+      "id": "wn_216b882423",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Penn State Holds On To Victory After an Old School Fight Against Kentucky",
+      "hookHeadline": "PENN STATE SURVIVES KENTUCKY SCRAMBLE",
+      "viralTitle": "Penn State Clings To Win In Old School Fight vs Kentucky #shorts",
+      "summary": "Penn State secured a victory over Kentucky in a match described as an old school fight.",
+      "sourceName": "roundtable.io",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMkhRNHktUkpQWHFPVEVUQmdNdWJRYXhxVlV4S3JucFBnVjJlLS1ocE8zVnI4eTFQZnBtUmhLTDlnNnd0Nm5qTU1sczhTVGE5ZFNVX1ZBZVhZOGZRcHdjTU5tV1l3N3NIemVrdFFVbmhJb1N2QjVHVXdZdEJDOTNxRUJsaEhZNXlHZl81Q205Tml1Q2JRR2dIbmx0dlhJREJwcm1Zb0FEVWZaS1hXUEdSbFlxTEdkSFA5TUFQeFdzOV9lQ3U3UWc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 00:44:48 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Penn State",
+      "createdAt": "2026-12-31T00:52:21.169Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Old School Fight",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#PennState",
+        "#Kentucky",
+        "#CollegeSports",
+        "#Victory",
+        "#OldSchoolFight",
+        "#SportsNews",
+        "#QAB",
+        "#Roundtable",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Old School Fight",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "OldSchoolFight",
+        "PennState",
+        "Holds",
+        "VictoryAfter",
+        "Kentucky",
+        "CollegeSports",
+        "Victory"
+      ],
+      "youtubeDescription": "Penn State Holds On To Victory After an Old School Fight Against Kentucky\nPenn State secured a victory over Kentucky in a match described as an old school fight.\nReported via roundtable.io.\nFollow @qabid1 for fast daily world news.\n#PennState #Kentucky #CollegeSports #Victory #OldSchoolFight #SportsNews #QAB #Roundtable #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Penn State vs Kentucky game highlights",
+        "Penn State Kentucky physical play",
+        "Penn State defense forcing turnover",
+        "Penn State victory celebration",
+        "Kentucky team reaction post game",
+        "Penn State football old school fight"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Penn State held on to claim victory against Kentucky in a gritty match.",
+          "layout": "full",
+          "videoQuery": "Penn State vs Kentucky game highlights",
+          "speakerName": "Penn State",
+          "speakerRole": "Team",
+          "subjects": [
+            {
+              "name": "Old School Fight",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of Penn State players celebrating on the field, confetti falling, high energy atmosphere.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The contest was defined by an intense, old school fight between the squads.",
+          "layout": "full",
+          "videoQuery": "Penn State Kentucky physical play",
+          "speakerName": "Old School Fight",
+          "speakerRole": "Event Descriptor",
+          "subjects": [
+            {
+              "name": "Old School Fight",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of two players colliding, dust rising, emphasizing the physical nature of the 'old school fight'.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Penn State’s defense forced key stops to secure the final win.",
+          "layout": "full",
+          "videoQuery": "Penn State defense forcing turnover",
+          "speakerName": "Penn State",
+          "speakerRole": "Team",
+          "subjects": [
+            {
+              "name": "Old School Fight",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Penn State defensive players surrounding the ball carrier, driving them out of bounds or causing a fumble.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_da412c2f93",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ipswich Town vs Chelsea: Caicedo Double and Late Strikes Seal 4-0 Victory as Blues Climb the Table",
+      "hookHeadline": "CHELSEA CRUSH IPSWICH 4-0",
+      "viralTitle": "Chelsea Demolish Ipswich 4-0: Caicedo Double! #shorts",
+      "summary": "Chelsea secured a dominant 4-0 victory over Ipswich Town, powered by a Moises Caicedo double and late strikes to climb the table.",
+      "sourceName": "BBN Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQ09XODlmbWJ4Uk5xWmtjOEk2MVVzeUpfZm9UYWRUczdCRjF6UG42WC00eTA1ZW4yS1RZNktfcWRlNlJSUUQ3WExhLVhjWVNQMm9uNWZaOFd0ZWdiRnpHd1p5QllIUHVZbFBJTlVQdy1WTG9LcmRjc21JODBxb0ZTbzNIV2FRdVQ3QV9FWDlSMWppNnF3SWpqb3FtVlhRYlRLWmpCUW5vVV93UmJzQm5oWkItYUFfeFdVSVZwYW9fRncyenJqbnZGTVd3?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 00:17:07 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Caicedo",
+      "createdAt": "2026-12-31T00:52:22.809Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Ipswich_Town.svg/330px-Ipswich_Town.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Ipswich Town",
+          "canonicalTitle": "Ipswich Town F.C.",
+          "role": "Association football club in Ipswich, England",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Ipswich_Town.svg/330px-Ipswich_Town.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Chelsea",
+        "#IpswichTown",
+        "#PremierLeague",
+        "#Caicedo",
+        "#Football",
+        "#Soccer",
+        "#40Win",
+        "#Blues",
+        "#MatchReport",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Ipswich Town",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "IpswichTown",
+        "Chelsea",
+        "CaicedoDouble",
+        "LateStrikes",
+        "PremierLeague",
+        "Caicedo",
+        "Football"
+      ],
+      "youtubeDescription": "Ipswich Town vs Chelsea: Caicedo Double and Late Strikes Seal 4-0 Victory as Blues Climb the Table\nChelsea secured a dominant 4-0 victory over Ipswich Town, powered by a Moises Caicedo double and late strikes to climb the table.\nReported via BBN Times.\nFollow @qabid1 for fast daily world news.\n#Chelsea #IpswichTown #PremierLeague #Caicedo #Football #Soccer #40Win #Blues #MatchReport #shorts #viral #trending",
+      "videoQueries": [
+        "Chelsea vs Ipswich Town 4-0 match",
+        "Moises Caicedo Chelsea goals highlights",
+        "Chelsea late goals against Ipswich",
+        "Chelsea vs Ipswich Town 4-0 highlights",
+        "Moises Caicedo Chelsea double goals",
+        "Chelsea late strikes against Ipswich"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Chelsea crushed Ipswich Town four-nil in a dominant Premier League display.",
+          "layout": "full",
+          "videoQuery": "Chelsea vs Ipswich Town 4-0 match",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Ipswich Town",
+              "role": "Association football club in Ipswich, England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Ipswich_Town.svg/330px-Ipswich_Town.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of Stamford Bridge crowd cheering as Chelsea players celebrate a goal, scoreboard shows 4-0.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Moises Caicedo scored twice, anchoring the midfield with a standout double performance.",
+          "layout": "full",
+          "videoQuery": "Moises Caicedo Chelsea goals highlights",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Ipswich Town",
+              "role": "Association football club in Ipswich, England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Ipswich_Town.svg/330px-Ipswich_Town.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of Moises Caicedo celebrating his second goal, slow-motion replay of his strike.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Late strikes sealed the victory, pushing Chelsea up the league table standings.",
+          "layout": "full",
+          "videoQuery": "Chelsea late goals against Ipswich",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Ipswich Town",
+              "role": "Association football club in Ipswich, England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Ipswich_Town.svg/330px-Ipswich_Town.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Action shot of a Chelsea player scoring late in the game, followed by a graphic showing league table movement.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c755877a15",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "What Harry Hamlin Has Learned From Daughters Amelia Gray and Delilah Belle",
+      "hookHeadline": "HARRY HAMLIN ON LESSONS FROM AMELIA AND DELILAH",
+      "viralTitle": "Harry Hamlin Shares Daughters Wisdom #shorts",
+      "summary": "Harry Hamlin reveals the Hollywood survival advice he’s passed down to daughters Amelia Gray and Delilah Belle.",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=9fYkjPWm5Kg",
+      "videoRefUrl": "https://www.youtube.com/watch?v=9fYkjPWm5Kg",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-31T00:30:32+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-31T00:52:28.006Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/9fYkjPWm5Kg/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Harry Hamlin",
+          "canonicalTitle": "Harry Hamlin",
+          "role": "American actor (born 1951)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Harry_Hamlin_Photo_Op_GalaxyCon_Raleigh_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Has Learned",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%22Thou_has_learned_to_love_another.%22_LCCN2002697123.jpg/1280px-%22Thou_has_learned_to_love_another.%22_LCCN2002697123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#HarryHamlin",
+        "#AmeliaGray",
+        "#DelilahBelle",
+        "#CelebrityDad",
+        "#HollywoodFamily",
+        "#ParentingTips",
+        "#EntertainmentNews",
+        "#Shorts",
+        "#FamilyGoals",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Harry Hamlin",
+        "Has Learned",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HarryHamlin",
+        "HasLearned",
+        "WhatHarry",
+        "Hamlin",
+        "AmeliaGray",
+        "DelilahBelle",
+        "CelebrityDad"
+      ],
+      "youtubeDescription": "What Harry Hamlin Has Learned From Daughters Amelia Gray and Delilah Belle\nHarry Hamlin reveals the Hollywood survival advice he’s passed down to daughters Amelia Gray and Delilah Belle.\nReported via Entertainment Tonight.\nFollow @qabid1 for fast daily world news.\n#HarryHamlin #AmeliaGray #DelilahBelle #CelebrityDad #HollywoodFamily #ParentingTips #EntertainmentNews #Shorts #FamilyGoals #shorts #viral #trending",
+      "videoQueries": [
+        "Harry Hamlin interview daughters wisdom",
+        "Amelia Gray Hamlin father advice",
+        "Delilah Belle Hamlin Hollywood survival",
+        "Harry Hamlin family manifesting",
+        "Harry Hamlin interview speech news",
+        "What Harry Hamlin Has Learned news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Harry Hamlin shares lessons from daughters Amelia Gray and Delilah Belle",
+          "layout": "full",
+          "videoQuery": "Harry Hamlin interview daughters wisdom",
+          "speakerName": "Harry Hamlin",
+          "speakerRole": "American actor",
+          "subjects": [
+            {
+              "name": "Harry Hamlin",
+              "role": "American actor (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Harry_Hamlin_Photo_Op_GalaxyCon_Raleigh_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for What Harry Hamlin Has Learned From Daughters Amelia Gray and Delilah Belle",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Daughters inspire his manifesting game and survival advice",
+          "layout": "full",
+          "videoQuery": "Amelia Gray Hamlin father advice",
+          "speakerName": "Has Learned",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Has Learned",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%22Thou_has_learned_to_love_another.%22_LCCN2002697123.jpg/1280px-%22Thou_has_learned_to_love_another.%22_LCCN2002697123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for What Harry Hamlin Has Learned From Daughters Amelia Gray and Delilah Belle",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Passes down Hollywood survival tips to his girls",
+          "layout": "full",
+          "videoQuery": "Delilah Belle Hamlin Hollywood survival",
+          "speakerName": "Harry Hamlin",
+          "speakerRole": "American actor",
+          "subjects": [
+            {
+              "name": "Harry Hamlin",
+              "role": "American actor (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Harry_Hamlin_Photo_Op_GalaxyCon_Raleigh_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for What Harry Hamlin Has Learned From Daughters Amelia Gray and Delilah Belle",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6c4e6f5dd1",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+      "hookHeadline": "REFORM SAYS IT WOULD SELL CHANNEL 4 TO HELP FUND STRIPPE",
+      "viralTitle": "Reform says it would sell Channel 4 to help fund stripped back BBC #shorts",
+      "summary": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 22:00:12 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-31T00:52:28.369Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ea1e/live/304cac60-0451-11f2-b858-7d969661e661.jpg",
+      "subjects": [
+        {
+          "name": "Nigel Farage",
+          "canonicalTitle": "Nigel Farage",
+          "role": "British politician and broadcaster (born 1964)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#NigelFarage",
+        "#Reform",
+        "#Channel",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Nigel Farage",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "NigelFarage",
+        "Reform",
+        "Channel",
+        "fyp"
+      ],
+      "youtubeDescription": "Reform says it would sell Channel 4 to help fund stripped back BBC\n\nReported via BBC Entertainment.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #NigelFarage #Reform #Channel #fyp",
+      "videoQueries": [
+        "Nigel Farage interview speech news",
+        "Reform says would sell Channel news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Reform says it would sell Channel 4 to help fund stripped back BBC.",
+          "layout": "full",
+          "speakerName": "Nigel Farage",
+          "speakerRole": "British politician and broadcaster (born 1964)",
+          "subjects": [
+            {
+              "name": "Nigel Farage",
+              "role": "British politician and broadcaster (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Nigel Farage news footage",
+          "visualPrompt": "News broadcast footage for Reform says it would sell Channel 4 to help fund stripped back BBC",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
+          "layout": "full",
+          "speakerName": "Nigel Farage",
+          "speakerRole": "British politician and broadcaster (born 1964)",
+          "subjects": [
+            {
+              "name": "Nigel Farage",
+              "role": "British politician and broadcaster (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "reform sell channel help news",
+          "visualPrompt": "Direct news footage showing key figures in Reform says it would sell Channel 4 to help fund stripped back BBC",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1c2f536f3d",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott Continues To Tease His Next Album",
+      "hookHeadline": "TRAVIS SCOTT CONTINUES TO TEASE HIS NEXT ALBUM",
+      "viralTitle": "Travis Scott Continues To Tease His Next Album #shorts",
+      "summary": "Travis Scott Continues To Tease His Next Album",
+      "sourceName": "HotNewHipHop",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5WM3ZQRmFBR1V4dEthenlFNXRpWHZxQl9QVWZuZTZzd19NdVNkUDE3Zlp5OGxialVJLTNkWVZqN0Z5OGFZcjlWNlhKU0doazNTT3pIcTN3RDFNQmZGNEdNUV90bjFhV0lweFZLdUVnUTltZDZO?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 30 Dec 2026 22:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-31T00:52:29.193Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#TravisScott",
+        "#Continues",
+        "#Tease",
+        "#NextAlbum"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "Continues",
+        "Tease",
+        "NextAlbum"
+      ],
+      "youtubeDescription": "Travis Scott Continues To Tease His Next Album\n\nReported via HotNewHipHop.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Continues #Tease #NextAlbum",
+      "videoQueries": [
+        "Travis Scott Continues Tease His news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Travis Scott Continues To Tease His Next Album.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "HotNewHipHop",
+          "subjects": [],
+          "videoQuery": "travis scott continues tease news footage",
+          "visualPrompt": "News broadcast footage for Travis Scott Continues To Tease His Next Album",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_ab1f273834",
       "category": "world",
@@ -130,94 +710,6 @@
         }
       ],
       "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_25b9d14657",
-      "category": "sports",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Premier League Explains Mings Red Card Against Liverpool",
-      "hookHeadline": "PREMIER LEAGUE EXPLAINS MINGS RED CARD AGAINST LIVERPOOL",
-      "viralTitle": "Premier League Explains Mings Red Card Against Liverpool #shorts",
-      "summary": "Premier League Explains Mings Red Card Against Liverpool",
-      "sourceName": "www.suaralandak.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB3WHRTX2tHbkJUeGVwdldxZnFadWlwWHIzUkY5LXNiV1A5bnFrN1ZmY1NWZHBMaXVRMGhjdkFSOFNWalluRVV2V2ZKWHN5QWFNblYxVjdZVGN3N2hjaHE0alJ6ME12QnIwV2ZRZ3l2aw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 23:02:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Mings",
-      "createdAt": "2026-12-30T23:16:17.789Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Gomel_2012_against_Liverpool_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Against Liverpool",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Gomel_2012_against_Liverpool_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#AgainstLiverpool",
-        "#PremierLeague",
-        "#ExplainsMings",
-        "#CardAgainst"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Against Liverpool",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "AgainstLiverpool",
-        "PremierLeague",
-        "ExplainsMings",
-        "CardAgainst"
-      ],
-      "youtubeDescription": "Premier League Explains Mings Red Card Against Liverpool\n\nReported via www.suaralandak.co.id.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #AgainstLiverpool #PremierLeague #ExplainsMings #CardAgainst",
-      "videoQueries": [
-        "Against Liverpool interview speech news",
-        "Premier League Explains Mings Red news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Premier League Explains Mings Red Card Against Liverpool.",
-          "layout": "full",
-          "speakerName": "Against Liverpool",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Against Liverpool",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Gomel_2012_against_Liverpool_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Against Liverpool news footage",
-          "visualPrompt": "News broadcast footage for Premier League Explains Mings Red Card Against Liverpool",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2154,6 +2646,18 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_25b9d14657",
+      "headline": "Premier League Explains Mings Red Card Against Liverpool",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/0RmOxkbWS0s",
+      "usedSourceVideoIds": [
+        "dm:xam8iua"
+      ],
+      "finishedAt": "2026-12-31T00:52:14.835Z"
+    },
     {
       "id": "wn_4e04aa2149",
       "headline": "Man Utd vs Sunderland: Marcus Rashford 1+ shot on target (inc woodwork) at EVENS, plus £50 in free bets",

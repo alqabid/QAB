@@ -1,5 +1,117 @@
 [
   {
+    "id": "prop_myaug62q_7a83",
+    "createdAt": "2026-12-31T00:46:54.146Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4eb0000a-6782-4dd8-bf04-3fc24eacd59a/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/JoyousArtisticGarlicPMSTwin-YhPSTYzbMnNbjo2g",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:JoyousArtisticGarlicPMSTwin-YhPSTYzbMnNbjo2g",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/JoyousArtisticGarlicPMSTwin-YhPSTYzbMnNbjo2g",
+      "videoId": "2967145973",
+      "vodOffset": 18890,
+      "createdAt": "2026-12-25T04:39:40Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::duke-lock-with-rod-wave",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "Duke lock in with Rod wave",
+      "viewCount": 379,
+      "durationSec": 23.1,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4eb0000a-6782-4dd8-bf04-3fc24eacd59a/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke lock in with Rod wave 🤯 #shorts",
+      "hookHeadline": "DUKE LOCK IN WITH ROD WAVE",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "IF YOU EVER",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Duke Dennis reacting intensely to \"Duke lock in with Rod wave\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "IF YOU",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a bespoke editorial portrait pose with warm rim lighting matching \"If you ever need\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 23.1,
+          "reason": "speech highlight"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what Duke Dennis just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "23s · Balanced",
+          "totalSec": 23,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 23,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "IF YOU EVER"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "IF YOU EVER"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Duke Dennis caught everyone off guard — watch until the end!\nCredit: @DUKE on TWITCH\nSource: https://www.twitch.tv/duke/clip/JoyousArtisticGarlicPMSTwin-YhPSTYzbMnNbjo2g\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DukeDennis #Duke #fyp #news"
+    }
+  },
+  {
     "id": "prop_myar0qyx_1f24",
     "createdAt": "2026-12-30T23:10:55.881Z",
     "status": "PENDING",
@@ -3856,160 +3968,5 @@
       "hookReason": "The dramatic confrontation and sudden call-out create an immediate curiosity gap that forces viewers to watch till the end.",
       "youtubeDescription": "Duke Dennis calls out someone trying to take credit live on stream. Credit: @DUKE on TWITCH\n\n#shorts #dukedennis #twitch #drama"
     }
-  },
-  {
-    "id": "prop_mxxqo7pb_c957",
-    "createdAt": "2026-12-21T20:40:10.751Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Rakai",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Rakai"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/988abce7-2c1c-480f-ba1f-6e300fecbf85/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/IronicCulturedShingleAMPEnergy-4inz_v0AKuvPFjm_",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:IronicCulturedShingleAMPEnergy-4inz_v0AKuvPFjm_",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/IronicCulturedShingleAMPEnergy-4inz_v0AKuvPFjm_",
-      "videoId": "2964514666",
-      "vodOffset": 4533,
-      "createdAt": "2026-12-21T01:50:14Z",
-      "gameId": "509672",
-      "titleKey": "rakai::rakai-give-kai-christmas-gift",
-      "streamerName": "Rakai",
-      "streamerHandle": "@2XRAKAI",
-      "platform": "TWITCH",
-      "title": "Rakai give kai a Christmas gift",
-      "viewCount": 441,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/988abce7-2c1c-480f-ba1f-6e300fecbf85/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:RelievedPlacidKittenDxCat-CUVtECQgdjayDq90",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/RelievedPlacidKittenDxCat-CUVtECQgdjayDq90",
-        "videoId": "2964514666",
-        "vodOffset": 7489,
-        "createdAt": "2026-12-21T04:14:29Z",
-        "gameId": "509672",
-        "titleKey": "rakai::you-could-have-made-your-kid-s-day",
-        "streamerName": "Rakai",
-        "streamerHandle": "@2XRAKAI",
-        "platform": "TWITCH",
-        "title": "You could have made your kid's day",
-        "viewCount": 387,
-        "durationSec": 35.7,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/95574839-1b82-4f5a-84ea-666724ec164a/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Rakai's Crazy Christmas Gift Surprise! 🤯 #shorts",
-      "hookHeadline": "HE SURPRISED HIM WITH A LAMB",
-      "thumbKicker": "RAKAI",
-      "thumbHeadline": "CHRISTMAS GIFT",
-      "thumbPill": "WATCH THIS",
-      "thumbScenePrompt": "Cinematic dark documentary studio lighting, Rakai sitting indoors wearing a stylish dark hoodie holding a wrapped Christmas gift box, dramatic neon backlighting, high contrast, photo-realistic.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "RAKAI",
-        "mainTitle": "XMAS GIFT",
-        "bottomLine": "PURE CHAOS",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Cinematic dark documentary studio lighting, Rakai sitting indoors wearing a stylish dark hoodie holding a wrapped Christmas gift box, dramatic neon backlighting, high contrast, photo-realistic."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 14.5,
-          "endSec": 24.5,
-          "reason": "chaotic car reaction and sudden drive command"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 3.8,
-          "endSec": 15.3,
-          "reason": "funny approach asking strangers to be santa"
-        },
-        {
-          "startSec": 29,
-          "endSec": 35.1,
-          "reason": "hilarious callout to camera-shy people"
-        }
-      ],
-      "introVoText": "Wait until you see what he handed him on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "CHRISTMAS GIFT"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "CHRISTMAS GIFT"
-        }
-      ],
-      "hookReason": "The sudden escalation from confusing directions to handing over a major gift creates an immediate curiosity gap.",
-      "youtubeDescription": "Watch as Rakai delivers an unexpected moment on stream. Credit to @2XRAKAI on Twitch.\n\n#Rakai #Twitch #Shorts #Viral #JustChatting"
-    },
-    "publishedAt": "2026-12-22T12:41:51.435Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/vat4uYBRrAY"
   }
 ]
