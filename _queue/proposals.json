@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_mycaijq2_acfc",
+    "createdAt": "2027-01-01T01:04:25.178Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "sports",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4d6c4d27-9795-40fa-9d20-33c2b75a82a9/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/SullenGentleBunnyNononoCat-0JQAhwD-GnkiHNDt",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:SullenGentleBunnyNononoCat-0JQAhwD-GnkiHNDt",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/SullenGentleBunnyNononoCat-0JQAhwD-GnkiHNDt",
+      "videoId": "2967908736",
+      "vodOffset": 11142,
+      "createdAt": "2026-12-28T07:42:06Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::amp-glizing-each-other",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "the Amp glizing each other",
+      "viewCount": 128,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4d6c4d27-9795-40fa-9d20-33c2b75a82a9/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:OddGorgeousPartridgeKAPOW-A41V9XQdLmUvJECR",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/OddGorgeousPartridgeKAPOW-A41V9XQdLmUvJECR",
+        "videoId": "2967908736",
+        "vodOffset": 16422,
+        "createdAt": "2026-12-25T02:39:33Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "w",
+        "viewCount": 37,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/761cc536-64dd-4822-bddc-dc0c9a3bac20/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "the Amp glizing each other 🤯 #shorts",
+      "hookHeadline": "THE AMP GLIZING EACH OTHER",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "I WOULD LIKE",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Duke Dennis reacting intensely to \"the Amp glizing each other\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "I WOULD",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a bespoke editorial portrait pose with warm rim lighting matching \"I would like to\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 5,
+          "endSec": 25,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 1.5,
+          "endSec": 21.5,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Duke Dennis just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "I WOULD LIKE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "I WOULD LIKE"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Duke Dennis caught everyone off guard — watch until the end!\nCredit: @DUKE on TWITCH\nSource: https://www.twitch.tv/duke/clip/SullenGentleBunnyNononoCat-0JQAhwD-GnkiHNDt\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DukeDennis #fyp #news"
+    }
+  },
+  {
     "id": "prop_myby3f8e_0a6c",
     "createdAt": "2026-12-31T19:16:44.127Z",
     "status": "PENDING",
@@ -3812,164 +3960,6 @@
       ],
       "hookReason": "The sudden shift from a chaotic boat driving argument to an unexpected callout creates immediate visual replay energy.",
       "youtubeDescription": "Duke Dennis experiences complete stream chaos live on Twitch. Credit: @DUKE on TWITCH.\n\n#dukedennis #shorts #twitch #amp #viralclips"
-    }
-  },
-  {
-    "id": "prop_mxz7f68a_cadf",
-    "createdAt": "2026-12-22T21:16:48.586Z",
-    "status": "PENDING",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Rakai",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Rakai"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ffa82b1a-d600-49fc-a2bc-0fe3ec1d7ec3/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/DreamyFurtivePigeonCharlietheUnicorn-K-Z_icgrb9TRp-Mj",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:DreamyFurtivePigeonCharlietheUnicorn-K-Z_icgrb9TRp-Mj",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/DreamyFurtivePigeonCharlietheUnicorn-K-Z_icgrb9TRp-Mj",
-      "videoId": "2964514666",
-      "vodOffset": 4949,
-      "createdAt": "2026-12-21T01:57:07Z",
-      "gameId": "509672",
-      "titleKey": "rakai::rakai-got-robbed",
-      "streamerName": "Rakai",
-      "streamerHandle": "@2XRAKAI",
-      "platform": "TWITCH",
-      "title": "Rakai got robbed 😂😂😭",
-      "viewCount": 406,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ffa82b1a-d600-49fc-a2bc-0fe3ec1d7ec3/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:SuaveApatheticCockroachTinyFace-z_o0mJavjqG4ECYW",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/SuaveApatheticCockroachTinyFace-z_o0mJavjqG4ECYW",
-        "videoId": "2964514666",
-        "vodOffset": 7100,
-        "createdAt": "2026-12-21T02:33:07Z",
-        "gameId": "509672",
-        "titleKey": "rakai::irronow",
-        "streamerName": "Rakai",
-        "streamerHandle": "@2XRAKAI",
-        "platform": "TWITCH",
-        "title": "irronow",
-        "viewCount": 149,
-        "durationSec": 60,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/10e41e78-51be-4bde-bcc2-29838d1a76f0/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Rakai Suddenly Got Targeted On Stream 😭 #shorts",
-      "hookHeadline": "RAKAI GETS TARGETED MID STREAM",
-      "thumbKicker": "RAKAI",
-      "thumbHeadline": "CAUGHT OFF GUARD",
-      "thumbPill": "WATCH CHAOS",
-      "thumbScenePrompt": "A dramatic dark documentary shot of streamer Rakai backing away in panicked shock under moody urban streetlights with deep crimson rim lighting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "RAKAI",
-        "mainTitle": "GOT ROBBED",
-        "bottomLine": "MID STREAM",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Rakai wearing a dark streetwear hoodie looking terrified with hands up defensively, dark cinematic alley backdrop with moody crimson and yellow emergency reflections"
-      },
-      "highlightWindows": [
-        {
-          "startSec": 0,
-          "endSec": 11.5,
-          "reason": "chaotic panic and repeated denials"
-        },
-        {
-          "startSec": 13.8,
-          "endSec": 22.5,
-          "reason": "frantic bargaining and shouting"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 17,
-          "endSec": 36.5,
-          "reason": "unwrapping present and reaction to legos"
-        },
-        {
-          "startSec": 53,
-          "endSec": 60,
-          "reason": "chaotic merry christmas present throwing"
-        }
-      ],
-      "introVoText": "Rakai thought it was love until chaos suddenly erupted.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "CAUGHT OFF GUARD"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "CAUGHT OFF GUARD"
-        }
-      ],
-      "hookReason": "The immediate sudden panic and shouting creates instant high tension that forces viewers to stay to see the resolution.",
-      "youtubeDescription": "Rakai's stream turns into instant chaos out in public. Credit: Rakai (@2XRAKAI on TWITCH). #rakai #irlstream #twitchmoments #shorts"
     }
   }
 ]

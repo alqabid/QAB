@@ -1,52 +1,195 @@
 {
-  "updatedAt": "2026-12-31T19:27:43.295Z",
+  "updatedAt": "2027-01-01T01:11:40.564Z",
   "stories": [
     {
-      "id": "wn_5bc257264a",
-      "category": "sports",
-      "region": "europe",
+      "id": "wn_be4e29fa07",
+      "category": "world",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "JJ Gabriel to Real Madrid confirmed: Man United make 'welfare' statement as Mauricio Pochettino suffers transfer blow",
-      "hookHeadline": "MAN UTD BLOCK JJ GABRIEL MOVE",
-      "viralTitle": "Pochettino Loses JJ Gabriel To Real Madrid Block #shorts",
-      "summary": "JJ Gabriel's move to Real Madrid is confirmed, but Man United issued a welfare statement blocking the transfer, delivering a blow to Mauricio Pochettino.",
-      "sourceName": "Sports Mole",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdW9qVDVtWGtVbHRIRUlNUm5ENUl5RkFpaWo4dVFZTGxQOUE3MVJORU02TVlpYTRJQm9YNU1QSXFpRzhDdVpCR1lxM0FCQ1JKWHhuVnpvaWM3aE16ZEJBOTZWTjlkNU1iWGM3X1ZPR0RSOWs2LUdHb3MyampvT251b3NKeWFBcXdHTWItQkhQcWxlaWVtZ182bnczLUdzdUt6MXYtNGZGS3BoUG1HZ1dFMFVjel9NRFRTNFVWanVrWFhUSnlBTi0yVmVSSUI3czNPOElhb2tOWDlVcWZzbWEzQ2FHNmM?oc=5",
+      "headline": "Trinidad Chambliss leads No. 21 Ole Miss past No. 12 USC in Sun Bowl",
+      "hookHeadline": "OLE MISS QB LEADS REBELS PAST USC IN SUN BOWL UPSET",
+      "viralTitle": "Ole Miss QB leads Rebels to Sun Bowl victory over No. 12 USC #shorts",
+      "summary": "Ole Miss quarterback Travis Chambliss led the No. 21 Rebels to a victory over No. 12 USC in the Sun Bowl.",
+      "sourceName": "KMJ Now",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdnNKWW44bDZ6ejhhdjdVMHE4U1BQaVowTnlvU0hVZlFiT25sbWpYc3RscW5TYXRsYVZCUy1PWmVqREFnMnhQaGFYQjhKekN6TVV1NWhJUUxJOHdxQUlIVXRuMWhfOEZGV3Y2YzRTQnd4MklISV83eUM2RkxfQWpnVk1RNlNiamVVM3gwTVc1SmRPdmdwVXYzSXFsNFc4SWNKZUdN?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Thu, 31 Dec 2026 19:16:22 GMT",
+      "pubDate": "Fri, 01 Jan 2027 01:06:56 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "JJ Gabriel",
-      "createdAt": "2026-12-31T19:27:23.417Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "xTrendTopic": "Ole Miss",
+      "createdAt": "2027-01-01T01:11:32.181Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "JJ Gabriel",
-          "canonicalTitle": "JJ Gabriel",
-          "role": "English footballer (born 2010)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Ole Miss",
+          "canonicalTitle": "Ole Miss Rebels football",
+          "role": "Football team of the University of Mississippi",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Real Madrid",
-          "canonicalTitle": "Real Madrid CF",
-          "role": "Association football club in Spain",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/330px-Real_Madrid_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Sun Bowl",
+          "canonicalTitle": "Sun Bowl",
+          "role": "Annual American college football postseason ga",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Old_El_Paso_Sun_Bowl_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#JJGabriel",
-        "#RealMadrid",
-        "#ManUtd",
-        "#Pochettino",
-        "#TransferNews",
-        "#Football",
-        "#Shorts",
+        "#CollegeFootball",
+        "#SunBowl",
+        "#OleMiss",
+        "#USC",
+        "#CFBPlayoff",
+        "#TrendingSports",
+        "#Rebels",
+        "#Trojans",
+        "#GameDay",
         "#SportsNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Ole Miss",
+        "Sun Bowl",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "OleMiss",
+        "SunBowl",
+        "TrinidadChambliss",
+        "Miss",
+        "CollegeFootball",
+        "USC"
+      ],
+      "youtubeDescription": "Trinidad Chambliss leads No. 21 Ole Miss past No. 12 USC in Sun Bowl\nOle Miss quarterback Travis Chambliss led the No. 21 Rebels to a victory over No. 12 USC in the Sun Bowl.\nReported via KMJ Now.\nFollow @qabid1 for fast daily world news.\n#CollegeFootball #SunBowl #OleMiss #USC #CFBPlayoff #TrendingSports #Rebels #Trojans #GameDay #SportsNews #shorts #viral",
+      "videoQueries": [
+        "Travis Chambliss Sun Bowl postgame interview",
+        "Travis Chambliss Sun Bowl highlights",
+        "Sun Bowl 2024 postgame ceremony",
+        "Ole Miss quarterback press conference",
+        "USC Trojans postgame reaction",
+        "Sun Bowl 2024 highlights"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Travis Chambliss leads No. 21 Ole Miss past No. 12 USC",
+          "layout": "full",
+          "videoQuery": "Travis Chambliss Sun Bowl postgame interview",
+          "speakerName": "Travis Chambliss",
+          "speakerRole": "Ole Miss Quarterback",
+          "subjects": [
+            {
+              "name": "Ole Miss",
+              "role": "Football team of the University of Mississippi",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Trinidad Chambliss leads No. 21 Ole Miss past No. 12 USC in Sun Bowl",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Chambliss throws for multiple touchdowns in win",
+          "layout": "full",
+          "videoQuery": "Travis Chambliss Sun Bowl highlights",
+          "speakerName": "Travis Chambliss",
+          "speakerRole": "Ole Miss Quarterback",
+          "subjects": [
+            {
+              "name": "Ole Miss",
+              "role": "Football team of the University of Mississippi",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Trinidad Chambliss leads No. 21 Ole Miss past No. 12 USC in Sun Bowl",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Ole Miss advances with key Sun Bowl victory",
+          "layout": "full",
+          "videoQuery": "Sun Bowl 2024 postgame ceremony",
+          "speakerName": "Ole Miss Coach",
+          "speakerRole": "Ole Miss Head Coach",
+          "subjects": [
+            {
+              "name": "Ole Miss",
+              "role": "Football team of the University of Mississippi",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Sun Bowl",
+              "role": "Annual American college football postseason ga",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Old_El_Paso_Sun_Bowl_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Trinidad Chambliss leads No. 21 Ole Miss past No. 12 USC in Sun Bowl",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_39b391562c",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
+      "hookHeadline": "HAPPY NEW YEAAAAAAR! 🎆 FORMER “PINOY BIG BROTHER” HOUSE",
+      "viralTitle": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcome #shorts",
+      "summary": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
+      "sourceName": "Facebook",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUUVMMXB0Wml5QjdqQU5tXzV4SXB0UnFmS0M0VHNqam9Ld0g2MHIzSFhZeEhDdEhXZElWVTl6MzY3UXZob1NRVk8wb2U4clV5X2JHQkN1d0NfYXhHZFpCRW1WUU81VXNQT2V2R0haeGZ2aDZ1dUdheUJTaS0tMlB1LXNLWVVwVmQwck1udTAtRzdRZmlFR05qb0V5VFhTOHEwNEhNeE5BdkJhcTdDRkZraTdteXNJOGJYd3UwTFZQT3l5MDIySmYwblBHYnUyaGFRQzVHQ19TZWY?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 00:31:10 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Happy New Year",
+      "createdAt": "2027-01-01T01:11:33.150Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/36/Pinoy_Big_Brother_Collab_3.0_title_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Pinoy Big Brother",
+          "canonicalTitle": "Pinoy Big Brother",
+          "role": "Philippine television reality show",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/36/Pinoy_Big_Brother_Collab_3.0_title_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Manny Pacquiao",
+          "canonicalTitle": "Manny Pacquiao",
+          "role": "Filipino boxer and politician (born 1978)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Former_senator_Manny_Pacquiao_speaks_in_event_%2810-01-2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
         "#shorts",
         "#viral",
         "#trending",
-        "#sportsnews"
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#PinoyBigBrother",
+        "#MannyPacquiao",
+        "#Former",
+        "#Pinoy"
       ],
       "youtubeTags": [
         "shorts",
@@ -56,91 +199,316 @@
         "sports",
         "daily news",
         "qab",
-        "JJ Gabriel",
-        "Real Madrid",
+        "Pinoy Big Brother",
+        "Manny Pacquiao",
         "sportsnews",
         "highlights",
         "sportsshorts",
         "athlete",
         "breaking",
-        "JJGabriel",
-        "RealMadrid",
-        "Gabriel",
-        "United",
-        "ManUtd",
-        "Pochettino"
+        "PinoyBigBrother",
+        "MannyPacquiao",
+        "Former",
+        "Pinoy"
       ],
-      "youtubeDescription": "JJ Gabriel to Real Madrid confirmed: Man United make 'welfare' statement as Mauricio Pochettino suffers transfer blow\nJJ Gabriel's move to Real Madrid is confirmed, but Man United issued a welfare statement blocking the transfer, delivering a blow to Mauricio Pochettino.\nReported via Sports Mole.\nFollow @qabid1 for fast daily world news.\n#JJGabriel #RealMadrid #ManUtd #Pochettino #TransferNews #Football #Shorts #SportsNews #shorts #viral #trending #sportsnews",
+      "youtubeDescription": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)\n\nReported via Facebook.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #PinoyBigBrother #MannyPacquiao #Former #Pinoy",
       "videoQueries": [
-        "JJ Gabriel Real Madrid transfer confirmation",
-        "Man United welfare statement JJ Gabriel",
-        "Mauricio Pochettino transfer blow reaction",
-        "JJ Gabriel Real Madrid transfer news",
-        "Man United JJ Gabriel welfare statement",
-        "JJ Gabriel English footballer profile"
+        "Pinoy Big Brother interview speech news",
+        "HAPPY NEW YEAAAAAAR Former Pinoy news clip",
+        "Manny Pacquiao news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "JJ Gabriel's move to Real Madrid is confirmed, shaking the transfer market.",
+          "id": "beat-1",
+          "text": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram).",
           "layout": "full",
-          "videoQuery": "JJ Gabriel Real Madrid transfer confirmation",
-          "speakerName": "JJ Gabriel",
-          "speakerRole": "English footballer",
+          "speakerName": "Pinoy Big Brother",
+          "speakerRole": "Philippine television reality show",
           "subjects": [
             {
-              "name": "JJ Gabriel",
-              "role": "English footballer (born 2010)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Real Madrid",
-              "role": "Association football club in Spain",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/330px-Real_Madrid_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Pinoy Big Brother",
+              "role": "Philippine television reality show",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/36/Pinoy_Big_Brother_Collab_3.0_title_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Slow motion shot of JJ Gabriel in Real Madrid kit, stadium lights flaring, dramatic zoom.",
+          "videoQuery": "Pinoy Big Brother news footage",
+          "visualPrompt": "News broadcast footage for HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
           "transition": "none",
           "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Man United issued a formal 'welfare' statement to block the deal.",
-          "layout": "full",
-          "videoQuery": "Man United welfare statement JJ Gabriel",
-          "speakerName": "Man United",
-          "speakerRole": "Club Official",
-          "subjects": [
-            {
-              "name": "Real Madrid",
-              "role": "Association football club in Spain",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/330px-Real_Madrid_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up of a press release document with 'WELFARE' stamped in red, background blurred office.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Mauricio Pochettino suffers a major transfer blow with the player gone.",
-          "layout": "full",
-          "videoQuery": "Mauricio Pochettino transfer blow reaction",
-          "speakerName": "Mauricio Pochettino",
-          "speakerRole": "Manager",
-          "subjects": [
-            {
-              "name": "JJ Gabriel",
-              "role": "English footballer (born 2010)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/JJ_Gabriel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Mauricio Pochettino looking frustrated on the sidelines, arms crossed, low angle shot.",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b1d987c1c2",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
+      "hookHeadline": "++@[[FREE!STREAMS]OLE MISS VS USC ＬＩＶＥ ＳＴＲＥＡＭＳ FREE NCAA",
+      "viralTitle": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Tod #shorts",
+      "summary": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
+      "sourceName": "Steady",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9HSlhSZkZCcnhaalgzaWFJY2xMRFd1NlR2bEh4aTVDNUdqWEJYa2FveHdfV2Q4Y1QwRDdlQkVSMmRfQXY0WGw0ZnZjdmxoZVFKenpJR0p6NndzWUlvUk5PNWtYZ0lXeDFqQ0dTTzZBNWs1X0hZaUg4ZkROemNmQQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 22:10:37 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Ole Miss",
+      "createdAt": "2027-01-01T01:11:33.825Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Ole Miss",
+          "canonicalTitle": "Ole Miss Rebels football",
+          "role": "Football team of the University of Mississippi",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#OleMiss",
+        "#Miss",
+        "#Free",
+        "#CollegeFootball"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Ole Miss",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "OleMiss",
+        "Miss",
+        "Free",
+        "CollegeFootball"
+      ],
+      "youtubeDescription": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca\n\nReported via Steady.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #OleMiss #Miss #Free #CollegeFootball",
+      "videoQueries": [
+        "Ole Miss interview speech news",
+        "FREE STREAMS Ole Miss USC news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca.",
+          "layout": "full",
+          "speakerName": "Ole Miss",
+          "speakerRole": "Football team of the University of Mississippi",
+          "subjects": [
+            {
+              "name": "Ole Miss",
+              "role": "Football team of the University of Mississippi",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Ole Miss news footage",
+          "visualPrompt": "News broadcast footage for ++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5653bfe8d7",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Global Capital, Family Office Investments and Entertainment IP",
+      "hookHeadline": "WALL STREET MEETS HOLLYWOOD: ENTERTAINMENT FINANCE SUMMI",
+      "viralTitle": "Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Glob #shorts",
+      "summary": "Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Global Capital, Family Office Investments and Entertainment IP",
+      "sourceName": "The Manila Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwJBVV95cUxOTVExeXJtU3lzd1lmUTBpMzFIeVZTbl9tTTZXemxUaW04eUU4NE1HaU0tSWd0TUNhaHBBS0RkaXpMWFRqWUM1cU1SU00yYWJsU1RvS0RDVEhDWjlaRzRWT2VYamlrVno1T2syNTJGRFdOZTIxRVR5bmNpaFlHODFNRVFVWVdqRHRYQVhjWnhIMUZFVWlDMEpzN2hoWDBtYVBWOGlVYkdrZm52UTM1NEVGQzY5Z3dUekpfMnd0eXNlc1lsdGxZU1dlTTNMVUJuQjJ6bTR3enBhWUQyX0l3c0U1ODRvYnpTR3BZaTJDM3BfQW8wdHc3ZW51MlBxb3NCVjgtbzNWWG1acHRGQjFmMmFqNVpRWlZkVnR1SHJMTzVsRTlSejQxYVI3dkFWeUdoVXY1ajR2bFhERdIBvAJBVV95cUxPNkNYOHdtRmpBRWhTZmlvVmJMVWZ3RmlaemhMX2E4Z2FKcHo5V00tYVFibGdEbDZqck1wZ09xT3RQbExfUFZzblNMcWh6eWczQ0RvaFZ0cUFvZEhFZmpVNFNma3dwaFRSXzFpUHk5cEYxbUc3M1lpeGxjVXVNYzVRcmNHOXRGRDJoWW04NXpyZTdxUElwT3FQMjlZbDd3QjdfNU1lTTRKbzZXMGRPallrMVY3V0hueHY1eTEwMExsdVlQQm8yNVlXekF5Zk5EQzdIWnpKSi1ZQWZOWE9OaEpCY0t4ZFphMklxMTU0enNZUFdPT1lvWk85ak5QMXRPelZoUEtkUmVwUjYwampDbUlVbzJ6cXZ6Rm56UGZMWHZYbjY2cHRpZGRtYVhuT1RjOGJtMDM2UU5WZHhoSzNv?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 00:47:51 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T01:11:34.780Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Wall Street",
+          "canonicalTitle": "Wall Street",
+          "role": "Street in Manhattan, New York",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#WallStreet",
+        "#MeetsHollywood",
+        "#EntertainmentFinance",
+        "#SummitPost"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Wall Street",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "WallStreet",
+        "MeetsHollywood",
+        "EntertainmentFinance",
+        "SummitPost"
+      ],
+      "youtubeDescription": "Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Global Capital, Family Office Investments and Entertainment IP\n\nReported via The Manila Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #WallStreet #MeetsHollywood #EntertainmentFinance #SummitPost",
+      "videoQueries": [
+        "Wall Street interview speech news",
+        "Wall Street Meets Hollywood Entertainment news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Global Capital, Family Office Investments and Entertainment IP.",
+          "layout": "full",
+          "speakerName": "Wall Street",
+          "speakerRole": "Street in Manhattan, New York",
+          "subjects": [
+            {
+              "name": "Wall Street",
+              "role": "Street in Manhattan, New York",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Wall Street news footage",
+          "visualPrompt": "News broadcast footage for Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Global Capital, Family Office Investments and Entertainment IP",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_31a8bd5ee1",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It",
+      "hookHeadline": "SHAKIRA SAYS “IF SHE DOESN’T FEEL [A SONG] IN EVERY BONE",
+      "viralTitle": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Re #shorts",
+      "summary": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It ►► Subscribe for more music news: http://blbrd.cm/Proracf ►► See our latest videos: http://blbrd.cm/xOgw6VQ About: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and",
+      "sourceName": "Billboard",
+      "sourceUrl": "https://www.youtube.com/watch?v=BfrR8a2PnW8",
+      "videoRefUrl": "https://www.youtube.com/watch?v=BfrR8a2PnW8",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-31T23:00:15+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T01:11:36.305Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/BfrR8a2PnW8/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Every Bone",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Every_man_his_own_farrier%2C_or%2C_the_whole_art_of_farriery_laid_open-_containing_cures_for_every_disorder%2C_a_horse_is_incident_to_Fleuron_T186118-6.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Shakira",
+          "canonicalTitle": "Shakira",
+          "role": "Colombian singer-songwriter (born 1977)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#EveryBone",
+        "#Shakira",
+        "#ShakiraSays",
+        "#Doesn"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Every Bone",
+        "Shakira",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "EveryBone",
+        "ShakiraSays",
+        "Doesn"
+      ],
+      "youtubeDescription": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It\n\nReported via Billboard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #EveryBone #Shakira #ShakiraSays #Doesn",
+      "videoQueries": [
+        "Every Bone interview speech news",
+        "Shakira Says She Doesn Feel news clip",
+        "Shakira news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It.",
+          "layout": "full",
+          "speakerName": "Every Bone",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Every Bone",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Every_man_his_own_farrier%2C_or%2C_the_whole_art_of_farriery_laid_open-_containing_cures_for_every_disorder%2C_a_horse_is_incident_to_Fleuron_T186118-6.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Every Bone news footage",
+          "visualPrompt": "News broadcast footage for Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1031,229 +1399,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_aa78e7d03e",
-      "category": "world",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
-      "hookHeadline": "WREATHS ACROSS AMERICA LAUNCHES 2027 TWO-FOR-ONE MATCHING CA",
-      "viralTitle": "Wreaths Across America 2027 matching campaign #shorts",
-      "summary": "Wreaths Across America announces a two-for-one matching donation drive for its 2027 campaign.",
-      "sourceName": "KQEN News Radio",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNM1kzOGhfR2xROWkwQUxnazU4Q1l3UGJoa0pSajYxRHV2aHJJOTdPZDZxV0RzQlRvYmFGbkk5dVRHUG1IekpoYkdXT3FMRmxuLVFYWV8wRVVsTElyaVU0aGljM0tab0tfRWNNcFBFNkpJNFd5QzRLUTNsem9XOW1LWkpSUTdZenpGMmNJR3RlaHZiMS1hU0N5YmpHUU9ZSjVUSDU3WlBvUms?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 11:29:22 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "America",
-      "createdAt": "2026-12-30T11:32:36.264Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "WREATHS ACROSS AMERICA",
-          "canonicalTitle": "Wreaths Across America",
-          "role": "American non-profit organization",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#WreathsAcrossAmerica",
-        "#VeteransDay",
-        "#NonProfit",
-        "#Donate",
-        "#America",
-        "#MemorialDay",
-        "#Honor",
-        "#Support",
-        "#Shorts",
-        "#GivingTuesday",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "WREATHS ACROSS AMERICA",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "WREATHSACROSSAMERICA",
-        "fyp",
-        "news",
-        "WreathsAcrossAmerica",
-        "VeteransDay",
-        "NonProfit",
-        "Donate"
-      ],
-      "youtubeDescription": "WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN\nWreaths Across America announces a two-for-one matching donation drive for its 2027 campaign.\nReported via KQEN News Radio.\nFollow @qabid1 for fast daily world news.\n#WreathsAcrossAmerica #VeteransDay #NonProfit #Donate #America #MemorialDay #Honor #Support #Shorts #GivingTuesday #shorts #viral",
-      "videoQueries": [
-        "Wreaths Across America 2027 campaign launch",
-        "Wreaths Across America matching donation drive",
-        "Wreaths Across America 2027 veterans honor",
-        "Wreaths Across America matching donation video",
-        "Wreath laying ceremony 2027",
-        "American non-profit fundraising initiative"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Wreaths Across America launches 2027 two-for-one matching campaign",
-          "layout": "full",
-          "videoQuery": "Wreaths Across America 2027 campaign launch",
-          "speakerName": "Wreaths Across America",
-          "speakerRole": "American non-profit organization",
-          "subjects": [
-            {
-              "name": "WREATHS ACROSS AMERICA",
-              "role": "American non-profit organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Editorial footage for WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Donations doubled through corporate and individual matching",
-          "layout": "full",
-          "videoQuery": "Wreaths Across America matching donation drive",
-          "speakerName": "Wreaths Across America",
-          "speakerRole": "American non-profit organization",
-          "subjects": [
-            {
-              "name": "WREATHS ACROSS AMERICA",
-              "role": "American non-profit organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Editorial footage for WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Aim to honor fallen veterans with doubled wreath placements",
-          "layout": "full",
-          "videoQuery": "Wreaths Across America 2027 veterans honor",
-          "speakerName": "Wreaths Across America",
-          "speakerRole": "American non-profit organization",
-          "subjects": [
-            {
-              "name": "WREATHS ACROSS AMERICA",
-              "role": "American non-profit organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Wreaths_Across_America_131214-A-SW162-006.jpg/3840px-Wreaths_Across_America_131214-A-SW162-006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Editorial footage for WREATHS ACROSS AMERICA ANNOUNCES 2027 TWO-FOR-ONE MATCHING CAMPAIGN",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5d1e3f04f3",
-      "category": "politics",
-      "region": "middle-east",
-      "newsStyle": "tabloid-brief",
-      "headline": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War",
-      "hookHeadline": "EGYPT’S EXPANDING GRIP ON SUDAN AND THE POLITICS OF A RE",
-      "viralTitle": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War #shorts",
-      "summary": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War",
-      "sourceName": "horn review",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3VmLV80M1NyY3lIY19ZbXVpZ09hakpUX1lOeTZkTnljNGVqU1J2T3gwdW9Vd1JodE1kMksxWXdXNXc5b2hjaWkxU080dmZrb1Y1U3ZyRE51UG41NnJ2T3lFMXpzNXZEU25QWFJ1LWsyY0N6U1dUb0Q0eTQ4UnByMXBlM1dUM2w5WU11UjFJUUZxOUVmQnFMakMzR1lBWUhsSXlKYm5iZC1mUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 11:02:27 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T11:32:37.583Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Soviet_advisers_planning_military_operations_Angola.jpg/500px-Soviet_advisers_planning_military_operations_Angola.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Regional Proxy War",
-          "canonicalTitle": "Proxy war",
-          "role": "Type of armed conflict between two states or n",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Soviet_advisers_planning_military_operations_Angola.jpg/500px-Soviet_advisers_planning_military_operations_Angola.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#RegionalProxyWar",
-        "#Egypt",
-        "#ExpandingGrip",
-        "#Sudan"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Regional Proxy War",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "RegionalProxyWar",
-        "Egypt",
-        "ExpandingGrip",
-        "Sudan"
-      ],
-      "youtubeDescription": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War\n\nReported via horn review.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #RegionalProxyWar #Egypt #ExpandingGrip #Sudan",
-      "videoQueries": [
-        "Regional Proxy War interview speech news",
-        "Egypt Expanding Grip Sudan and news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War.",
-          "layout": "full",
-          "speakerName": "Regional Proxy War",
-          "speakerRole": "Type of armed conflict between two states or n",
-          "subjects": [
-            {
-              "name": "Regional Proxy War",
-              "role": "Type of armed conflict between two states or n",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Soviet_advisers_planning_military_operations_Angola.jpg/500px-Soviet_advisers_planning_military_operations_Angola.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Regional Proxy War news footage",
-          "visualPrompt": "News broadcast footage for Egypt’s Expanding Grip on Sudan and the Politics of a Regional Proxy War",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_5bc257264a",
+      "headline": "JJ Gabriel to Real Madrid confirmed: Man United make 'welfare' statement as Mauricio Pochettino suffers transfer blow",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/knp5rc-xZO0",
+      "usedSourceVideoIds": [
+        "dm:xc9wyma"
+      ],
+      "finishedAt": "2027-01-01T01:11:18.911Z"
+    },
     {
       "id": "wn_ad300603d0",
       "headline": "Snapchat owners to pay up to $500m over claims platform harmed teens",
