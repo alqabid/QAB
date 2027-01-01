@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_myde9o9p_64d3",
+    "createdAt": "2027-01-01T19:37:15.805Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8645efc3-30da-49bc-8303-46a7606ed011/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/BumblingEncouragingDoveDerp-urg9kmBvZLL9seMG",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:BumblingEncouragingDoveDerp-urg9kmBvZLL9seMG",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/BumblingEncouragingDoveDerp-urg9kmBvZLL9seMG",
+      "videoId": "2962531583",
+      "vodOffset": 4007,
+      "createdAt": "2026-12-28T13:50:13Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "rakai",
+      "viewCount": 110,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8645efc3-30da-49bc-8303-46a7606ed011/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Ray: Oh Yo bro you 🤯 #shorts",
+      "hookHeadline": "RAY: OH YO BRO YOU",
+      "thumbKicker": "RAY",
+      "thumbHeadline": "OH YO BRO",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Ray reacting intensely to \"Ray: Oh Yo bro you\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "RAY",
+        "mainTitle": "OH YO",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray in a bespoke editorial portrait pose with warm rim lighting matching \"Oh Yo bro you\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 24.92,
+          "reason": "opening highlight"
+        },
+        {
+          "startSec": 29.6,
+          "endSec": 46.68,
+          "reason": "reaction punchline"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what Ray just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "video-frame-3d-blue",
+          "label": "Cover A (Poster)",
+          "posterTheme": "video-frame-3d-blue",
+          "headline": "OH YO BRO"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "OH YO BRO"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Ray caught everyone off guard — watch until the end!\nCredit: @RAYASIANBOY on TWITCH\nSource: https://www.twitch.tv/rayasianboy/clip/BumblingEncouragingDoveDerp-urg9kmBvZLL9seMG\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Ray #fyp #news"
+    }
+  },
+  {
     "id": "prop_mycxywmh_45e6",
     "createdAt": "2027-01-01T12:00:59.561Z",
     "status": "PENDING",
@@ -3841,130 +3964,5 @@
       "hookReason": "Viewers are immediately hooked by the sudden real-world chaos unfolding and Duke Dennis's genuine shock.",
       "youtubeDescription": "Duke Dennis watches in disbelief as police swarm a car during a wild live-stream. Credit to @DUKE on Twitch.\n\n#dukedennis #twitch #shorts #police #streamer"
     }
-  },
-  {
-    "id": "prop_my0ad9jj_61a9",
-    "createdAt": "2026-12-23T15:27:04.591Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "IShowSpeed",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "IShowSpeed"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bf7be2a5-86ea-4569-9407-9e0e3b80ca44/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/RelatedAmericanHyenaStinkyCheese-Cefe_u_q5ndvt5lT",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:RelatedAmericanHyenaStinkyCheese-Cefe_u_q5ndvt5lT",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/RelatedAmericanHyenaStinkyCheese-Cefe_u_q5ndvt5lT",
-      "videoId": "2916135200",
-      "vodOffset": 1072,
-      "createdAt": "2026-12-22T16:44:02Z",
-      "gameId": "509672",
-      "titleKey": "ishowspeed::street-fight",
-      "streamerName": "IShowSpeed",
-      "streamerHandle": "@ISHOWSPEED",
-      "platform": "TWITCH",
-      "title": "street fight",
-      "viewCount": 33,
-      "durationSec": 42.2,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bf7be2a5-86ea-4569-9407-9e0e3b80ca44/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "IShowSpeed Gets Confronted in New York Hood 😳 #shorts",
-      "hookHeadline": "SPEED GETS CONFRONTED IN NEW YORK",
-      "thumbKicker": "ISHOWSPEED",
-      "thumbHeadline": "STREET CONFRONTATION",
-      "thumbPill": "NEW YORK HOOD",
-      "thumbScenePrompt": "Dark cinematic studio atmosphere highlighting Speed in a black streetwear hoodie with a shocked stance under dramatic neon red edge lighting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "ISHOWSPEED",
-        "mainTitle": "BIGGIE SMALLS",
-        "bottomLine": "IN MY HOOD",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "High-contrast dark documentary aesthetic showing Speed recoiling in disbelief, lit by harsh red spotlights against a gritty urban alleyway silhouette."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 4.5,
-          "endSec": 22.5,
-          "reason": "heated street confrontation and biggie smalls claim"
-        },
-        {
-          "startSec": 25,
-          "endSec": 41.5,
-          "reason": "funny i run new york threat and reaction"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Speed got confronted by a stranger on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "42s · Full Moment",
-          "totalSec": 42,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "STREET CONFRONTATION"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "STREET CONFRONTATION"
-        }
-      ],
-      "hookReason": "The immediate threat and unexpected Biggie Smalls claim create intense mystery, driving viewers to see how Speed reacts.",
-      "youtubeDescription": "IShowSpeed encounters a strange confrontation while walking through New York. Credit to @ISHOWSPEED on TWITCH.\n\n#IShowSpeed #Speed #streetfight #shorts #IRL"
-    },
-    "publishedAt": "2026-12-23T20:16:38.414Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/reUcJ-MxTqA"
   }
 ]

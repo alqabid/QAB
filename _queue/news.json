@@ -1,6 +1,418 @@
 {
-  "updatedAt": "2027-01-01T12:12:20.543Z",
+  "updatedAt": "2027-01-01T19:53:03.225Z",
   "stories": [
+    {
+      "id": "wn_e8bf2be0e9",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Who are the new Gladiators in 2027? Tom Stoltman, Tabby Stoecker and Joe Marler as Mauler",
+      "hookHeadline": "MARLER JOINS GLADIATORS",
+      "viralTitle": "Joe Marler Is The New Mauler #shorts",
+      "summary": "Tom Stoltman and Tabby Stoecker join the new Gladiators cast, with rugby legend Joe Marler confirmed as the Mauler.",
+      "sourceName": "Nacionale",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNLXd0QVpGMnJDOVRmdFFPZzVuUTNCN0thTEhzenREb19IMTZMWG9qbUtoV0UtVUtzR0xJR3hfTHVHUkVxRmdlRFhtVFhqdzlLMVVRakk2eWxUYTdsR3RYMjJjcEFwOW51cXAxVk91M0x3THd4a3RoSDZMY3h5ZTA3UnZMNGk2UTRnYUdMQUlvQQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 19:51:07 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#Gladiators",
+      "createdAt": "2027-01-01T19:52:49.425Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Tom_Stoltman_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Tom Stoltman",
+          "canonicalTitle": "Tom Stoltman",
+          "role": "World's Strongest Man 2021, 2022, 2024",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Tom_Stoltman_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Joe Marler",
+          "canonicalTitle": "Joe Marler",
+          "role": "British & Irish Lions & England international ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Joe_Marler_Feb_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Gladiators",
+        "#JoeMarler",
+        "#TomStoltman",
+        "#TabbyStoecker",
+        "#Wrestling",
+        "#Rugby",
+        "#UKTV",
+        "#SportsNews",
+        "#GladiatorUpdate",
+        "#StrongestMan",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Tom Stoltman",
+        "Joe Marler",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "TomStoltman",
+        "JoeMarler",
+        "Gladiators",
+        "Stoltman",
+        "TabbyStoecker",
+        "Wrestling"
+      ],
+      "youtubeDescription": "Who are the new Gladiators in 2027? Tom Stoltman, Tabby Stoecker and Joe Marler as Mauler\nTom Stoltman and Tabby Stoecker join the new Gladiators cast, with rugby legend Joe Marler confirmed as the Mauler.\nReported via Nacionale.\nFollow @qabid1 for fast daily world news.\n#Gladiators #JoeMarler #TomStoltman #TabbyStoecker #Wrestling #Rugby #UKTV #SportsNews #GladiatorUpdate #StrongestMan #shorts #viral",
+      "videoQueries": [
+        "Tom Stoltman Gladiators 2027 cast reveal",
+        "Joe Marler Gladiators Mauler announcement",
+        "Tabby Stoecker Gladiators 2027 cast",
+        "Tom Stoltman Gladiators 2027 cast",
+        "Tabby Stoecker Gladiators interview",
+        "British Lions Joe Marler rugby highlights"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The new 2027 Gladiators cast is officially here, featuring Tom Stoltman.",
+          "layout": "full",
+          "videoQuery": "Tom Stoltman Gladiators 2027 cast reveal",
+          "speakerName": "Tom Stoltman",
+          "speakerRole": "World's Strongest Man",
+          "subjects": [
+            {
+              "name": "Tom Stoltman",
+              "role": "World's Strongest Man 2021, 2022, 2024",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Tom_Stoltman_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Tom Stoltman in intense workout gear, flexing against a dark studio background with blue neon lighting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Rugby legend Joe Marler takes over the iconic Mauler role.",
+          "layout": "full",
+          "videoQuery": "Joe Marler Gladiators Mauler announcement",
+          "speakerName": "Joe Marler",
+          "speakerRole": "British & Irish Lions",
+          "subjects": [
+            {
+              "name": "Joe Marler",
+              "role": "British & Irish Lions & England international ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Joe_Marler_Feb_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Joe Marler in full rugby kit, roaring with intensity, split screen with Gladiators logo.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Tabby Stoecker rounds out the lineup for the upcoming season.",
+          "layout": "full",
+          "videoQuery": "Tabby Stoecker Gladiators 2027 cast",
+          "speakerName": "Tabby Stoecker",
+          "speakerRole": "Gladiator",
+          "subjects": [
+            {
+              "name": "Tom Stoltman",
+              "role": "World's Strongest Man 2021, 2022, 2024",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Tom_Stoltman_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Tabby Stoecker in athletic wrestling attire, dynamic pose, high-contrast lighting, professional broadcast quality.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b2ec50b979",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Notre Dame football has several sons of former NFL players",
+      "hookHeadline": "ND FOOTBALL'S NFL LEGACY",
+      "viralTitle": "Notre Dame's Sons of the NFL #shorts",
+      "summary": "Notre Dame football roster features multiple sons of former NFL players continuing the family legacy.",
+      "sourceName": "South Bend Tribune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQVTBjUXh3QmltSEJaZ2o1QUJqNjVTRHJ6Q05VZTVTTXJQdW9CQW1TdnFkUnhUdVpqblZiYVBYTTgxemg2ODQ4YUU4ZkJXcjFpY1Q4endkMjhmQXBSa093ZUJCbDF5cFViN05jaHJ1NTRYbjlfM3dhNjdZZklSY0E4LTV4M1RORmN3ZTlIcjJGRW0wOVZQQTZwOVUydEpOdHhaVFluVFhSbU9mRWhpTVFNeVZyMkZoQjAzQkxNRmpyNDZ5ckFvZmJhOURfMmFDMDhYeV95MW9rUmNocGM5bmxtNDhpalE2eXZVZlowMHNiN3BSeEVqY1dsTjFhSUxPbEhCZlp1WQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 19:36:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "CJ Carr",
+      "createdAt": "2027-01-01T19:52:57.102Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/3840px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Notre Dame",
+          "canonicalTitle": "Notre-Dame de Paris",
+          "role": "Cathedral in Paris, France, built 1163–1345",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/3840px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#NotreDame",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Notre Dame",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "NotreDame",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Notre Dame football has several sons of former NFL players\nNotre Dame football roster features multiple sons of former NFL players continuing the family legacy.\nReported via South Bend Tribune.\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #NotreDame #fyp #news",
+      "videoQueries": [
+        "Notre Dame football roster sons NFL interview",
+        "Notre Dame players family NFL legacy",
+        "Notre Dame coaching staff NFL families",
+        "Notre Dame Irish players family legacy",
+        "College football sons of former pros",
+        "Notre Dame interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "ND roster includes sons of former NFL athletes",
+          "layout": "full",
+          "videoQuery": "Notre Dame football roster sons NFL interview",
+          "speakerName": "Notre Dame",
+          "speakerRole": "Cathedral in Paris, France, built 1163–1345",
+          "subjects": [
+            {
+              "name": "Notre Dame",
+              "role": "Cathedral in Paris, France, built 1163–1345",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/3840px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Notre Dame football has several sons of former NFL players",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Multiple players following fathers pro footsteps",
+          "layout": "full",
+          "videoQuery": "Notre Dame players family NFL legacy",
+          "speakerName": "Notre Dame",
+          "speakerRole": "Cathedral in Paris, France, built 1163–1345",
+          "subjects": [
+            {
+              "name": "Notre Dame",
+              "role": "Cathedral in Paris, France, built 1163–1345",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/3840px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Notre Dame football has several sons of former NFL players",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Irish coaching staff tracks NFL family ties",
+          "layout": "full",
+          "videoQuery": "Notre Dame coaching staff NFL families",
+          "speakerName": "Notre Dame",
+          "speakerRole": "Cathedral in Paris, France, built 1163–1345",
+          "subjects": [
+            {
+              "name": "Notre Dame",
+              "role": "Cathedral in Paris, France, built 1163–1345",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/3840px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Notre Dame football has several sons of former NFL players",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_11c982e228",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Donald trump's potential global disruptions in 2027: geopolitical tensions and unpredictable influence - India Today",
+      "hookHeadline": "DONALD TRUMP'S POTENTIAL GLOBAL DISRUPTIONS IN 2027: GEO",
+      "viralTitle": "Donald trump's potential global disruptions in 2027: geopolitical tensions and unp #shorts",
+      "summary": "Donald trump's potential global disruptions in 2027: geopolitical tensions and unpredictable influence - India Today",
+      "sourceName": "India Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLUw1Mk54VUUxZ0pHdThsMWFBdmowMHRzNjY0Z2dCRE5VMU14UlphenlsQllQTmhqNVVOS2ZqdXlISUlIZGFicXh4OEtqazczZGo0U1plQlhNcG1RWUE3LVBPckptRkZsVTVDdnJscUN2eG1GSjVfTEdrdktlcFRIdUNRTFd0Tm9tT0VHU1lMQ1oySTlQYmlFZ1RSeUZ1N1FmV1JJenltamFMbmRxSXJsekdZMWlrQkthMEHSAboBQVVfeXFMTy1MNTJOeFVFMWdKR3U4bDFhQXZqMDB0czY2NGdnQkROVTFNeFJaYXp5bEJZUE5oajVVTktmanV5SElJSGRhYnF4eDhLams3M2RqNFNaZUJYTXBtUVlBNy1QT3JKbUZGbFU1Q3ZybHFDdnhtRko1X0xHa3ZLZXBUSHVDUUxXdE5vbU9FR1NZTENaMkk5UGJpRWdUUnlGdTdRZldSSXp5bWphTG5kcUlybHpHWTFpa0JLYTBB?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 16:50:22 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T19:52:58.898Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Donald",
+        "#IndiaToday",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Donald",
+        "IndiaToday",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Donald trump's potential global disruptions in 2027: geopolitical tensions and unpredictable influence - India Today\n\nReported via India Today.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Donald #IndiaToday #fyp #news",
+      "videoQueries": [
+        "Donald trump potential global disruptions news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Donald trump's potential global disruptions in 2027: geopolitical tensions and unpredictable influence - India Today.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "India Today",
+          "subjects": [],
+          "videoQuery": "donald trump potential global news footage",
+          "visualPrompt": "News broadcast footage for Donald trump's potential global disruptions in 2027: geopolitical tensions and unpredictable influence - India Today",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5250352b7d",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott Changes His Name And Hints At New Album In 2027",
+      "hookHeadline": "TRAVIS SCOTT CHANGES HIS NAME AND HINTS AT NEW ALBUM IN ",
+      "viralTitle": "Travis Scott Changes His Name And Hints At New Album In 2027 #shorts",
+      "summary": "Travis Scott Changes His Name And Hints At New Album In 2027",
+      "sourceName": "HotNewHipHop",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CenMxck9xQW1VRlA3Zkt2RVFKQzJJYlBWRUg1Nk91R1VCc1NYbm1ZSGNXQUNOaXZjMjYyYTVQMG5HdThhMVFob2UtdlFnenJmMkZzc0xweXZOSWxWdHRsZVZEWlZCdkhHWWxYV0o5VWQwV05CQW1ZSFRqcw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 15:16:04 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T19:52:59.800Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#TravisScott",
+        "#Changes",
+        "#Name",
+        "#Hints"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "Changes",
+        "Name",
+        "Hints"
+      ],
+      "youtubeDescription": "Travis Scott Changes His Name And Hints At New Album In 2027\n\nReported via HotNewHipHop.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Changes #Name #Hints",
+      "videoQueries": [
+        "Travis Scott Changes His Name news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Travis Scott Changes His Name And Hints At New Album In 2027.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "HotNewHipHop",
+          "subjects": [],
+          "videoQuery": "travis scott changes name news footage",
+          "visualPrompt": "News broadcast footage for Travis Scott Changes His Name And Hints At New Album In 2027",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_518afe4217",
       "category": "world",
@@ -133,138 +545,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_a2563217ca",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
-      "hookHeadline": "QAZI TOUQEER GETS EMOTIONAL AT FIRST POST-BIGG BOSS CONCERT ",
-      "viralTitle": "Qazi Touqer Emotional First Post Bigg Boss Concert Hyderabad #shorts",
-      "summary": "Qazi Touqeer gets emotional during his first post-Bigg Boss concert in Hyderabad, telling a fan they are the trophy.",
-      "sourceName": "Punjabi Mania",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPMm85VjBSMnNKOXNuUUdYd3pHcHlodnFXX2JQMElzNmpUR2VkSWJJMTZ5QmFfY2hEMjh0RHE1UWRxdm5obEE1Mzg1QzY2alhoQnNhbWFiUG5xWXRMc1dPVGo1SUVRUXlKcGRFbmpOQnN3dklrMUZLUVBFRWVjUWJaWG53S0tvU0R0ZHN3TmJSNVhaMml0UEhjcnkyMmRHSGhLNy1KWlRkV3lwOG9sYWMxZjNLVXdqbFc1VEhORnpXc2dZZnF2NWR2TDczQ05JVmNz?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 01 Jan 2027 11:49:09 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Punjabi",
-      "createdAt": "2027-01-01T12:12:15.602Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Post-Bigg Boss",
-          "canonicalTitle": "Bigg Boss (Hindi TV series) season 20",
-          "role": "Season of television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#QaziTouqeer",
-        "#BiggBoss",
-        "#HyderabadConcert",
-        "#Entertainment",
-        "#IndianIdol",
-        "#RealityTV",
-        "#TrendingNow",
-        "#MusicLover",
-        "#FanReaction",
-        "#Shorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Post-Bigg Boss",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "PostBiggBoss",
-        "QaziTouqeer",
-        "GetsEmotional",
-        "DuringFirst",
-        "BiggBoss",
-        "HyderabadConcert",
-        "Entertainment",
-        "IndianIdol"
-      ],
-      "youtubeDescription": "Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’\nQazi Touqeer gets emotional during his first post-Bigg Boss concert in Hyderabad, telling a fan they are the trophy.\nReported via Punjabi Mania.\nFollow @qabid1 for fast daily world news.\n#QaziTouqeer #BiggBoss #HyderabadConcert #Entertainment #IndianIdol #RealityTV #TrendingNow #MusicLover #FanReaction #Shorts #shorts #viral",
-      "videoQueries": [
-        "Qazi Touqeer post Bigg Boss concert Hyderabad interview",
-        "Qazi Touqeer fan interaction Hyderabad concert",
-        "Qazi Touqeer post Bigg Boss concert Hyderabad",
-        "Qazi Touqeer emotional fan moment Hyderabad",
-        "Qazi Touqeer first concert after Bigg Boss",
-        "Post-Bigg Boss interview speech news"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Qazi Touqeer gets emotional on stage Hyderabad",
-          "layout": "full",
-          "videoQuery": "Qazi Touqeer post Bigg Boss concert Hyderabad interview",
-          "speakerName": "Qazi Touqeer",
-          "speakerRole": "Singer",
-          "subjects": [
-            {
-              "name": "Post-Bigg Boss",
-              "role": "Season of television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Tells fan \"You are the trophy\"",
-          "layout": "full",
-          "videoQuery": "Qazi Touqeer fan interaction Hyderabad concert",
-          "speakerName": "Qazi Touqeer",
-          "speakerRole": "Singer",
-          "subjects": [
-            {
-              "name": "Post-Bigg Boss",
-              "role": "Season of television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "First performance since Bigg Boss exit",
-          "layout": "full",
-          "videoQuery": "Qazi Touqeer post Bigg Boss concert Hyderabad",
-          "speakerName": "Qazi Touqeer",
-          "speakerRole": "Singer",
-          "subjects": [
-            {
-              "name": "Post-Bigg Boss",
-              "role": "Season of television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_2f84d21b61",
       "category": "politics",
       "region": "global",
@@ -344,78 +624,6 @@
           ],
           "videoQuery": "De Rugy news footage",
           "visualPrompt": "News broadcast footage for De Rugy: The state of our world is greater than its politics",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e4da1219e5",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
-      "hookHeadline": "2027 HOUSING MARKET FORECAST: MORTGAGE RATES, HOME PRICE",
-      "viralTitle": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card #shorts",
-      "summary": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
-      "sourceName": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/31/2027-housing-market-forecast-mortgage-rates-home-prices-and-ai.html",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 1 Jan 2027 03:20:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2027-01-01T12:12:16.045Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRDP2U6Ih5OCzEKxUc8HduRrQDGC4AgkdA23dY4dI9tJP0JnqziiTWPJkLJnsQ",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Mortgage",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Mortgage",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card\n\nReported via CNBC.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Mortgage #fyp #news",
-      "videoQueries": [
-        "2027 housing market forecast Mortgage news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "CNBC",
-          "subjects": [],
-          "videoQuery": "2027 housing market forecast news footage",
-          "visualPrompt": "News broadcast footage for 2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
           "transition": "none",
           "sfx": "boom"
         }
@@ -642,94 +850,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_b1d987c1c2",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
-      "hookHeadline": "++@[[FREE!STREAMS]OLE MISS VS USC ＬＩＶＥ ＳＴＲＥＡＭＳ FREE NCAA",
-      "viralTitle": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Tod #shorts",
-      "summary": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
-      "sourceName": "Steady",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9HSlhSZkZCcnhaalgzaWFJY2xMRFd1NlR2bEh4aTVDNUdqWEJYa2FveHdfV2Q4Y1QwRDdlQkVSMmRfQXY0WGw0ZnZjdmxoZVFKenpJR0p6NndzWUlvUk5PNWtYZ0lXeDFqQ0dTTzZBNWs1X0hZaUg4ZkROemNmQQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 31 Dec 2026 22:10:37 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Ole Miss",
-      "createdAt": "2027-01-01T01:11:33.825Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Ole Miss",
-          "canonicalTitle": "Ole Miss Rebels football",
-          "role": "Football team of the University of Mississippi",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#OleMiss",
-        "#Miss",
-        "#Free",
-        "#CollegeFootball"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Ole Miss",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "OleMiss",
-        "Miss",
-        "Free",
-        "CollegeFootball"
-      ],
-      "youtubeDescription": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca\n\nReported via Steady.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #OleMiss #Miss #Free #CollegeFootball",
-      "videoQueries": [
-        "Ole Miss interview speech news",
-        "FREE STREAMS Ole Miss USC news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca.",
-          "layout": "full",
-          "speakerName": "Ole Miss",
-          "speakerRole": "Football team of the University of Mississippi",
-          "subjects": [
-            {
-              "name": "Ole Miss",
-              "role": "Football team of the University of Mississippi",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ole-miss_logo_from_NCAA.svg/250px-Ole-miss_logo_from_NCAA.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Ole Miss news footage",
-          "visualPrompt": "News broadcast footage for ++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_5653bfe8d7",
       "category": "politics",
       "region": "us",
@@ -814,144 +934,6 @@
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_26f5fa75cd",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect Song To Reminisce To On New Year’s Eve",
-      "hookHeadline": "TURNPIKE TROUBADOURS’ NEW YEAR’S ANTHEM",
-      "viralTitle": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect NYE Song #shorts",
-      "summary": "Turnpike Troubadours’ song “Ringing In The Year” is highlighted as the perfect track for New Year’s Eve reminiscence.",
-      "sourceName": "Whiskey Riff",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNM2FnRjhKVjJpd1dNc2Rub2xUaUFJTlYxVkVBemZHeDQtZlZDVG85WEZaTUFVUzMzR0JUNWM4X2tQXzRXTFJjZFJKSWI4dGh2Ukh5Sk41b0ZqQS11V29HSklQNlN0bDA4LUNzeXctdUhhMnJEVmtEY2ltamsyVnJEWEVwTldfeV9wRzJ6aEJVaWxuVlpCajN1LXJUbHQwUEw5cDM1eW1lSGtrd3EtT1V2VEtoX3Npc20wYXk4bm9Oc3lDdVhEVEtHRjg5akVIUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 31 Dec 2026 18:39:48 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Happy New Year",
-      "createdAt": "2026-12-31T19:27:25.632Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Turnpike Troubadours",
-          "canonicalTitle": "Turnpike Troubadours",
-          "role": "American country music band",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Song To Reminisce",
-          "canonicalTitle": "Reminisce (song)",
-          "role": "1992 single by Mary J. Blige",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/Mary_J._Blige_-_Reminisce.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TurnpikeTroubadours",
-        "#CountryMusic",
-        "#NewYearsEve",
-        "#CountrySongs",
-        "#MusicNews",
-        "#NYE2024",
-        "#RingingInTheYear",
-        "#WhiskeyRiff",
-        "#CountryVibes",
-        "#MusicShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Turnpike Troubadours",
-        "Song To Reminisce",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "TurnpikeTroubadours",
-        "SongToReminisce",
-        "Ringing",
-        "Year",
-        "CountryMusic",
-        "NewYearsEve",
-        "CountrySongs"
-      ],
-      "youtubeDescription": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect Song To Reminisce To On New Year’s Eve\nTurnpike Troubadours’ song “Ringing In The Year” is highlighted as the perfect track for New Year’s Eve reminiscence.\nReported via Whiskey Riff.\nFollow @qabid1 for fast daily world news.\n#TurnpikeTroubadours #CountryMusic #NewYearsEve #CountrySongs #MusicNews #NYE2024 #RingingInTheYear #WhiskeyRiff #CountryVibes #MusicShorts #shorts #viral",
-      "videoQueries": [
-        "Turnpike Troubadours Ringing In The Year release",
-        "Whiskey Riff Turnpike Troubadours review article",
-        "Turnpike Troubadours fans singing along concert",
-        "Turnpike Troubadours Ringing In The Year performance",
-        "Turnpike Troubadours New Year's Eve set",
-        "Turnpike Troubadours live concert crowd"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Turnpike Troubadours released “Ringing In The Year” as the definitive New Year’s Eve anthem.",
-          "layout": "full",
-          "videoQuery": "Turnpike Troubadours Ringing In The Year release",
-          "speakerName": "Turnpike Troubadours",
-          "speakerRole": "American country music band",
-          "subjects": [
-            {
-              "name": "Turnpike Troubadours",
-              "role": "American country music band",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic wide shot of Turnpike Troubadours performing live on a large concert stage with flashing lights and a massive crowd in the foreground.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Whiskey Riff names it the perfect song to reminisce to while counting down the year.",
-          "layout": "full",
-          "videoQuery": "Whiskey Riff Turnpike Troubadours review article",
-          "speakerName": "Whiskey Riff",
-          "speakerRole": "Music Publication",
-          "subjects": [
-            {
-              "name": "Song To Reminisce",
-              "role": "1992 single by Mary J. Blige",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/Mary_J._Blige_-_Reminisce.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Left side shows the Whiskey Riff logo and article header; Right side shows a slow-motion close-up of band members singing passionately.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Fans are queuing this track to celebrate the transition into the new year.",
-          "layout": "full",
-          "videoQuery": "Turnpike Troubadours fans singing along concert",
-          "speakerName": "Turnpike Troubadours",
-          "speakerRole": "American country music band",
-          "subjects": [
-            {
-              "name": "Turnpike Troubadours",
-              "role": "American country music band",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Turnpike_Troubadours_performing_in_Knoxville%2C_TN%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Energetic montage of concert attendees singing along, raising hands, and enjoying the live performance under night sky confetti.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1174,140 +1156,45 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_216b882423",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Penn State Holds On To Victory After an Old School Fight Against Kentucky",
-      "hookHeadline": "PENN STATE SURVIVES KENTUCKY SCRAMBLE",
-      "viralTitle": "Penn State Clings To Win In Old School Fight vs Kentucky #shorts",
-      "summary": "Penn State secured a victory over Kentucky in a match described as an old school fight.",
-      "sourceName": "roundtable.io",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMkhRNHktUkpQWHFPVEVUQmdNdWJRYXhxVlV4S3JucFBnVjJlLS1ocE8zVnI4eTFQZnBtUmhLTDlnNnd0Nm5qTU1sczhTVGE5ZFNVX1ZBZVhZOGZRcHdjTU5tV1l3N3NIemVrdFFVbmhJb1N2QjVHVXdZdEJDOTNxRUJsaEhZNXlHZl81Q205Tml1Q2JRR2dIbmx0dlhJREJwcm1Zb0FEVWZaS1hXUEdSbFlxTEdkSFA5TUFQeFdzOV9lQ3U3UWc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 31 Dec 2026 00:44:48 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Penn State",
-      "createdAt": "2026-12-31T00:52:21.169Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Old School Fight",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#PennState",
-        "#Kentucky",
-        "#CollegeSports",
-        "#Victory",
-        "#OldSchoolFight",
-        "#SportsNews",
-        "#QAB",
-        "#Roundtable",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Old School Fight",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "OldSchoolFight",
-        "PennState",
-        "Holds",
-        "VictoryAfter",
-        "Kentucky",
-        "CollegeSports",
-        "Victory"
-      ],
-      "youtubeDescription": "Penn State Holds On To Victory After an Old School Fight Against Kentucky\nPenn State secured a victory over Kentucky in a match described as an old school fight.\nReported via roundtable.io.\nFollow @qabid1 for fast daily world news.\n#PennState #Kentucky #CollegeSports #Victory #OldSchoolFight #SportsNews #QAB #Roundtable #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Penn State vs Kentucky game highlights",
-        "Penn State Kentucky physical play",
-        "Penn State defense forcing turnover",
-        "Penn State victory celebration",
-        "Kentucky team reaction post game",
-        "Penn State football old school fight"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Penn State held on to claim victory against Kentucky in a gritty match.",
-          "layout": "full",
-          "videoQuery": "Penn State vs Kentucky game highlights",
-          "speakerName": "Penn State",
-          "speakerRole": "Team",
-          "subjects": [
-            {
-              "name": "Old School Fight",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of Penn State players celebrating on the field, confetti falling, high energy atmosphere.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The contest was defined by an intense, old school fight between the squads.",
-          "layout": "full",
-          "videoQuery": "Penn State Kentucky physical play",
-          "speakerName": "Old School Fight",
-          "speakerRole": "Event Descriptor",
-          "subjects": [
-            {
-              "name": "Old School Fight",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of two players colliding, dust rising, emphasizing the physical nature of the 'old school fight'.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Penn State’s defense forced key stops to secure the final win.",
-          "layout": "full",
-          "videoQuery": "Penn State defense forcing turnover",
-          "speakerName": "Penn State",
-          "speakerRole": "Team",
-          "subjects": [
-            {
-              "name": "Old School Fight",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Fight_at_Dame_Europa%27s_School.djvu/page1-1280px-The_Fight_at_Dame_Europa%27s_School.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Penn State defensive players surrounding the ball carrier, driving them out of bounds or causing a fumble.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_e4da1219e5",
+      "headline": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/QpOfW3LHZbA",
+      "usedSourceVideoIds": [
+        "dm:xc9w1gm"
+      ],
+      "finishedAt": "2027-01-01T19:52:36.180Z"
+    },
+    {
+      "id": "wn_26f5fa75cd",
+      "headline": "Turnpike Troubadours’ “Ringing In The Year” Is The Perfect Song To Reminisce To On New Year’s Eve",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-01T19:49:23.840Z"
+    },
+    {
+      "id": "wn_b1d987c1c2",
+      "headline": "++@[[FREE!STREAMS]Ole Miss vs USC ＬＩＶＥ Ｓｔｒｅａｍｓ Free NCAA College Football Game Today 30 Dec 2026 ncca",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-01T19:44:20.123Z"
+    },
+    {
+      "id": "wn_a2563217ca",
+      "headline": "Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-01T19:40:30.433Z"
+    },
     {
       "id": "wn_39b391562c",
       "headline": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
