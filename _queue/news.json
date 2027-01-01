@@ -1,6 +1,503 @@
 {
-  "updatedAt": "2027-01-01T01:11:40.564Z",
+  "updatedAt": "2027-01-01T12:12:20.543Z",
   "stories": [
+    {
+      "id": "wn_518afe4217",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Happy New Year from The A.V. Club",
+      "hookHeadline": "A.V. CLUB WISHES YOU HAPPY NEW YEAR",
+      "viralTitle": "Happy New Year from The A.V. Club #shorts",
+      "summary": "The A.V. Club has officially sent out their Happy New Year greetings to their audience.",
+      "sourceName": "A.V. Club",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9zSUxqR3lqWV9wdmlMUllhUDY3aGpoQzFVRHdNWEVIbXVSam14U1FTNmNBa3ROanBzQzU2aVVnYVBEWjZZcHBXS1FDUEZpVWd3WDh5WnNBQ0NZYzFIX2VpTkc4RldVRzNNQU5j?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 12:03:52 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Happy New Year",
+      "createdAt": "2027-01-01T12:12:08.739Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/1280px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Happy New Year",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/1280px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#HappyNewYear",
+        "#AVClub",
+        "#NewYear2026",
+        "#Entertainment",
+        "#News",
+        "#Shorts",
+        "#YearEnd",
+        "#Greetings",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Happy New Year",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "HappyNewYear",
+        "Happy",
+        "Year",
+        "Club",
+        "AVClub",
+        "NewYear2026",
+        "Entertainment"
+      ],
+      "youtubeDescription": "Happy New Year from The A.V. Club\nThe A.V. Club has officially sent out their Happy New Year greetings to their audience.\nReported via A.V. Club.\nFollow @qabid1 for fast daily world news.\n#HappyNewYear #AVClub #NewYear2026 #Entertainment #News #Shorts #YearEnd #Greetings #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "A.V. Club Happy New Year greeting video",
+        "The A.V. Club New Year social media post",
+        "A.V. Club editors New Year message",
+        "Entertainment media New Year greetings",
+        "Happy New Year interview speech news",
+        "Happy New Year from The news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The A.V. Club is officially sending out their Happy New Year greetings to fans.",
+          "layout": "full",
+          "videoQuery": "A.V. Club Happy New Year greeting video",
+          "speakerName": "Happy New Year",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Happy New Year",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/1280px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "A.V. Club logo overlaid on a festive New Year background with confetti falling.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The publication confirms their standard seasonal message to wish viewers a great start.",
+          "layout": "full",
+          "videoQuery": "The A.V. Club New Year social media post",
+          "speakerName": "Happy New Year",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Happy New Year",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/1280px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of a digital screen displaying the text 'Happy New Year' from A.V. Club.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Audiences can expect this brief update as the year officially rolls over to the new date.",
+          "layout": "full",
+          "videoQuery": "A.V. Club editors New Year message",
+          "speakerName": "Happy New Year",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Happy New Year",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/1280px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Clock striking midnight with the A.V. Club branding in the corner of the screen.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a2563217ca",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
+      "hookHeadline": "QAZI TOUQEER GETS EMOTIONAL AT FIRST POST-BIGG BOSS CONCERT ",
+      "viralTitle": "Qazi Touqer Emotional First Post Bigg Boss Concert Hyderabad #shorts",
+      "summary": "Qazi Touqeer gets emotional during his first post-Bigg Boss concert in Hyderabad, telling a fan they are the trophy.",
+      "sourceName": "Punjabi Mania",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPMm85VjBSMnNKOXNuUUdYd3pHcHlodnFXX2JQMElzNmpUR2VkSWJJMTZ5QmFfY2hEMjh0RHE1UWRxdm5obEE1Mzg1QzY2alhoQnNhbWFiUG5xWXRMc1dPVGo1SUVRUXlKcGRFbmpOQnN3dklrMUZLUVBFRWVjUWJaWG53S0tvU0R0ZHN3TmJSNVhaMml0UEhjcnkyMmRHSGhLNy1KWlRkV3lwOG9sYWMxZjNLVXdqbFc1VEhORnpXc2dZZnF2NWR2TDczQ05JVmNz?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 11:49:09 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Punjabi",
+      "createdAt": "2027-01-01T12:12:15.602Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Post-Bigg Boss",
+          "canonicalTitle": "Bigg Boss (Hindi TV series) season 20",
+          "role": "Season of television series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#QaziTouqeer",
+        "#BiggBoss",
+        "#HyderabadConcert",
+        "#Entertainment",
+        "#IndianIdol",
+        "#RealityTV",
+        "#TrendingNow",
+        "#MusicLover",
+        "#FanReaction",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Post-Bigg Boss",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "PostBiggBoss",
+        "QaziTouqeer",
+        "GetsEmotional",
+        "DuringFirst",
+        "BiggBoss",
+        "HyderabadConcert",
+        "Entertainment",
+        "IndianIdol"
+      ],
+      "youtubeDescription": "Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’\nQazi Touqeer gets emotional during his first post-Bigg Boss concert in Hyderabad, telling a fan they are the trophy.\nReported via Punjabi Mania.\nFollow @qabid1 for fast daily world news.\n#QaziTouqeer #BiggBoss #HyderabadConcert #Entertainment #IndianIdol #RealityTV #TrendingNow #MusicLover #FanReaction #Shorts #shorts #viral",
+      "videoQueries": [
+        "Qazi Touqeer post Bigg Boss concert Hyderabad interview",
+        "Qazi Touqeer fan interaction Hyderabad concert",
+        "Qazi Touqeer post Bigg Boss concert Hyderabad",
+        "Qazi Touqeer emotional fan moment Hyderabad",
+        "Qazi Touqeer first concert after Bigg Boss",
+        "Post-Bigg Boss interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Qazi Touqeer gets emotional on stage Hyderabad",
+          "layout": "full",
+          "videoQuery": "Qazi Touqeer post Bigg Boss concert Hyderabad interview",
+          "speakerName": "Qazi Touqeer",
+          "speakerRole": "Singer",
+          "subjects": [
+            {
+              "name": "Post-Bigg Boss",
+              "role": "Season of television series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Tells fan \"You are the trophy\"",
+          "layout": "full",
+          "videoQuery": "Qazi Touqeer fan interaction Hyderabad concert",
+          "speakerName": "Qazi Touqeer",
+          "speakerRole": "Singer",
+          "subjects": [
+            {
+              "name": "Post-Bigg Boss",
+              "role": "Season of television series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "First performance since Bigg Boss exit",
+          "layout": "full",
+          "videoQuery": "Qazi Touqeer post Bigg Boss concert Hyderabad",
+          "speakerName": "Qazi Touqeer",
+          "speakerRole": "Singer",
+          "subjects": [
+            {
+              "name": "Post-Bigg Boss",
+              "role": "Season of television series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigg_Boss_Hindi_Season_20.1_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Qazi Touqeer Gets Emotional During First Post-Bigg Boss Concert in Hyderabad, Tells Fan ‘You Are the Trophy’",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2f84d21b61",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "De Rugy: The state of our world is greater than its politics",
+      "hookHeadline": "DE RUGY: THE STATE OF OUR WORLD IS GREATER THAN ITS POLI",
+      "viralTitle": "De Rugy: The state of our world is greater than its politics #shorts",
+      "summary": "De Rugy: The state of our world is greater than its politics",
+      "sourceName": "Daily Herald",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQN0J5a2hKMDdJcU5vYmNUZFR4Vko4ck1PR1JfZ2Rhc0tnMDBId0MwQ3AyajZDclVCMXdiTEtsVXN4eFpwUzJldGx4eHE3TEZuMEFYQWo4ZXhMVEZrNGd2YlJTNWc1aUgxakdOT2ZzQk1Xd3lsZzBpQVhNbkE3TXZteWw1Q2FoV3FXdHFMbER3Z2ZRVDFxckQyWDFNalBQcE9z?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 10:34:54 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T12:12:16.045Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fran%C3%A7ois_de_Rugy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "De Rugy",
+          "canonicalTitle": "François de Rugy",
+          "role": "French politician (born 1973)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fran%C3%A7ois_de_Rugy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#DeRugy",
+        "#Rugy",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "De Rugy",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "DeRugy",
+        "Rugy",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "De Rugy: The state of our world is greater than its politics\n\nReported via Daily Herald.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #DeRugy #Rugy #fyp #news",
+      "videoQueries": [
+        "De Rugy interview speech news",
+        "Rugy The state our world news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "De Rugy: The state of our world is greater than its politics.",
+          "layout": "full",
+          "speakerName": "De Rugy",
+          "speakerRole": "French politician (born 1973)",
+          "subjects": [
+            {
+              "name": "De Rugy",
+              "role": "French politician (born 1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fran%C3%A7ois_de_Rugy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "De Rugy news footage",
+          "visualPrompt": "News broadcast footage for De Rugy: The state of our world is greater than its politics",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e4da1219e5",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+      "hookHeadline": "2027 HOUSING MARKET FORECAST: MORTGAGE RATES, HOME PRICE",
+      "viralTitle": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card #shorts",
+      "summary": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/31/2027-housing-market-forecast-mortgage-rates-home-prices-and-ai.html",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 1 Jan 2027 03:20:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T12:12:16.045Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRDP2U6Ih5OCzEKxUc8HduRrQDGC4AgkdA23dY4dI9tJP0JnqziiTWPJkLJnsQ",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Mortgage",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Mortgage",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card\n\nReported via CNBC.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Mortgage #fyp #news",
+      "videoQueries": [
+        "2027 housing market forecast Mortgage news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "CNBC",
+          "subjects": [],
+          "videoQuery": "2027 housing market forecast news footage",
+          "visualPrompt": "News broadcast footage for 2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_41670c4ff9",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026",
+      "hookHeadline": "DRAKE WAS THE ONLY RAPPER TO CRACK THE HOT 100 TOP 10 IN",
+      "viralTitle": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026 #shorts",
+      "summary": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026",
+      "sourceName": "Complex",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRYkt4RHJRcS1HYTh2NHo3VVA2VVkxal82WkZqOEluQ0dRVTdPWEM0SmtIcUF3M2lUanVWaWRGZGY5cko1NUgzcy1vblZaRE5JcDQ0ZEhwUkxuRmRLdWk0OV9NWUZLc08zSWRiOHRaZ0FnMENfbHktU284cUc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 31 Dec 2026 23:48:38 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-01T12:12:16.616Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#Drake",
+        "#OnlyRapper",
+        "#Crack",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "Drake",
+        "OnlyRapper",
+        "Crack",
+        "fyp"
+      ],
+      "youtubeDescription": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #Drake #OnlyRapper #Crack #fyp",
+      "videoQueries": [
+        "Drake Was the Only Rapper news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "drake only rapper crack news footage",
+          "visualPrompt": "News broadcast footage for Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_be4e29fa07",
       "category": "world",
@@ -141,103 +638,6 @@
         }
       ],
       "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_39b391562c",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
-      "hookHeadline": "HAPPY NEW YEAAAAAAR! 🎆 FORMER “PINOY BIG BROTHER” HOUSE",
-      "viralTitle": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcome #shorts",
-      "summary": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
-      "sourceName": "Facebook",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUUVMMXB0Wml5QjdqQU5tXzV4SXB0UnFmS0M0VHNqam9Ld0g2MHIzSFhZeEhDdEhXZElWVTl6MzY3UXZob1NRVk8wb2U4clV5X2JHQkN1d0NfYXhHZFpCRW1WUU81VXNQT2V2R0haeGZ2aDZ1dUdheUJTaS0tMlB1LXNLWVVwVmQwck1udTAtRzdRZmlFR05qb0V5VFhTOHEwNEhNeE5BdkJhcTdDRkZraTdteXNJOGJYd3UwTFZQT3l5MDIySmYwblBHYnUyaGFRQzVHQ19TZWY?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 01 Jan 2027 00:31:10 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Happy New Year",
-      "createdAt": "2027-01-01T01:11:33.150Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/36/Pinoy_Big_Brother_Collab_3.0_title_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Pinoy Big Brother",
-          "canonicalTitle": "Pinoy Big Brother",
-          "role": "Philippine television reality show",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/36/Pinoy_Big_Brother_Collab_3.0_title_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Manny Pacquiao",
-          "canonicalTitle": "Manny Pacquiao",
-          "role": "Filipino boxer and politician (born 1978)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Former_senator_Manny_Pacquiao_speaks_in_event_%2810-01-2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#PinoyBigBrother",
-        "#MannyPacquiao",
-        "#Former",
-        "#Pinoy"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Pinoy Big Brother",
-        "Manny Pacquiao",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "PinoyBigBrother",
-        "MannyPacquiao",
-        "Former",
-        "Pinoy"
-      ],
-      "youtubeDescription": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)\n\nReported via Facebook.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #PinoyBigBrother #MannyPacquiao #Former #Pinoy",
-      "videoQueries": [
-        "Pinoy Big Brother interview speech news",
-        "HAPPY NEW YEAAAAAAR Former Pinoy news clip",
-        "Manny Pacquiao news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram).",
-          "layout": "full",
-          "speakerName": "Pinoy Big Brother",
-          "speakerRole": "Philippine television reality show",
-          "subjects": [
-            {
-              "name": "Pinoy Big Brother",
-              "role": "Philippine television reality show",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/36/Pinoy_Big_Brother_Collab_3.0_title_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Pinoy Big Brother news footage",
-          "visualPrompt": "News broadcast footage for HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -409,101 +809,6 @@
           ],
           "videoQuery": "Wall Street news footage",
           "visualPrompt": "News broadcast footage for Wall Street Meets Hollywood: Entertainment Finance Summit Post Event Advances Global Capital, Family Office Investments and Entertainment IP",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_31a8bd5ee1",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It",
-      "hookHeadline": "SHAKIRA SAYS “IF SHE DOESN’T FEEL [A SONG] IN EVERY BONE",
-      "viralTitle": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Re #shorts",
-      "summary": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It ►► Subscribe for more music news: http://blbrd.cm/Proracf ►► See our latest videos: http://blbrd.cm/xOgw6VQ About: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://www.youtube.com/watch?v=BfrR8a2PnW8",
-      "videoRefUrl": "https://www.youtube.com/watch?v=BfrR8a2PnW8",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-31T23:00:15+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2027-01-01T01:11:36.305Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/BfrR8a2PnW8/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Every Bone",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Every_man_his_own_farrier%2C_or%2C_the_whole_art_of_farriery_laid_open-_containing_cures_for_every_disorder%2C_a_horse_is_incident_to_Fleuron_T186118-6.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Shakira",
-          "canonicalTitle": "Shakira",
-          "role": "Colombian singer-songwriter (born 1977)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#EveryBone",
-        "#Shakira",
-        "#ShakiraSays",
-        "#Doesn"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Every Bone",
-        "Shakira",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "EveryBone",
-        "ShakiraSays",
-        "Doesn"
-      ],
-      "youtubeDescription": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It\n\nReported via Billboard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #EveryBone #Shakira #ShakiraSays #Doesn",
-      "videoQueries": [
-        "Every Bone interview speech news",
-        "Shakira Says She Doesn Feel news clip",
-        "Shakira news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It.",
-          "layout": "full",
-          "speakerName": "Every Bone",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Every Bone",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Every_man_his_own_farrier%2C_or%2C_the_whole_art_of_farriery_laid_open-_containing_cures_for_every_disorder%2C_a_horse_is_incident_to_Fleuron_T186118-6.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Every Bone news footage",
-          "visualPrompt": "News broadcast footage for Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1000,408 +1305,29 @@
       "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6c4e6f5dd1",
-      "category": "politics",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Reform says it would sell Channel 4 to help fund stripped back BBC",
-      "hookHeadline": "REFORM SAYS IT WOULD SELL CHANNEL 4 TO HELP FUND STRIPPE",
-      "viralTitle": "Reform says it would sell Channel 4 to help fund stripped back BBC #shorts",
-      "summary": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
-      "sourceName": "BBC Entertainment",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 22:00:12 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-31T00:52:28.369Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ea1e/live/304cac60-0451-11f2-b858-7d969661e661.jpg",
-      "subjects": [
-        {
-          "name": "Nigel Farage",
-          "canonicalTitle": "Nigel Farage",
-          "role": "British politician and broadcaster (born 1964)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#NigelFarage",
-        "#Reform",
-        "#Channel",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Nigel Farage",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "NigelFarage",
-        "Reform",
-        "Channel",
-        "fyp"
-      ],
-      "youtubeDescription": "Reform says it would sell Channel 4 to help fund stripped back BBC\n\nReported via BBC Entertainment.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #NigelFarage #Reform #Channel #fyp",
-      "videoQueries": [
-        "Nigel Farage interview speech news",
-        "Reform says would sell Channel news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Reform says it would sell Channel 4 to help fund stripped back BBC.",
-          "layout": "full",
-          "speakerName": "Nigel Farage",
-          "speakerRole": "British politician and broadcaster (born 1964)",
-          "subjects": [
-            {
-              "name": "Nigel Farage",
-              "role": "British politician and broadcaster (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Nigel Farage news footage",
-          "visualPrompt": "News broadcast footage for Reform says it would sell Channel 4 to help fund stripped back BBC",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
-          "layout": "full",
-          "speakerName": "Nigel Farage",
-          "speakerRole": "British politician and broadcaster (born 1964)",
-          "subjects": [
-            {
-              "name": "Nigel Farage",
-              "role": "British politician and broadcaster (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "reform sell channel help news",
-          "visualPrompt": "Direct news footage showing key figures in Reform says it would sell Channel 4 to help fund stripped back BBC",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1c2f536f3d",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott Continues To Tease His Next Album",
-      "hookHeadline": "TRAVIS SCOTT CONTINUES TO TEASE HIS NEXT ALBUM",
-      "viralTitle": "Travis Scott Continues To Tease His Next Album #shorts",
-      "summary": "Travis Scott Continues To Tease His Next Album",
-      "sourceName": "HotNewHipHop",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5WM3ZQRmFBR1V4dEthenlFNXRpWHZxQl9QVWZuZTZzd19NdVNkUDE3Zlp5OGxialVJLTNkWVZqN0Z5OGFZcjlWNlhKU0doazNTT3pIcTN3RDFNQmZGNEdNUV90bjFhV0lweFZLdUVnUTltZDZO?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 22:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-31T00:52:29.193Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#TravisScott",
-        "#Continues",
-        "#Tease",
-        "#NextAlbum"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TravisScott",
-        "Continues",
-        "Tease",
-        "NextAlbum"
-      ],
-      "youtubeDescription": "Travis Scott Continues To Tease His Next Album\n\nReported via HotNewHipHop.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Continues #Tease #NextAlbum",
-      "videoQueries": [
-        "Travis Scott Continues Tease His news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott Continues To Tease His Next Album.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "HotNewHipHop",
-          "subjects": [],
-          "videoQuery": "travis scott continues tease news footage",
-          "visualPrompt": "News broadcast footage for Travis Scott Continues To Tease His Next Album",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ab1f273834",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
-      "hookHeadline": "PENN STATE'S QUINTON MARTIN JR. CHANNELS SAQUON BARKLEY IN M",
-      "viralTitle": "Penn State RB Quinton Martin Jr. channels Saquon Barkley #shorts",
-      "summary": "Penn State running back Quinton Martin Jr. delivered a Saquon Barkley-style performance during the Music City Bowl.",
-      "sourceName": "ClutchPoints",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTG1hcVVyS3ZHSkhmSXFXNVBUQUlyOXVUTnZNMXd5c1ltUVhjc3dzZlJRamJJR29mXzQ5UzJ2bE9kQ3U0UGNkdlJwZEVTWDFncUwyR09aUXF4SE5jdlBiaWt3TU5yR3kyLWJ5U1NKVGNVMXVJUEVyVGl5VHZRdDZlTW9zejJlRWYzNDBOQnBMdlFybFhYb0JjMzZLX3FiSG4yaEVudncxSkFiSjA4MWctNnNn?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 23:14:53 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Penn State",
-      "createdAt": "2026-12-30T23:16:16.044Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Saquon Barkley",
-          "canonicalTitle": "Saquon Barkley",
-          "role": "American football player (born 1997)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#PennState",
-        "#CollegeFootball",
-        "#MusicCityBowl",
-        "#SaquonBarkley",
-        "#NFLDraft",
-        "#QuintonMartin",
-        "#RunningBack",
-        "#CollegeSports",
-        "#FootballHighlights",
-        "#B1G",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Saquon Barkley",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "SaquonBarkley",
-        "PennState",
-        "QuintonMartin",
-        "MusicCity",
-        "CollegeFootball",
-        "MusicCityBowl",
-        "NFLDraft"
-      ],
-      "youtubeDescription": "Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl\nPenn State running back Quinton Martin Jr. delivered a Saquon Barkley-style performance during the Music City Bowl.\nReported via ClutchPoints.\nFollow @qabid1 for fast daily world news.\n#PennState #CollegeFootball #MusicCityBowl #SaquonBarkley #NFLDraft #QuintonMartin #RunningBack #CollegeSports #FootballHighlights #B1G #shorts #viral",
-      "videoQueries": [
-        "Quinton Martin Jr. Music City Bowl run",
-        "Music City Bowl highlights 2024",
-        "Saquon Barkley vs Penn State",
-        "Penn State running back touchdown",
-        "Saquon Barkley interview speech news",
-        "Penn State Quinton Martin does news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Quinton Martin Jr. delivers Saquon Barkley-style run",
-          "layout": "full",
-          "videoQuery": "Quinton Martin Jr. Music City Bowl run",
-          "speakerName": "Quinton Martin Jr.",
-          "speakerRole": "Penn State Running Back",
-          "subjects": [
-            {
-              "name": "Saquon Barkley",
-              "role": "American football player (born 1997)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Music Bowl Bowl showcases dynamic rushing performance",
-          "layout": "full",
-          "videoQuery": "Music City Bowl highlights 2024",
-          "speakerName": "Quinton Martin Jr.",
-          "speakerRole": "Penn State Running Back",
-          "subjects": [
-            {
-              "name": "Saquon Barkley",
-              "role": "American football player (born 1997)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Impression draws immediate Saquon Barkley comparisons",
-          "layout": "full",
-          "videoQuery": "Saquon Barkley vs Penn State",
-          "speakerName": "Quinton Martin Jr.",
-          "speakerRole": "Penn State Running Back",
-          "subjects": [
-            {
-              "name": "Saquon Barkley",
-              "role": "American football player (born 1997)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Saquon_Barkley_112024_%28cropped_new%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for Penn State RB Quinton Martin Jr. does best Saquon Barkley impression during Music City Bowl",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2b5d0528e3",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "China joins global condemnation of US attack as Trump vows a 'free Cuba'",
-      "hookHeadline": "CHINA JOINS GLOBAL CONDEMNATION OF US ATTACK AS TRUMP VO",
-      "viralTitle": "China joins global condemnation of US attack as Trump vows a 'free Cuba' #shorts",
-      "summary": "China joins global condemnation of US attack as Trump vows a 'free Cuba'",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQd19DMlhwV1FnZ1ZCNjhDWE1pdV8xN1NXYWtCY3I3cWNhMG1kWUYxMEVBdDVGMEx5bWlaT1pUV1hWNGRSMFhZa2g1WEw1U1RUWjRUbVA3RmVHMFRyeVp2NjlTUExCS1VleXUtTjc5aTNPbm9oZ0U5dnh1dXF5NDhRODU0WEhLdl9JRVZqb1JFQWlFQQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 30 Dec 2026 22:31:55 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-30T23:16:18.921Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trump",
-          "canonicalTitle": "Donald Trump",
-          "role": "President of the United States (2017–2021; sin",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#Trump",
-        "#China",
-        "#Cuba",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Trump",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "China",
-        "Cuba",
-        "fyp"
-      ],
-      "youtubeDescription": "China joins global condemnation of US attack as Trump vows a 'free Cuba'\n\nReported via Yahoo.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Trump #China #Cuba #fyp",
-      "videoQueries": [
-        "Trump interview speech news",
-        "China joins global condemnation attack news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "China joins global condemnation of US attack as Trump vows a 'free Cuba'.",
-          "layout": "full",
-          "speakerName": "Trump",
-          "speakerRole": "President of the United States (2017–2021; sin",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Trump news footage",
-          "visualPrompt": "News broadcast footage for China joins global condemnation of US attack as Trump vows a 'free Cuba'",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_39b391562c",
+      "headline": "HAPPY NEW YEAAAAAAR! 🎆 Former “Pinoy Big Brother” housemate Ralph de Leon welcomed 2027 by imitating the viral New Year greeting of boxing legend Manny Pacquiao. (🎥: Ralph/Instagram)",
+      "category": "sports",
+      "newsStyle": "deep-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/vyxeeXRjRMQ",
+      "usedSourceVideoIds": [
+        "dm:xbjtqxy"
+      ],
+      "finishedAt": "2027-01-01T12:12:03.582Z"
+    },
+    {
+      "id": "wn_31a8bd5ee1",
+      "headline": "Shakira Says “If She Doesn’t Feel [A Song] In Every Bone” Of Her Body She’s Not Recording It",
+      "category": "genz",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-01T12:04:23.177Z"
+    },
     {
       "id": "wn_5bc257264a",
       "headline": "JJ Gabriel to Real Madrid confirmed: Man United make 'welfare' statement as Mauricio Pochettino suffers transfer blow",
