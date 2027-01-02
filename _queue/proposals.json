@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_mydpunzr_dcc2",
+    "createdAt": "2027-01-02T01:01:30.999Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4fc79d06-23a6-4fee-a6d6-fd0371a9ffb9/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/HyperGenerousMelonPlanking-PFDFxUSaGlnMKbp8",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:HyperGenerousMelonPlanking-PFDFxUSaGlnMKbp8",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/HyperGenerousMelonPlanking-PFDFxUSaGlnMKbp8",
+      "videoId": "2964358305",
+      "vodOffset": 5034,
+      "createdAt": "2026-12-27T02:27:22Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::about-get-kicked-out",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "About to get kicked out",
+      "viewCount": 115,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4fc79d06-23a6-4fee-a6d6-fd0371a9ffb9/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:ScrumptiousHomelyKleeTTours-iCpOpV7Y-BqKgXAb",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/ScrumptiousHomelyKleeTTours-iCpOpV7Y-BqKgXAb",
+        "videoId": "2964358305",
+        "vodOffset": 4453,
+        "createdAt": "2026-12-26T23:30:50Z",
+        "gameId": "509672",
+        "titleKey": "duke-dennis::duke-lost",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "Duke is lost",
+        "viewCount": 43,
+        "durationSec": 17.8,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4bef0620-e6d2-4ef1-87a7-0d496a7a2a95/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "About to get kicked out 🤯 #shorts",
+      "hookHeadline": "ABOUT TO GET KICKED OUT",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "WELL GET IT",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Duke Dennis reacting intensely to \"About to get kicked out\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "WELL GET",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a bespoke editorial portrait pose with warm rim lighting matching \"Well get it then\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 17.3,
+          "reason": "speech highlight"
+        }
+      ],
+      "introVoText": "Wait till you see what Duke Dennis just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "WELL GET IT"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WELL GET IT"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Duke Dennis caught everyone off guard — watch until the end!\nCredit: @DUKE on TWITCH\nSource: https://www.twitch.tv/duke/clip/HyperGenerousMelonPlanking-PFDFxUSaGlnMKbp8\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DukeDennis #About #fyp #news"
+    }
+  },
+  {
     "id": "prop_myde9o9p_64d3",
     "createdAt": "2027-01-01T19:37:15.805Z",
     "status": "PENDING",
@@ -3840,129 +3988,6 @@
       ],
       "hookReason": "Viewers stay curious to see how Duke Dennis reacts to getting pranked by the delivery guy.",
       "youtubeDescription": "Duke Dennis handles a wild Doordash delivery prank on stream. \n\nCredit: @DUKE on Twitch\n\n#DukeDennis #shorts #twitch #funny #prank"
-    }
-  },
-  {
-    "id": "prop_my0mk6og_32bc",
-    "createdAt": "2026-12-23T21:08:22.864Z",
-    "status": "PENDING",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/44cc24d4-6196-4f5b-b96f-fd5097bbec6c/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/FunSecretiveCourgetteTheThing-mvrEjDyRoRLXeORT",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:FunSecretiveCourgetteTheThing-mvrEjDyRoRLXeORT",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/FunSecretiveCourgetteTheThing-mvrEjDyRoRLXeORT",
-      "videoId": "2965111354",
-      "vodOffset": 13656,
-      "createdAt": "2026-12-21T22:17:35Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::another-car",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "Another car",
-      "viewCount": 17,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/44cc24d4-6196-4f5b-b96f-fd5097bbec6c/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis Reacts To Police Swarming A Car On Stream #shorts",
-      "hookHeadline": "POLICE SWARM ON STREAM",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "POLICE CHASE",
-      "thumbPill": "WATCH THIS",
-      "thumbScenePrompt": "Dark documentary studio lighting highlighting Duke Dennis reacting in shock with a tense expression inside a modern streaming room, cinematic moody shadows.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "POLICE SWARM",
-        "bottomLine": "WILD CHASE",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Duke Dennis sitting in a modern streaming setup reacting with complete shock, dramatic cinematic dark-doc studio lighting."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 2.5,
-          "endSec": 15,
-          "reason": "recounting crazy drive-by mailbox drop"
-        },
-        {
-          "startSec": 35,
-          "endSec": 46,
-          "reason": "spotting police trap car outside"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Duke Dennis watched the police swarm a car on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "POLICE CHASE"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "POLICE CHASE"
-        }
-      ],
-      "hookReason": "Viewers are immediately hooked by the sudden real-world chaos unfolding and Duke Dennis's genuine shock.",
-      "youtubeDescription": "Duke Dennis watches in disbelief as police swarm a car during a wild live-stream. Credit to @DUKE on Twitch.\n\n#dukedennis #twitch #shorts #police #streamer"
     }
   }
 ]
