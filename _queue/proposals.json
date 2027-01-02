@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_myeb9bnp_047f",
+    "createdAt": "2027-01-02T11:00:46.789Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/3e21f6b7-98f0-4e91-ab4a-8c5314361a69/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/DaintyObliviousOysterTTours-qd6wcft2FPJ3N14R",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:DaintyObliviousOysterTTours-qd6wcft2FPJ3N14R",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/DaintyObliviousOysterTTours-qd6wcft2FPJ3N14R",
+      "videoId": "2966362135",
+      "vodOffset": 10769,
+      "createdAt": "2026-12-29T09:09:53Z",
+      "gameId": "509672",
+      "titleKey": "ray::ray-was-not-having",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "ray was not having it 😭",
+      "viewCount": 48,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/3e21f6b7-98f0-4e91-ab4a-8c5314361a69/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:SneakyOilyHawkSSSsss-KET9H407yTR68hlK",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SneakyOilyHawkSSSsss-KET9H407yTR68hlK",
+        "videoId": "2966362135",
+        "vodOffset": 11799,
+        "createdAt": "2026-12-28T03:36:28Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Ray",
+        "streamerHandle": "@RAYASIANBOY",
+        "platform": "TWITCH",
+        "title": "ramen",
+        "viewCount": 37,
+        "durationSec": 41,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/3d549668-bfd8-4f28-95cf-d42d8ef9be16/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "ray was not having it 🤯 #shorts",
+      "hookHeadline": "RAY WAS NOT HAVING IT",
+      "thumbKicker": "RAY",
+      "thumbHeadline": "HOLD UP WHAT'S",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Ray reacting intensely to \"ray was not having it\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "RAY",
+        "mainTitle": "HOLD UP",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray in a bespoke editorial portrait pose with warm rim lighting matching \"Hold up What's that\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Ray just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "HOLD UP WHAT'S"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "HOLD UP WHAT'S"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Ray caught everyone off guard — watch until the end!\nCredit: @RAYASIANBOY on TWITCH\nSource: https://www.twitch.tv/rayasianboy/clip/DaintyObliviousOysterTTours-qd6wcft2FPJ3N14R\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Ray #fyp #news"
+    }
+  },
+  {
     "id": "prop_mydpunzr_dcc2",
     "createdAt": "2027-01-02T01:01:30.999Z",
     "status": "PENDING",
@@ -3840,154 +3988,6 @@
       ],
       "hookReason": "Duke's comical shock and unfiltered commentary create an instant scroll-stopping payoff for short-form viewers.",
       "youtubeDescription": "Duke Dennis reacts to an old clip of his boy pulling off wild splits in the ring.\n\nCredit: @DUKE on TWITCH\n\n#dukedennis #twitch #reaction #shorts"
-    }
-  },
-  {
-    "id": "prop_my11wr3i_6e85",
-    "createdAt": "2026-12-24T04:18:03.438Z",
-    "status": "PENDING",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0149346a-2bf1-4972-ae41-5b9d78dff057/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/ArtsySuaveMartenPanicBasket-zB4nns7AhGOHkK5w",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:ArtsySuaveMartenPanicBasket-zB4nns7AhGOHkK5w",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/ArtsySuaveMartenPanicBasket-zB4nns7AhGOHkK5w",
-      "videoId": "2966157747",
-      "vodOffset": 6734,
-      "createdAt": "2026-12-22T22:52:19Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::duke-press-doordash-dude-pranking-kai",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "DUKE PRESS DOORDASH DUDE FOR PRANKING KAI",
-      "viewCount": 130,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0149346a-2bf1-4972-ae41-5b9d78dff057/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:ColdCleanMinkPMSTwin-GjLfjBZXiLnF7xg-",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/duke/clip/ColdCleanMinkPMSTwin-GjLfjBZXiLnF7xg-",
-        "videoId": "2966157747",
-        "vodOffset": 5318,
-        "createdAt": "2026-12-23T05:52:38Z",
-        "gameId": "509672",
-        "titleKey": "duke-dennis::lmao-wtf",
-        "streamerName": "Duke Dennis",
-        "streamerHandle": "@DUKE",
-        "platform": "TWITCH",
-        "title": "LMAO WTF",
-        "viewCount": 14,
-        "durationSec": 60,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/9d21806f-031c-4ca1-a2f5-a34c52842aea/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis Confronts Doordash Driver After Prank #shorts",
-      "hookHeadline": "DOORDASH DRIVER PRANKED",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "PRANKED",
-      "thumbPill": "WATCH FULL CLIP",
-      "thumbScenePrompt": "Cinematic dark documentary lighting, Duke Dennis confronting a bewildered Doordash delivery driver with silly string residue, dramatic shadows, moody studio atmosphere.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "PRANKED",
-        "bottomLine": "CAUGHT ON TAPE",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Dark documentary studio lighting featuring Duke Dennis confronting someone over a prank with moody neon accents."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 21.5,
-          "endSec": 35.5,
-          "reason": "duke confronts prankster over silly string"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 32,
-          "endSec": 54.5,
-          "reason": "funny banter and fan interaction"
-        }
-      ],
-      "introVoText": "Duke Dennis caught the delivery guy red-handed.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "PRANKED"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "PRANKED"
-        }
-      ],
-      "hookReason": "Viewers stay curious to see how Duke Dennis reacts to getting pranked by the delivery guy.",
-      "youtubeDescription": "Duke Dennis handles a wild Doordash delivery prank on stream. \n\nCredit: @DUKE on Twitch\n\n#DukeDennis #shorts #twitch #funny #prank"
     }
   }
 ]

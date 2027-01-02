@@ -1,6 +1,802 @@
 {
-  "updatedAt": "2027-01-02T01:12:50.295Z",
+  "updatedAt": "2027-01-02T11:08:53.868Z",
   "stories": [
+    {
+      "id": "wn_e0c0fa389b",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Indiana Outdoors 1/2/27: Happy New Year!",
+      "hookHeadline": "INDIANA OUTDOORS 1/2/27: HAPPY NEW YEAR!",
+      "viralTitle": "Indiana Outdoors 1/2/27: Happy New Year! #shorts",
+      "summary": "Indiana Outdoors 1/2/27: Happy New Year!",
+      "sourceName": "93.5 / 107.5 The Fan",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9aXzAzT21WLWxzUWNLa3U1dWpBQV9fa1BDcmtEb2dsLVB0NEdsdmdldEs2SzdIcXR4RzF5aXk2TENCQk90eWI0RjBydkhMdzMzazBFeDRJSWxsaEtzMHVvZ0NXMmxHTm5ERE9pSVVLazl0STZYN2plMw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 11:05:49 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Happy New Year",
+      "createdAt": "2027-01-02T11:08:46.971Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Academy_Sports_%2B_Outdoors_-_Sarah_Stierch_-_May_2024_01.jpg/1280px-Academy_Sports_%2B_Outdoors_-_Sarah_Stierch_-_May_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Indiana Outdoors",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Academy_Sports_%2B_Outdoors_-_Sarah_Stierch_-_May_2024_01.jpg/1280px-Academy_Sports_%2B_Outdoors_-_Sarah_Stierch_-_May_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Happy New Year",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/1280px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#IndianaOutdoors",
+        "#HappyNewYear",
+        "#Happy",
+        "#Year"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Indiana Outdoors",
+        "Happy New Year",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "IndianaOutdoors",
+        "HappyNewYear",
+        "Happy",
+        "Year"
+      ],
+      "youtubeDescription": "Indiana Outdoors 1/2/27: Happy New Year!\n\nReported via 93.5 / 107.5 The Fan.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IndianaOutdoors #HappyNewYear #Happy #Year",
+      "videoQueries": [
+        "Indiana Outdoors interview speech news",
+        "Indiana Outdoors Happy New Year news clip",
+        "Happy New Year news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Indiana Outdoors 1/2/27: Happy New Year!.",
+          "layout": "full",
+          "speakerName": "Indiana Outdoors",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Indiana Outdoors",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Academy_Sports_%2B_Outdoors_-_Sarah_Stierch_-_May_2024_01.jpg/1280px-Academy_Sports_%2B_Outdoors_-_Sarah_Stierch_-_May_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Indiana Outdoors news footage",
+          "visualPrompt": "News broadcast footage for Indiana Outdoors 1/2/27: Happy New Year!",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_eadd448ec9",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Brighton v Man Utd LIVE – team news, updates and reaction",
+      "hookHeadline": "BRIGHTON V MAN UTD LIVE – TEAM NEWS, UPDATES AND REACTIO",
+      "viralTitle": "Brighton v Man Utd LIVE – team news, updates and reaction #shorts",
+      "summary": "Brighton v Man Utd LIVE – team news, updates and reaction",
+      "sourceName": "hayters.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNS02ek1KMWlhUm1LYUhad3FjSGZkVVhQZWlpaEpOQmJBU1hwMm9NNkhkbFpMQ3VISW43VGJPaWZzMi1pMFd0ZkF5WVN3aGNZaVFJSzJxeUstM2NXUDVlVmFYUG1JUlZ4OXJkdHRXTTFpVkZxZWhHbG9LVjRJX1Ezag?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 10:48:31 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Brighton",
+      "createdAt": "2027-01-02T11:08:47.397Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Brighton",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Brighton",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Brighton v Man Utd LIVE – team news, updates and reaction\n\nReported via hayters.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Brighton #fyp #news",
+      "videoQueries": [
+        "Brighton Man Utd LIVE team news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Brighton v Man Utd LIVE – team news, updates and reaction.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "hayters.com",
+          "subjects": [],
+          "videoQuery": "brighton team updates reaction news footage",
+          "visualPrompt": "News broadcast footage for Brighton v Man Utd LIVE – team news, updates and reaction",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_02b9868ec2",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Wendy Shay Praises Shatta Wale Over Reported High Performance Fee",
+      "hookHeadline": "WENDY SHAY PRAISES SHATTA WALE OVER REPORTED HIGH PERFOR",
+      "viralTitle": "Wendy Shay Praises Shatta Wale Over Reported High Performance Fee #shorts",
+      "summary": "Wendy Shay Praises Shatta Wale Over Reported High Performance Fee",
+      "sourceName": "GhanaWeb",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM0hEelNhMmpFeUhYMjFlYzBlRi1IdW1qZWJmZHlub0hFVzdRbVpaZlp4NDNXT1Z1YWI1cmFyY09UTERfN2VhVFRzc0YtUG9GWWxOdXNqR3Eyb2FVTU1sZlJUcTZjMlBtQm8ydzJqVWdERkFpNFBETGNhVlpndTdoNUZBVHpZcU9Fc0IweEFkRzZMemN2M3lVODZEeXBpQkVleFNtMEJLc3l1d2RVVEVUb2Z6Zi1XMWda?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 22:25:12 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2027-01-02T11:08:48.606Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/ShataWale_%28cropped%29.svg/500px-ShataWale_%28cropped%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Shatta Wale",
+          "canonicalTitle": "Shatta Wale",
+          "role": "Ghanaian reggae-dancehall artist (born 1984)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/ShataWale_%28cropped%29.svg/500px-ShataWale_%28cropped%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Reported High Performance",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ultra-high_performance_concrete_in_Ohio_-_student_study_-_DPLA_-_d233ea2d712e0eae203025edef456de4_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#ShattaWale",
+        "#ReportedHighPerformance",
+        "#WendyShay",
+        "#PraisesShatta"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Shatta Wale",
+        "Reported High Performance",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "ShattaWale",
+        "ReportedHighPerformance",
+        "WendyShay",
+        "PraisesShatta"
+      ],
+      "youtubeDescription": "Wendy Shay Praises Shatta Wale Over Reported High Performance Fee\n\nReported via GhanaWeb.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #ShattaWale #ReportedHighPerformance #WendyShay #PraisesShatta",
+      "videoQueries": [
+        "Shatta Wale interview speech news",
+        "Wendy Shay Praises Shatta Wale news clip",
+        "Reported High Performance news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wendy Shay Praises Shatta Wale Over Reported High Performance Fee.",
+          "layout": "full",
+          "speakerName": "Shatta Wale",
+          "speakerRole": "Ghanaian reggae-dancehall artist (born 1984)",
+          "subjects": [
+            {
+              "name": "Shatta Wale",
+              "role": "Ghanaian reggae-dancehall artist (born 1984)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/ShataWale_%28cropped%29.svg/500px-ShataWale_%28cropped%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Shatta Wale news footage",
+          "visualPrompt": "News broadcast footage for Wendy Shay Praises Shatta Wale Over Reported High Performance Fee",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_aaac1a2093",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Vibrant Gujarat Summit 2027: Over 5,500 Meeting Requests, B2B and B2G Meetings in 43 Sectors",
+      "hookHeadline": "VIBRANT GUJARAT SUMMIT 2027: OVER 5,500 MEETING REQUESTS",
+      "viralTitle": "Vibrant Gujarat Summit 2027: Over 5,500 Meeting Requests, B2B and B2G Meetings in  #shorts",
+      "summary": "Vibrant Gujarat Summit 2027: Over 5,500 Meeting Requests, B2B and B2G Meetings in 43 Sectors",
+      "sourceName": "DeshGujarat",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHdpcGR2eWI4d0swRjFjS0ZTUEc1VFk0blFLdzFldUZLSnRzNlJNbXpLYTB5X1BRVjluVGRManZzcjJocFZlVWJ6Rzd0S1g4OXVVYk45UFRjSTRxR0FXMHYtajlhM1hFT1pfTVg5MVFMN1JzU2tYWFY2X3d6U2ZXb2xZYzZJNHFWVW9oZXB0MHVabWxxUHY0VFgxbTRaZTVBV1dnbXRsdTFYRmZKcXFVRTZ1V3BDWDIxVkVfOVlrNVRRVGs?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 08:24:01 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-02T11:08:49.893Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Vibrant Gujarat Summit",
+          "canonicalTitle": "Vibrant Gujarat Global Summit",
+          "role": "Biennial investors' summit in Gujarat, India",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#VibrantGujaratSummit",
+        "#VibrantGujarat",
+        "#Summit",
+        "#Over"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Vibrant Gujarat Summit",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "VibrantGujaratSummit",
+        "VibrantGujarat",
+        "Summit",
+        "Over"
+      ],
+      "youtubeDescription": "Vibrant Gujarat Summit 2027: Over 5,500 Meeting Requests, B2B and B2G Meetings in 43 Sectors\n\nReported via DeshGujarat.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #VibrantGujaratSummit #VibrantGujarat #Summit #Over",
+      "videoQueries": [
+        "Vibrant Gujarat Summit interview speech news",
+        "Vibrant Gujarat Summit 2027 Over news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Vibrant Gujarat Summit 2027: Over 5,500 Meeting Requests, B2B and B2G Meetings in 43 Sectors.",
+          "layout": "full",
+          "speakerName": "Vibrant Gujarat Summit",
+          "speakerRole": "Biennial investors' summit in Gujarat, India",
+          "subjects": [
+            {
+              "name": "Vibrant Gujarat Summit",
+              "role": "Biennial investors' summit in Gujarat, India",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Vibrant Gujarat Summit news footage",
+          "visualPrompt": "News broadcast footage for Vibrant Gujarat Summit 2027: Over 5,500 Meeting Requests, B2B and B2G Meetings in 43 Sectors",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_59bf25ffd4",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "hookHeadline": "NEW D0WNP0UR EXPLOIT KIT TARGETS IOS 27 USERS THROUGH HA",
+      "viralTitle": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User #shorts",
+      "summary": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNT2VDMzRyLXNtU2lLVlAzRm5WSUxKU2NPWHV1bFpEWE9ja2FsenpTR2pBTkxseGlZREx0YTBzb1pDa1QwdkNIMDBDbHYtNFZ5TmpMTWF4eG1tcHlzeWFjTzFuTjJXX25rX1VhMnlfTnJyZmx4Z20ycjZNczJpZS1jTFBMS08?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 01:52:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-02T11:08:51.168Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Exploit",
+        "#Targets",
+        "#UsersThrough",
+        "#HackedWebsites"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Exploit",
+        "Targets",
+        "UsersThrough",
+        "HackedWebsites"
+      ],
+      "youtubeDescription": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction\n\nReported via The Hacker News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Exploit #Targets #UsersThrough #HackedWebsites",
+      "videoQueries": [
+        "New d0wnp0ur Exploit Kit Targets news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "The Hacker News",
+          "subjects": [],
+          "videoQuery": "d0wnp0ur exploit targets users news footage",
+          "visualPrompt": "News broadcast footage for New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7dfde48506",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Playboi Carti performed at CyberWurld NYE 6 years ago.",
+      "hookHeadline": "PLAYBOI CARTI PERFORMED AT CYBERWURLD NYE 6 YEARS AGO.",
+      "viralTitle": "Playboi Carti performed at CyberWurld NYE 6 years ago. #shorts",
+      "summary": "Playboi Carti performed at CyberWurld NYE 6 years ago.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9uaWU0blJvNWVpaGwzWF83dWtrNkFMUTlpTU4tRDJMX3FHUmVodU9CNXVaemx2djYwbFB5VDkwMmdPRFJwRXVIUTRGN2I0WkdaU1hQX1FxTHRFV1VxTHpoSGVBN2R3V1lRWVppbVdQcjJJUFg1WDk4?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 01 Jan 2027 13:10:03 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-02T11:08:51.533Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Playboi Carti",
+          "canonicalTitle": "Playboi Carti",
+          "role": "American rapper (born 1990s)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#PlayboiCarti",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Playboi Carti",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "PlayboiCarti",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Playboi Carti performed at CyberWurld NYE 6 years ago.\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #PlayboiCarti #fyp #news",
+      "videoQueries": [
+        "Playboi Carti interview speech news",
+        "Playboi Carti performed CyberWurld NYE news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Playboi Carti performed at CyberWurld NYE 6 years ago..",
+          "layout": "full",
+          "speakerName": "Playboi Carti",
+          "speakerRole": "American rapper (born 1990s)",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Playboi Carti news footage",
+          "visualPrompt": "News broadcast footage for Playboi Carti performed at CyberWurld NYE 6 years ago.",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6feed15afd",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Telltale’s The Walking Dead May Be Getting an Upgrade Fans Never Saw Coming",
+      "hookHeadline": "TELLTALE’S TWD UPGRADE SHOCK",
+      "viralTitle": "Telltale’s Walking Dead Gets Surprise Upgrade #shorts",
+      "summary": "Telltale Games' The Walking Dead is reportedly receiving an unexpected upgrade for fans.",
+      "sourceName": "IMDb",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96SjN5ZFo5LXktWWVRQzhTcW1YN2F0dWg3aGtXYlY1d2dtVlpnczFWbUd6ZVdzbEczZzF5aWJXT184MzFTb2NwTGtMSFNaSlVFcWVNMDBiUDhfNmJwbU8xNnhxLTZaQjQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 10:57:40 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2027-01-02T11:00:53.329Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#WalkingDead",
+        "#TelltaleGames",
+        "#GamingNews",
+        "#VideoGames",
+        "#TWD",
+        "#GamingUpdate",
+        "#Shorts",
+        "#News",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Telltale",
+        "WalkingDead",
+        "Getting",
+        "UpgradeFans",
+        "TelltaleGames",
+        "GamingNews",
+        "VideoGames",
+        "TWD"
+      ],
+      "youtubeDescription": "Telltale’s The Walking Dead May Be Getting an Upgrade Fans Never Saw Coming\nTelltale Games' The Walking Dead is reportedly receiving an unexpected upgrade for fans.\nReported via IMDb.\nFollow @qabid1 for fast daily world news.\n#WalkingDead #TelltaleGames #GamingNews #VideoGames #TWD #GamingUpdate #Shorts #News #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Telltale Walking Dead upgrade announcement",
+        "Walking Dead game news footage",
+        "Telltale Games studio logo",
+        "Walking Dead gameplay trailer",
+        "Telltale The Walking Dead May news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Telltale’s The Walking Dead is getting an upgrade fans never saw coming.",
+          "layout": "full",
+          "videoQuery": "Telltale Walking Dead upgrade announcement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Anchor",
+          "subjects": [],
+          "visualPrompt": "Bold red text overlay 'UPGRADE?' over a blurred background of The Walking Dead game logo and zombies walking.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This surprise move revamps the classic Telltale title for modern audiences.",
+          "layout": "full",
+          "videoQuery": "Walking Dead game news footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Anchor",
+          "subjects": [],
+          "visualPrompt": "Split screen: left side shows original game logo, right side shows a hypothetical modernized high-res version of the logo.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans are buzzing about what this unexpected change means for the franchise.",
+          "layout": "full",
+          "videoQuery": "Telltale Games studio logo",
+          "speakerName": "News Anchor",
+          "speakerRole": "Anchor",
+          "subjects": [],
+          "visualPrompt": "Fast-paced montage of social media posts and reaction emojis floating around the Telltale Games logo.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_468234ba08",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "hookHeadline": "BURNHAM URGED ALTERNATIVE TO IRAN STRIKES IN TRUMP CALL,",
+      "viralTitle": "Burnham urged alternative to Iran strikes in Trump call, No 10 says #shorts",
+      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 09:57:02 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2027-01-02T11:01:04.361Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e1ce/live/b1c52810-0638-11f2-b462-6bbda1ac84cb.jpg",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Trump",
+        "#Burnham",
+        "#Iran",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Burnham",
+        "Iran",
+        "fyp"
+      ],
+      "youtubeDescription": "Burnham urged alternative to Iran strikes in Trump call, No 10 says\n\nReported via BBC Politics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Trump #Burnham #Iran #fyp",
+      "videoQueries": [
+        "Trump interview speech news",
+        "Burnham urged alternative Iran strikes news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Burnham urged alternative to Iran strikes in Trump call, No 10 says.",
+          "layout": "full",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States (2017–2021; sin",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Trump news footage",
+          "visualPrompt": "News broadcast footage for Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+          "layout": "full",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States (2017–2021; sin",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "burnham urged alternative iran news",
+          "visualPrompt": "Direct news footage showing key figures in Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_dfcd2e5e69",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Trinity Health Livingston recognizes BHS Student Leadership program",
+      "hookHeadline": "TRINITY HEALTH LIVINGSTON RECOGNIZES BHS STUDENT LEADERS",
+      "viralTitle": "Trinity Health Livingston recognizes BHS Student Leadership program #shorts",
+      "summary": "Trinity Health Livingston recognizes BHS Student Leadership program",
+      "sourceName": "thelivingstonpost.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdU0xeHBodkxjVkU5Q2I4TURnMEVyeVlUX1J6MkQ2U3R4Nnp5c3JVMjltS3F6WHNwdy1HT0tzMldSVFdmWFRDM0FVcmZQZjJxa3pRRy1nSGZOT2FhaWdudi01T1JPeHJPLVRoTnFUTFh0VkNDbE5zSlVweVdoeFNlYUlaWEQ2SURnZDRYRmM2U3BQYWx2eFZNaW5IQUVsSzQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 02 Jan 2027 02:51:14 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Brighton",
+      "createdAt": "2027-01-02T11:01:06.498Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#TrinityHealth",
+        "#Livingston",
+        "#StudentLeadership",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "schools & campus",
+        "daily news",
+        "qab",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "TrinityHealth",
+        "Livingston",
+        "StudentLeadership",
+        "fyp"
+      ],
+      "youtubeDescription": "Trinity Health Livingston recognizes BHS Student Leadership program\n\nReported via thelivingstonpost.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #TrinityHealth #Livingston #StudentLeadership #fyp",
+      "videoQueries": [
+        "Trinity Health Livingston recognizes BHS news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Trinity Health Livingston recognizes BHS Student Leadership program.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "thelivingstonpost.com",
+          "subjects": [],
+          "videoQuery": "trinity health livingston recognizes news footage",
+          "visualPrompt": "News broadcast footage for Trinity Health Livingston recognizes BHS Student Leadership program",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_e8bf2be0e9",
       "category": "world",
@@ -661,140 +1457,45 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e2339903b6",
-      "category": "politics",
-      "region": "middle-east",
-      "newsStyle": "tabloid-brief",
-      "headline": "Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
-      "hookHeadline": "OMAN THREATENS DEPORTATION OF 11 FORMER GUANTÁNAMO PRISONERS",
-      "viralTitle": "Oman Deports 11 Ex-Guantánamo Prisoners To Yemen #shorts",
-      "summary": "Oman threatens to deport 11 former Guantánamo prisoners to Yemen after six major outlets compared the situation.",
-      "sourceName": "NewsCord",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbVZSdnFSUnhaU0plc1lpRkc4YlVBSjNrSUh5QTVLVExmUk5TV2tkWEp3Mk9YOHdsU0R0aEZpaVpvWUNBUk5kT0R2b3F5TVpfSnVUeEdGaDVZaE1zZEctYjhYaUl5Y3N2emdGTW1UeXBONVdzOWdabWw1SU5yWW1FMmh3SDctVThxR241azQxQTg3Q1JzbmlmRVA5OWkxQnk5cExzRG16QkVFRy1OUlBxQzdGN3htejR6WDBDUUlsQUktZ2F5NW9HVEdsMUVyWU1XdGM1aWREMU53dw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 31 Dec 2026 18:22:07 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-31T19:27:38.810Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Politics",
-        "#Guantanamo",
-        "#Oman",
-        "#Yemen",
-        "#Deportation",
-        "#HumanRights",
-        "#News",
-        "#Shorts",
-        "#WorldNews",
-        "#Justice",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "OmanThreatens",
-        "Deportation",
-        "FormerGuant",
-        "Prisoners",
-        "Politics",
-        "Guantanamo",
-        "Oman",
-        "Yemen",
-        "HumanRights"
-      ],
-      "youtubeDescription": "Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared\nOman threatens to deport 11 former Guantánamo prisoners to Yemen after six major outlets compared the situation.\nReported via NewsCord.\nFollow @qabid1 for fast daily world news.\n#Politics #Guantanamo #Oman #Yemen #Deportation #HumanRights #News #Shorts #WorldNews #Justice #shorts #viral",
-      "videoQueries": [
-        "Oman deportation Guantánamo prisoners Yemen",
-        "Six outlets compare Guantánamo prisoners Oman",
-        "Yemen exile former prisoners 2024",
-        "Guantánamo Bay legal status prisoners",
-        "Oman Yemen prisoner transfer update",
-        "11 former Guantánamo prisoners Oman"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Oman threatens deportation of 11 former Guantánamo prisoners",
-          "layout": "full",
-          "videoQuery": "Oman deportation Guantánamo prisoners Yemen",
-          "speakerName": "Oman Government",
-          "speakerRole": "Ministry of Interior",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Six major outlets compare the deportation threat",
-          "layout": "full",
-          "videoQuery": "Six outlets compare Guantánamo prisoners Oman",
-          "speakerName": "International Media",
-          "speakerRole": "News Outlets",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Prisoners face potential return to Yemen",
-          "layout": "full",
-          "videoQuery": "Yemen exile former prisoners 2024",
-          "speakerName": "Human Rights Watch",
-          "speakerRole": "Advocacy Group",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "Legal status of prisoners remains uncertain",
-          "layout": "full",
-          "videoQuery": "Guantánamo Bay legal status prisoners",
-          "speakerName": "Legal Experts",
-          "speakerRole": "Analysts",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 5,
-          "text": "Oman enforces strict deportation policy",
-          "layout": "full",
-          "videoQuery": "Oman Yemen prisoner transfer update",
-          "speakerName": "Oman Authorities",
-          "speakerRole": "Government Spokesperson",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Oman Threatens Deportation Of 11 Former Guantánamo Prisoners To Yemen: 6 outlets compared",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_0d546e195e",
+      "headline": "Vrabel offers positive but vague update on Drake Maye’s injury rehab",
+      "category": "genz",
+      "newsStyle": "genz-culture",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/IRHovEf2MS0",
+      "usedSourceVideoIds": [
+        "dm:xbkhrwi"
+      ],
+      "finishedAt": "2027-01-02T11:08:43.209Z"
+    },
+    {
+      "id": "wn_0ec6ec5852",
+      "headline": "64 Movie Details You May Have Missed, Shared on X",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-02T11:05:41.825Z"
+    },
+    {
+      "id": "wn_3457a7e7b7",
+      "headline": "AI Companies Face Backlash Over Mishandling of User Data",
+      "category": "tech",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-02T11:04:11.805Z"
+    },
+    {
+      "id": "wn_98bcda3747",
+      "headline": "Sources: Luke Shaw To Miss Man Utd vs Brighton With 9 Players Unavailable",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2027-01-02T11:03:43.619Z"
+    },
     {
       "id": "wn_41670c4ff9",
       "headline": "Drake Was the Only Rapper to Crack the Hot 100 Top 10 in 2026",

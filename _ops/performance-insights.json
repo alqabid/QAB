@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-02T01:00:39.595Z",
+  "updatedAt": "2027-01-02T10:59:48.262Z",
   "totalVideos": 241,
-  "totalViews": 43765,
+  "totalViews": 43813,
   "avgViews": 182,
   "topFormats": [
     {
@@ -23,8 +23,8 @@
     {
       "name": "clip",
       "count": 97,
-      "totalViews": 25069,
-      "avgViews": 258,
+      "totalViews": 25085,
+      "avgViews": 259,
       "avgLikes": 3,
       "likeRatePct": 1.22
     },
@@ -39,8 +39,8 @@
     {
       "name": "news",
       "count": 129,
-      "totalViews": 13320,
-      "avgViews": 103,
+      "totalViews": 13352,
+      "avgViews": 104,
       "avgLikes": 1,
       "likeRatePct": 1.24
     }
@@ -49,8 +49,8 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9759,
-      "avgViews": 4880,
+      "totalViews": 9773,
+      "avgViews": 4887,
       "avgLikes": 58,
       "likeRatePct": 1.18
     },
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8686,
+      "views": 8700,
       "likes": 108,
       "comments": 1,
       "likeRatePct": 1.24,
@@ -133,6 +133,18 @@
       "publishedAt": "2026-12-05T07:42:48Z"
     },
     {
+      "videoId": "wyR5cAfiS5A",
+      "title": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD? #shorts",
+      "url": "https://www.youtube.com/shorts/wyR5cAfiS5A",
+      "format": "news",
+      "streamer": "Ray",
+      "views": 1465,
+      "likes": 7,
+      "comments": 1,
+      "likeRatePct": 0.48,
+      "publishedAt": "2026-12-07T08:10:40Z"
+    },
+    {
       "videoId": "XLlfIxPGeRA",
       "title": "Tota Was Losing It 🤯 #shorts",
       "url": "https://www.youtube.com/shorts/XLlfIxPGeRA",
@@ -143,19 +155,7 @@
       "comments": 0,
       "likeRatePct": 0.62,
       "publishedAt": "2026-12-06T13:48:34Z"
-    },
-    {
-      "videoId": "wyR5cAfiS5A",
-      "title": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD? #shorts",
-      "url": "https://www.youtube.com/shorts/wyR5cAfiS5A",
-      "format": "news",
-      "streamer": "Ray",
-      "views": 1462,
-      "likes": 7,
-      "comments": 1,
-      "likeRatePct": 0.48,
-      "publishedAt": "2026-12-07T08:10:40Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4880 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8686 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4887 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8700 views)."
 }
